@@ -1,25 +1,32 @@
 # Lifecycle templates for Hyper Elements
 
-Two [Hyper Elements](https://hyperelements.dev) templates for the money emails every subscription and every store sends,
-and that nobody had built yet:
+Five [Hyper Elements](https://hyperelements.dev) templates for the messages a business sends when money, a promise or
+people's data is at stake. None of them was in the gallery, and nobody else in the challenge built them:
 
-1. **Payment recovery (dunning).** A renewal charge failed. The email tells the customer why, what happens next and
-   when, and how to fix it.
-2. **Cart reminder and back in stock.** A cart left behind, or an item someone asked to hear about is available again.
+| # | Template | What it's for | Rules it enforces |
+|---|---|---|---|
+| 1 | [**Payment recovery**](#1-payment-recovery) | A renewal charge failed (dunning) | Which notice it is is worked out from the dates and retry schedule. Wording follows the decline code |
+| 2 | [**Cart reminder and back in stock**](#2-cart-reminder-and-back-in-stock) | A cart left behind, or an item back | No fake scarcity, no expired codes. Unsubscribe required |
+| 3 | [**Price change and renewal notice**](#3-price-change-and-renewal-notice) | A price going up, or a yearly plan about to renew | Notice period from the brand's terms. Automatic-renewal reminder 15 to 45 days ahead. One-step cancel link |
+| 4 | [**Shipping delay notice**](#4-shipping-delay-notice) | An order that won't ship on time | US FTC Mail Order Rule: notice before the promised date, wait-or-cancel, consent past 30 days |
+| 5 | [**Data breach notice and letter**](#5-data-breach-notice-and-letter) | People's data was exposed (email and PDF letter) | GDPR Art. 34 and US state laws: required content, advice worked out from the data involved, no spin |
 
-Both follow one idea: **every claim in the email comes from data, never from copy.** A person or an AI agent fills in
-the facts (dates, decline code, inventory, prices), and the template writes the words. If the facts don't add up, the
-template refuses the design instead of sending something untrue.
+All five follow one idea: **every claim comes from data, never from copy.** A person or an AI agent fills in the facts
+(dates, decline codes, inventory, prices, what was exposed), and the template writes the words. If the facts don't add
+up, or the law's conditions aren't met, the template refuses the design instead of sending something untrue.
 
-![Four emails rendered from the two templates, in three different sample brands](docs/hero.png)
+![Four emails rendered from the templates, in three different sample brands](docs/hero.png)
 
 > Built for the [Hyper Elements Template Challenge](https://github.com/hyper-elements/hyper-elements/discussions/209).
-> Both templates follow the official gallery's format: `template(brand)`, designs in `designs/`, and checked in all nine
-> sample brands. They could go into the gallery's `templates/` folder as they are.
+> Every template follows the official gallery's format: `template(brand)`, designs in `designs/`, and checked and
+> rendered in all nine sample brands (69 tests). They could go into the gallery's `templates/` folder as they are.
+>
+> Templates 3 to 5 encode legal requirements as checks. They're a careful starting point, **not legal advice**: check
+> them against the laws that apply to you.
 
 ---
 
-## Why these two
+## Why the first two
 
 - **Failed payments are a large share of churn for subscription businesses**, and most of it is involuntary: the
   customer didn't decide to leave, their card was declined. A good dunning email recovers that revenue. A bad one
@@ -78,10 +85,72 @@ legal name.
 |---|---|---|---|
 | ![](docs/screenshots/cart-reminder.1-cart.casa-albero.png) | ![](docs/screenshots/cart-reminder.2-cart-with-code.ember.png) | ![](docs/screenshots/cart-reminder.3-back-in-stock.pith.png) | ![](docs/screenshots/cart-reminder.4-back-in-stock-plenty.keel.png) |
 
+## 3. Price change and renewal notice
+
+`emails/price-change/template.tsx`: two kinds, `increase` and `renewal`.
+
+- **The template does the maths:** old and new price side by side, the difference per period, the percentage, and
+  **what it costs over a year**, for the number of seats. It can't be rounded in the company's favour.
+- **The notice has to come in time.** An increase sent with less notice than the brand's terms promise
+  (`minNoticeDays`, 30 by default) is refused, with the earliest date that would be allowed. A yearly renewal reminder
+  has to go out **15 to 45 days** before the renewal, as automatic-renewal laws such as California's ask.
+- **"Price increase" has to mean one**: a new price that isn't higher is refused. The reason is required, and
+  "exciting news", "thrilled" and "small adjustment" are refused.
+- **Cancelling is fixed:** every notice says the reader can cancel online in one step before the date, with a
+  button. No design can remove it.
+
+| Increase: team plan, 8 seats | Yearly renewal reminder | Renewal at a new price |
+|---|---|---|
+| ![](docs/screenshots/price-change.1-increase.keel.png) | ![](docs/screenshots/price-change.2-renewal.oyen.png) | ![](docs/screenshots/price-change.3-renewal-new-price.ember.png) |
+
+## 4. Shipping delay notice
+
+`emails/shipping-delay/template.tsx`
+
+The US FTC's Mail, Internet or Telephone Order Merchandise Rule (16 CFR 435) says what a store must do when an order
+won't ship on time. The template works out which case applies from the dates:
+
+| Case | What the email says |
+|---|---|
+| New date **30 days or less** after the promised one | "To wait, do nothing", plus a button to cancel for a full refund any time before it ships |
+| New date **more than 30 days** late, or **no new date** | "Please choose": a **"Yes, I'll wait"** button and a cancel button, and the date the order will be cancelled and refunded if the customer doesn't answer |
+| No date was promised | The rule's 30 days from the order apply, and the email says so |
+
+It refuses a notice sent after the promised date has passed, a "delay" that isn't one, and a case that needs consent
+but gives no `consentLink`.
+
+| Two weeks late | Six weeks late: consent needed | No new date |
+|---|---|---|
+| ![](docs/screenshots/shipping-delay.1-short-delay.pell-ashby.png) | ![](docs/screenshots/shipping-delay.2-long-delay.quarry.png) | ![](docs/screenshots/shipping-delay.3-no-date.slow-signals.png) |
+
+## 5. Data breach notice and letter
+
+`emails/breach-notice/template.tsx` (email) and `documents/breach-letter/template.tsx` (two-page A4 PDF letter, for
+the notice many US states require by post). They take the same facts.
+
+- **Required content is required:** what happened, when it started and ended, when it was found, what information was
+  involved, what was done, what the reader can do, and who to contact (GDPR Article 34; US state breach laws).
+- **"What you can do" is worked out from what was exposed:** a password gets "change it, and anywhere you reused it";
+  an email address or phone number gets a warning about phishing that quotes this notice; a government ID in the US
+  gets the free fraud alert and credit freeze with Equifax, Experian and TransUnion's numbers.
+- **The delay is shown:** "We found it Nov 9 · This notice Nov 27, 18 days later".
+- **No spin:** "out of an abundance of caution", "sophisticated", "we take your security seriously" and "isolated
+  incident" are refused in the description.
+- **Remedies:** a US notice involving a government ID must offer at least 12 months of free credit monitoring. An
+  EU/UK notice must name the data protection authority.
+- **Anti-phishing:** there's no sign-in button ("type the address yourself"), and the contact address is built on the
+  brand's own domain by the template, so it can't point anywhere else.
+
+| Email: SSNs, with credit monitoring | Email: UK, passwords, not yet contained | PDF letter (2 pages) |
+|---|---|---|
+| ![](docs/screenshots/breach-notice.2-identity-data.orbit.png) | ![](docs/screenshots/breach-notice.3-uk-passwords.slow-signals.png) | ![](docs/screenshots/breach-letter.2-identity-data.orbit.png) |
+
+The rendered PDFs are in [`docs/pdf/`](docs/pdf).
+
 ## What it refuses
 
-`npm run guardrails` gives each template values that a careless person or a confused agent might send, and prints what
-`check()` says back. Every case is refused before it could render:
+`npm run guardrails` gives the templates 20 sets of values that a careless person or a confused agent might send, and
+prints what `check()` says back. Every case is refused before it could render. The first ten:
 
 ```text
 ✗ Payment: a reminder dated before the charge failed
@@ -106,7 +175,7 @@ legal name.
     error template/asset-aspect at values.items[0].image: Photo is 1200×400, 3:1; it takes 1:1 or narrower
 ```
 
-([full output](docs/guardrails.txt))
+The other ten cover templates 3 to 5: an increase with 10 days' notice, a renewal reminder 3 days ahead, "thrilled to share" in the reason, a delay notice sent after the promised date, six weeks late with no way to consent, "out of an abundance of caution", ID numbers with no credit monitoring, a UK notice with no regulator, and a kind of data listed as both involved and not involved. See the [full output](docs/guardrails.txt).
 
 ## How Hyper Elements is used
 
@@ -128,9 +197,10 @@ Requires Node 20 or newer.
 
 ```bash
 npm install
-npm test              # every design and example: checked and rendered in all 9 sample brands (25 tests)
+npm test              # every design and example: checked and rendered in all 9 sample brands (69 tests)
 npm run guardrails    # the refusals above
 npm run preview       # writes .preview/index.html: every design in every brand, side by side
+npm run pdfs         # writes the breach letters as PDFs into docs/pdf/
 npm run typecheck
 ```
 
@@ -169,6 +239,11 @@ emails/
   cart-reminder/
     template.tsx        cartReminder(brand)
     designs/*.tsx       four designs: two carts, two restock alerts
+  price-change/         priceChange(brand): three designs
+  shipping-delay/       shippingDelay(brand): three designs
+  breach-notice/        breachNotice(brand): three designs
+documents/
+  breach-letter/        breachLetter(brand): the same three, as A4 PDF letters
 _brand.ts, _brands/     the gallery's brand contract and its nine sample brands
 _test/                  the gallery's test: every design checked and rendered in every brand
 _scripts/               preview, guardrails, and the script that draws the product images

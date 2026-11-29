@@ -9,6 +9,7 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "preview": "tsx _scripts/preview.tsx",
+    "pdfs": "tsx _scripts/pdfs.tsx",
     "guardrails": "tsx _scripts/guardrails.tsx"
   },
   "devDependencies": {

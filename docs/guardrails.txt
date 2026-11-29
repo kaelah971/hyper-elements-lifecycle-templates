@@ -28,3 +28,33 @@
 
 ✗ Cart: a product photo that isn't square
     error template/asset-aspect at values.items[0].image: Photo is 1200×400, 3:1; it takes 1:1 or narrower
+
+✗ Price: an increase with only 10 days' notice
+    error template/render at root: emails.PriceChange's render threw: the increase takes effect 10 days after this email, but the brand's terms promise 30 days' notice: move effectiveOn to 2026-12-31 or later
+
+✗ Price: a 'price increase' that isn't one
+    error template/render at root: emails.PriceChange's render threw: newPrice (12) isn't more than currentPrice (12): this isn't a price increase. Use kind "renewal", or don't send it
+
+✗ Price: a renewal reminder 3 days before a yearly renewal
+    error template/render at root: emails.PriceChange's render threw: a yearly renewal reminder goes out 15 to 45 days before the renewal (automatic-renewal laws such as California's), and this one is 3 days before
+
+✗ Price: spin in the reason
+    error template/value at values.reason: Why: doesn't match ^(?![\s\S]*\b(exciting|thrilled|delighted|happy to (announce|share)|great news|good news|small adjustment|minor adjustment)\b)[\s\S]{10,240}$
+
+✗ Delay: the notice goes out after the promised date
+    error template/render at root: emails.ShippingDelay's render threw: this notice goes out December 6, after the promised ship date (December 4): the rule asks for the delay notice before that date passes
+
+✗ Delay: six weeks late, with no way to say 'I'll wait'
+    error template/render at root: emails.ShippingDelay's render threw: the new date is 47 days after the promised one, more than 30, so the customer has to agree to wait: give consentLink, a page that records their "yes"
+
+✗ Breach: 'out of an abundance of caution'
+    error template/value at values.happened: What happened: doesn't match ^(?![\s\S]*(abundance of caution|sophisticated|take (your |the )?(privacy|security|data)[a-z ]{0,20} seriously|isolated incident|no evidence (of|that)[a-z ]{0,20}misuse|highly secure))[\s\S]{40,600}$
+
+✗ Breach: a US notice with ID numbers and no credit monitoring
+    error template/render at root: emails.BreachNotice's render threw: a government ID number was involved: a US notice has to offer free credit monitoring for at least 12 months (give monitoring)
+
+✗ Breach: a UK notice that doesn't name the regulator
+    error template/render at root: emails.BreachNotice's render threw: an EU or UK notice has to name the data protection authority the person can complain to: give authority
+
+✗ Breach: 'passwords' both involved and not involved
+    error template/render at root: emails.BreachNotice's render threw: password is listed as both involved and not involved
