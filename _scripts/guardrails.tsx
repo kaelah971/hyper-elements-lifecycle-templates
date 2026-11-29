@@ -5,16 +5,18 @@
  *
  *   npm run guardrails
  */
-import { formatDiagnostics } from "@hyper-elements/react";
+import { formatDiagnostics, type Diagnostic } from "@hyper-elements/react";
 import payment from "../emails/payment-recovery/template";
 import cart from "../emails/cart-reminder/template";
 
 const P = "https://hyperelements.dev/generated/gallery/assets/products/";
 const pay = { ...payment.example } as Record<string, unknown>;
 const shop = { ...cart.example } as Record<string, unknown>;
-const mug = (cart.example as { items: object[] }).items[0];
+const mug = (cart.example as unknown as { items: readonly object[] }).items[0];
 
-const cases: Array<[string, { check: (v: never) => { valid: boolean; diagnostics: never } }, Record<string, unknown>]> = [
+type Checkable = { check: (values: never) => { valid: boolean; diagnostics: readonly Diagnostic[] } };
+
+const cases: Array<[string, Checkable, Record<string, unknown>]> = [
   ["Payment: a reminder dated before the charge failed", payment, { ...pay, sentOn: "2026-11-28" }],
   ["Payment: still chasing after access already paused", payment, { ...pay, sentOn: "2026-12-20" }],
   ["Payment: a retry scheduled after access pauses", payment, { ...pay, retries: [3, 7, 21] }],
@@ -30,5 +32,5 @@ const cases: Array<[string, { check: (v: never) => { valid: boolean; diagnostics
 for (const [name, tpl, values] of cases) {
   const checked = tpl.check(values as never);
   console.log(`\n✗ ${name}${checked.valid ? "  (NOT refused!)" : ""}`);
-  console.log(formatDiagnostics(checked.diagnostics).split("\n").map((l: string) => `    ${l}`).join("\n"));
+  console.log(formatDiagnostics([...checked.diagnostics]).split("\n").map((l: string) => `    ${l}`).join("\n"));
 }
