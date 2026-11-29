@@ -1,7 +1,15 @@
 # Lifecycle templates for Hyper Elements
 
 Fourteen [Hyper Elements](https://hyperelements.dev) templates for the messages a business sends when money, a promise or
-people's data is at stake. None of them was in the gallery, and nobody else in the challenge built them:
+people's data is at stake. None of them was in the gallery when we started, and we didn't find another challenge entry
+that covered them.
+
+**One idea, fourteen templates:** every claim comes from data. The template writes the words, and refuses facts that
+don't add up. Each template is its own challenge submission; this README is the shared tour.
+
+> **Judging in 60 seconds:** [payment recovery](#1-payment-recovery) (money), [breach notice](#5-data-breach-notice-and-letter)
+> (law, email and PDF), [year in review](#14-year-in-review) (playful, built from data). Then
+> [what the templates refuse](#what-it-refuses).
 
 | # | Template | What it's for | Rules it enforces |
 |---|---|---|---|
