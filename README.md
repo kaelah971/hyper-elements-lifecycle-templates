@@ -9,7 +9,7 @@ don't add up. Each template is its own challenge submission; this README is the 
 
 > **Judging in 60 seconds:** [payment recovery](#1-payment-recovery) (money), [breach notice](#5-data-breach-notice-and-letter)
 > (law, email and PDF), [year in review](#14-year-in-review) (playful, built from data). Then
-> [what the templates refuse](#what-it-refuses).
+> [what the templates refuse](#what-it-refuses). There is also a [live gallery of all fourteen](https://kaelah971.github.io/hyper-elements-lifecycle-templates/).
 
 | # | Template | What it's for | Rules it enforces |
 |---|---|---|---|

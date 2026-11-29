@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lifecycle templates — fourteen emails, one idea</title>
+<meta name="description" content="Fourteen Hyper Elements templates for the messages where money, a promise or people's data is at stake. Every claim comes from data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #17130f;
+    --ink-2: #241d17;
+    --cream: #f6f0e4;
+    --cream-2: #ece3d2;
+    --muted: #a89c8b;
+    --gold: #e8b84b;
+    --red: #d9553f;
+    --line: rgba(246, 240, 228, .16);
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--cream);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { width: min(1240px, calc(100% - 48px)); margin: 0 auto; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--gold); font-weight: 600;
+  }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+  header.hero { padding: 72px 0 36px; border-bottom: 1px solid var(--line); }
+  .hero-grid { display: grid; grid-template-columns: 1.35fr .65fr; gap: 56px; align-items: end; }
+  h1 {
+    font-family: var(--serif); font-weight: 400; font-size: clamp(48px, 7vw, 92px);
+    line-height: .98; letter-spacing: -.035em; margin: 22px 0 22px;
+  }
+  h1 em { font-style: italic; color: var(--gold); }
+  .lede { font-size: clamp(17px, 1.6vw, 21px); color: #d8cdbd; max-width: 640px; margin: 0 0 28px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 12px 18px; border-radius: 999px; text-decoration: none;
+    font-size: 14px; font-weight: 600; border: 1px solid var(--line);
+    transition: background .18s ease, border-color .18s ease, transform .18s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.primary { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+  .btn.primary:hover { background: #f1c766; }
+  .btn.ghost:hover { border-color: var(--cream); background: rgba(246,240,228,.06); }
+  .hero-note {
+    border-left: 1px solid var(--line); padding-left: 28px; color: var(--muted);
+    font-size: 14px; line-height: 1.7;
+  }
+  .hero-note strong { color: var(--cream); font-weight: 500; }
+  .hero-note .num { font-family: var(--serif); font-size: 40px; color: var(--gold); display: block; line-height: 1; margin-bottom: 8px; }
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .stat { padding: 26px 24px 26px 0; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: 0; }
+  .stat .v { font-family: var(--serif); font-size: clamp(30px, 3.4vw, 44px); line-height: 1; color: var(--cream); }
+  .stat .l { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 8px; }
+  main { padding: 56px 0 0; }
+  .section-head { display: flex; justify-content: space-between; align-items: end; gap: 28px; margin-bottom: 24px; }
+  .section-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -.02em; margin: 0; }
+  .section-head p { color: var(--muted); max-width: 520px; margin: 0; font-size: 14px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; }
+  .filter {
+    appearance: none; border: 1px solid var(--line); background: transparent; color: #cfc3b2;
+    font: inherit; font-size: 13px; padding: 8px 14px; border-radius: 999px; cursor: pointer;
+    transition: all .18s ease;
+  }
+  .filter:hover { border-color: rgba(246,240,228,.4); color: var(--cream); }
+  .filter[aria-pressed="true"] { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card {
+    background: var(--cream); color: var(--ink); border-radius: 6px; overflow: hidden;
+    display: flex; flex-direction: column; min-width: 0;
+    box-shadow: 0 1px 0 rgba(255,255,255,.06), 0 18px 40px -28px rgba(0,0,0,.9);
+  }
+  .card[hidden] { display: none; }
+  .shot { position: relative; background: #e5dccb; cursor: zoom-in; }
+  .shot img {
+    display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top center;
+    transition: opacity .18s ease;
+  }
+  .shot .brand {
+    position: absolute; bottom: 10px; left: 12px; background: rgba(246,240,228,.92); color: var(--ink);
+    font-size: 11px; padding: 4px 8px; border-radius: 3px; font-weight: 500;
+  }
+  .dots { display: flex; gap: 6px; position: absolute; bottom: 12px; right: 12px; }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%; border: 0; padding: 0;
+    background: rgba(23,19,15,.28); cursor: pointer;
+  }
+  .dot[aria-current="true"] { background: var(--ink); }
+  .card-body { padding: 18px 18px 0; display: flex; flex-direction: column; flex: 1; }
+  .card-kicker { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #8a7b67; display: flex; justify-content: space-between; gap: 12px; }
+  .card h3 { font-family: var(--serif); font-weight: 500; font-size: 25px; line-height: 1.1; letter-spacing: -.015em; margin: 9px 0 7px; }
+  .card p { font-size: 13.5px; line-height: 1.5; color: #5f5344; margin: 0 0 16px; }
+  .card-foot { margin-top: auto; padding: 13px 18px 15px; border-top: 1px solid #d9cfbd; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .card-foot .meta { font-size: 11px; color: #8a7b67; }
+  .card-foot a { font-size: 12px; font-weight: 600; text-decoration: none; border-bottom: 1px solid #b9ab96; padding-bottom: 1px; white-space: nowrap; }
+  .card-foot a:hover { border-color: var(--ink); }
+  .refusal { margin: 76px 0 0; padding: 52px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .refusal-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
+  .refusal h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 4vw, 50px); letter-spacing: -.025em; line-height: 1.04; margin: 12px 0 18px; }
+  .refusal p { color: #cfc3b2; margin: 0 0 20px; max-width: 480px; }
+  .refusal .small { font-size: 13px; color: var(--muted); }
+  pre {
+    margin: 0; background: #0f0c0a; border: 1px solid rgba(232,184,75,.3); border-radius: 4px;
+    padding: 22px; color: #e9dfcf; font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: 12.5px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  pre .x { color: var(--red); }
+  pre .e { color: var(--gold); }
+  pre .m { color: #cfc3b2; }
+  .how { padding: 52px 0 70px; }
+  .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .how-card { border: 1px solid var(--line); padding: 24px; border-radius: 4px; background: rgba(246,240,228,.025); }
+  .how-card .k { font-family: var(--serif); color: var(--gold); font-size: 22px; }
+  .how-card h3 { font-size: 15px; margin: 12px 0 7px; font-weight: 600; }
+  .how-card p { font-size: 13.5px; color: #bfb3a2; margin: 0; }
+  .how-card a { color: var(--cream); text-decoration-color: rgba(246,240,228,.35); text-underline-offset: 3px; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 12.5px; }
+  .foot { display: flex; justify-content: space-between; gap: 22px; flex-wrap: wrap; }
+  .foot a { color: #d8cdbd; text-decoration: none; border-bottom: 1px solid rgba(246,240,228,.25); }
+  .foot a:hover { color: var(--cream); }
+  dialog {
+    border: 0; padding: 0; background: #0f0c0a; color: var(--cream);
+    width: min(900px, 92vw); max-height: 860px; border-radius: 6px;
+  }
+  dialog::backdrop { background: rgba(6,5,4,.86); backdrop-filter: blur(4px); }
+  dialog img { display: block; width: 100%; height: auto; max-height: 760px; object-fit: contain; background: #e5dccb; }
+  .dialog-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 14px; font-size: 12px; color: #cfc3b2; }
+  .dialog-bar button { appearance: none; border: 1px solid var(--line); background: transparent; color: var(--cream); font: inherit; padding: 6px 11px; border-radius: 999px; cursor: pointer; }
+  .dialog-bar button:hover { border-color: var(--cream); }
+  @media (max-width: 1000px) {
+    .hero-grid, .refusal-grid { grid-template-columns: 1fr; gap: 34px; }
+    .hero-note { border-left: 0; border-top: 1px solid var(--line); padding: 24px 0 0; }
+    .hero-note .num { font-size: 34px; }
+    .grid, .how-grid { grid-template-columns: repeat(2, 1fr); }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: 0; }
+    .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--line); }
+  }
+  @media (max-width: 640px) {
+    .wrap { width: min(100% - 28px, 1240px); }
+    header.hero { padding: 44px 0 26px; }
+    h1 { font-size: clamp(42px, 13vw, 64px); }
+    .grid, .how-grid { grid-template-columns: 1fr; }
+    .section-head { display: block; }
+    .section-head p { margin-top: 10px; }
+    .stat { padding: 18px 16px 18px 0; }
+    .stat .l { font-size: 10px; }
+    .refusal { margin-top: 54px; padding: 38px 0; }
+    pre { padding: 16px; font-size: 11.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Hyper Elements Template Challenge · 2026</div>
+        <h1>Fourteen templates.<br><em>One idea.</em></h1>
+        <p class="lede">Every claim comes from data. The template writes the words, and refuses facts that don’t add up. For the messages where money, a promise or people’s data is at stake.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/kaelah971/hyper-elements-lifecycle-templates" target="_blank" rel="noopener">Open the repository <span aria-hidden="true">↗</span></a>
+          <a class="btn ghost" href="#templates">Browse all 14 <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <aside class="hero-note">
+        <span class="num">14</span>
+        <strong>separate challenge entries.</strong><br>
+        One shared idea and one shared README. Every template is in the official gallery format: <code>template(brand)</code>, designs in <code>designs/</code>, checked and rendered in twelve sample brands.
+      </aside>
+    </div>
+  </header>
+
+  <section class="stats" aria-label="Numbers">
+    <div class="stat"><div class="v">14</div><div class="l">Templates</div></div>
+    <div class="stat"><div class="v">12</div><div class="l">Sample brands</div></div>
+    <div class="stat"><div class="v">213</div><div class="l">Tests passing</div></div>
+    <div class="stat"><div class="v">52</div><div class="l">Bad-input cases refused</div></div>
+  </section>
+
+  <main>
+    <section id="templates" aria-labelledby="templates-title">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">The kit</div>
+          <h2 id="templates-title">Pick a moment.</h2>
+        </div>
+        <p>Each card is a real render, in one of the sample brands. The dots switch designs. Click a picture to see it full size.</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter templates">
+        <button class="filter" data-filter="all" aria-pressed="true">All 14</button>
+        <button class="filter" data-filter="money" aria-pressed="false">Money</button>
+        <button class="filter" data-filter="trust" aria-pressed="false">Trust</button>
+        <button class="filter" data-filter="growth" aria-pressed="false">Growth</button>
+        <button class="filter" data-filter="life" aria-pressed="false">Life</button>
+      </div>
+
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section class="refusal" aria-labelledby="refusal-title">
+      <div class="refusal-grid">
+        <div>
+          <div class="eyebrow">The difference</div>
+          <h2 id="refusal-title">It refuses to send something untrue.</h2>
+          <p>Facts are typed fields. The template works out the notice, the total, the deadline, the advice. When the facts contradict each other, it stops with a diagnostic that names the field to fix — before anything renders.</p>
+          <p class="small">52 sets of bad input are tested. <a href="guardrails.txt">Read all 52 refusals →</a></p>
+        </div>
+        <pre aria-label="Example refusal"><span class="x">✗</span> Payment: a reminder dated before the charge failed
+  <span class="e">error template/render:</span> <span class="m">sentOn (2026-11-28) is before
+  failedOn (2026-12-01): an email can’t follow up on a
+  charge that hasn’t failed yet</span>
+
+<span class="x">✗</span> Cart: a discount code that already ended
+  <span class="e">error template/render:</span> <span class="m">the code COMEBACK10
+  ended 2026-11-30, before this email goes out (2026-12-02):
+  leave the discount out, or give a code that still works</span>
+
+<span class="x">✗</span> Year in review: “top 2%” with no real rank
+  <span class="e">error template/render:</span> <span class="m">a top-percent claim
+  needs a real rank; this year has none</span></pre>
+      </div>
+    </section>
+
+    <section class="how" aria-labelledby="how-title">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">How it is built</div>
+          <h2 id="how-title">Gallery-ready, not a mockup.</h2>
+        </div>
+        <p>The same scaffolding the official gallery uses, with the checks turned up.</p>
+      </div>
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="k">01</div>
+          <h3>Official format</h3>
+          <p><code>template(brand)</code>, designs in <code>designs/</code>, brand tokens for every colour and font. The templates could go into the gallery’s <code>templates/</code> folder as they are. <a href="https://github.com/kaelah971/hyper-elements-lifecycle-templates/blob/main/README.md#how-hyper-elements-is-used" target="_blank" rel="noopener">How Hyper Elements is used →</a></p>
+        </div>
+        <div class="how-card">
+          <div class="k">02</div>
+          <h3>Facts, not copy</h3>
+          <p>Typed props, rules over several fields, and <code>render</code> checks that throw. The diagnostic names the field, so a person or an agent knows what to change. <a href="https://github.com/kaelah971/hyper-elements-lifecycle-templates/blob/main/README.md#what-it-refuses" target="_blank" rel="noopener">See the refusals →</a></p>
+        </div>
+        <div class="how-card">
+          <div class="k">03</div>
+          <h3>Proof, not promises</h3>
+          <p>213 tests across 12 brands, email-client lint, a two-page PDF breach letter, animated illustrations, and 52 bad-input cases that never render. <a href="https://github.com/kaelah971/hyper-elements-lifecycle-templates/blob/main/README.md#run-it" target="_blank" rel="noopener">Run it yourself →</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <div>Built for the <a href="https://github.com/hyper-elements/hyper-elements/discussions/209" target="_blank" rel="noopener">Hyper Elements Template Challenge</a>. MIT.</div>
+      <div><a href="https://github.com/kaelah971/hyper-elements-lifecycle-templates" target="_blank" rel="noopener">Repository</a> · <a href="https://github.com/kaelah971/hyper-elements-lifecycle-templates/blob/main/README.md" target="_blank" rel="noopener">README</a> · <a href="https://github.com/hyper-elements/hyper-elements" target="_blank" rel="noopener">Hyper Elements</a></div>
+    </div>
+  </footer>
+</div>
+
+<dialog id="lightbox" aria-label="Full-size template">
+  <div class="dialog-bar">
+    <span id="lb-caption"></span>
+    <button id="lb-close" type="button">Close</button>
+  </div>
+  <img id="lb-img" alt="">
+</dialog>
+
+<script>
+  const templates = [
+    {
+      slug: "payment-recovery", name: "Payment recovery", cat: "money", discussion: 419,
+      line: "A failed renewal, explained by the decline code and the retry schedule.",
+      meta: "Dunning · 5 designs",
+      images: [
+        ["screenshots/payment-recovery.1-first-notice.keel.png", "Keel", "First notice"],
+        ["screenshots/payment-recovery.2-reminder.orbit.png", "Orbit", "Reminder"],
+        ["screenshots/payment-recovery.4-confirm-payment.pith.png", "Pith", "3-D Secure"]
+      ]
+    },
+    {
+      slug: "cart-reminder", name: "Cart reminder", cat: "money", discussion: 420,
+      line: "A cart left behind, or an item back. No fake scarcity, no expired codes.",
+      meta: "Commerce · 4 designs",
+      images: [
+        ["screenshots/cart-reminder.1-cart.casa-albero.png", "Casa Albero", "Cart"],
+        ["screenshots/cart-reminder.2-cart-with-code.ember.png", "Ember", "With a code"],
+        ["screenshots/cart-reminder.3-back-in-stock.pith.png", "Pith", "Back in stock"]
+      ]
+    },
+    {
+      slug: "price-change", name: "Price change", cat: "money", discussion: 423,
+      line: "The maths done, the notice period checked, and a one-step cancel.",
+      meta: "Subscription · 3 designs",
+      images: [
+        ["screenshots/price-change.1-increase.keel.png", "Keel", "Increase"],
+        ["screenshots/price-change.2-renewal.oyen.png", "Oyen", "Renewal"],
+        ["screenshots/price-change.3-renewal-new-price.ember.png", "Ember", "New price"]
+      ]
+    },
+    {
+      slug: "shipping-delay", name: "Shipping delay", cat: "money", discussion: 424,
+      line: "The FTC Mail Order Rule, worked out from the dates and the new promise.",
+      meta: "Commerce · 3 designs",
+      images: [
+        ["screenshots/shipping-delay.1-short-delay.pell-ashby.png", "Pell & Ashby", "Short delay"],
+        ["screenshots/shipping-delay.2-long-delay.quarry.png", "Quarry", "Consent needed"],
+        ["screenshots/shipping-delay.3-no-date.slow-signals.png", "Slow Signals", "No new date"]
+      ]
+    },
+    {
+      slug: "breach-notice", name: "Breach notice", cat: "trust", discussion: 425,
+      line: "Required content, advice from the data, no spin. Email and a PDF letter.",
+      meta: "Email + PDF · 3 designs",
+      images: [
+        ["screenshots/breach-notice.2-identity-data.orbit.png", "Orbit", "Identity data"],
+        ["screenshots/breach-letter.2-identity-data.orbit.png", "Orbit", "PDF letter"],
+        ["screenshots/breach-notice.3-uk-passwords.slow-signals.png", "Slow Signals", "UK passwords"]
+      ]
+    },
+    {
+      slug: "trial-ending", name: "Free trial ending", cat: "money", discussion: 431,
+      line: "The exact charge, day, time and card, early enough to cancel.",
+      meta: "Subscription · 3 designs",
+      images: [
+        ["screenshots/trial-ending.1-card-on-file.orbit.png", "Orbit", "Card on file"],
+        ["screenshots/trial-ending.2-long-trial-yearly.keel.png", "Keel", "Long trial"],
+        ["screenshots/trial-ending.3-no-card.ember.png", "Ember", "No card"]
+      ]
+    },
+    {
+      slug: "review-request", name: "Review request", cat: "trust", discussion: 432,
+      line: "Every star goes to the same public form. No review gating.",
+      meta: "Post-purchase · 3 designs",
+      images: [
+        ["screenshots/review-request.1-mug.casa-albero.png", "Casa Albero", "Delivered"],
+        ["screenshots/review-request.2-with-thank-you.pith.png", "Pith", "Thank you"],
+        ["screenshots/review-request.3-no-name.oyen.png", "Oyen", "No name"]
+      ]
+    },
+    {
+      slug: "account-deletion", name: "Account deletion", cat: "trust", discussion: 433,
+      line: "GDPR/CCPA deadlines, and every kept record given a reason and an end date.",
+      meta: "Privacy · 3 designs",
+      images: [
+        ["screenshots/account-deletion.1-scheduled.orbit.png", "Orbit", "Scheduled"],
+        ["screenshots/account-deletion.2-completed.quarry.png", "Quarry", "Completed"],
+        ["screenshots/account-deletion.3-extended.slow-signals.png", "Slow Signals", "Extended"]
+      ]
+    },
+    {
+      slug: "team-invite", name: "Team invite", cat: "growth", discussion: 434,
+      line: "Who sent it, what the role can do, and when the invite expires.",
+      meta: "Workspace · 3 designs",
+      images: [
+        ["screenshots/team-invite.1-member.orbit.png", "Orbit", "Member"],
+        ["screenshots/team-invite.2-admin.keel.png", "Keel", "Admin"],
+        ["screenshots/team-invite.3-viewer-no-photos.ember.png", "Ember", "Viewer"]
+      ]
+    },
+    {
+      slug: "waitlist", name: "Waitlist", cat: "growth", discussion: 435,
+      line: "Your real place in line, and a wait estimated from the real invite rate.",
+      meta: "Launch · 3 designs",
+      images: [
+        ["screenshots/waitlist.1-joined.keel.png", "Keel", "Joined"],
+        ["screenshots/waitlist.2-moved.pith.png", "Pith", "Moved up"],
+        ["screenshots/waitlist.3-ready.oyen.png", "Oyen", "Ready"]
+      ]
+    },
+    {
+      slug: "win-back", name: "Win-back", cat: "growth", discussion: 436,
+      line: "Only what shipped since they left, and the price after the offer.",
+      meta: "Retention · 3 designs",
+      images: [
+        ["screenshots/win-back.1-asked-for-it.oyen.png", "Oyen", "What they asked for"],
+        ["screenshots/win-back.2-price-offer.slow-signals.png", "Slow Signals", "Price offer"],
+        ["screenshots/win-back.3-not-using.casa-albero.png", "Casa Albero", "Not using it"]
+      ]
+    },
+    {
+      slug: "invitation", name: "Invitation", cat: "life", discussion: 440,
+      line: "A printed-card invitation, with the reply date and schedule checked.",
+      meta: "RSVP · 3 designs",
+      images: [
+        ["screenshots/invitation.1-wedding.juniper.png", "Juniper & Vine", "Wedding"],
+        ["screenshots/invitation.2-birthday.ember.png", "Ember", "Birthday"],
+        ["screenshots/invitation.3-dinner.pell-ashby.png", "Pell & Ashby", "Dinner"]
+      ]
+    },
+    {
+      slug: "rewards-statement", name: "Rewards statement", cat: "life", discussion: 441,
+      line: "The balance worked out from the month’s activity, tier by tier.",
+      meta: "Loyalty · 3 designs",
+      images: [
+        ["screenshots/rewards-statement.1-silver.halcyon.png", "Halcyon", "Silver"],
+        ["screenshots/rewards-statement.2-new-member.sherbet.png", "Sherbet", "New member"],
+        ["screenshots/rewards-statement.3-top-tier.quarry.png", "Quarry", "Top tier"]
+      ]
+    },
+    {
+      slug: "year-in-review", name: "Year in review", cat: "life", discussion: 442,
+      line: "Every number from twelve monthly counts. No invented top 2%.",
+      meta: "Year-end · 3 designs",
+      images: [
+        ["screenshots/year-in-review.1-ice-cream.sherbet.png", "Sherbet", "Ice cream"],
+        ["screenshots/year-in-review.2-sharing.casa-albero.png", "Casa Albero", "Sharing"],
+        ["screenshots/year-in-review.3-just-numbers.halcyon.png", "Halcyon", "Just numbers"]
+      ]
+    }
+  ];
+
+  const grid = document.getElementById("grid");
+  const dialog = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lb-img");
+  const lbCaption = document.getElementById("lb-caption");
+
+  const catLabel = { money: "Money", trust: "Trust", growth: "Growth", life: "Life" };
+
+  templates.forEach((t, i) => {
+    const card = document.createElement("article");
+    card.className = "card";
+    card.dataset.cat = t.cat;
+    card.innerHTML = `
+      <div class="shot">
+        <img src="${t.images[0][0]}" alt="${t.name}, ${t.images[0][2]}, in the ${t.images[0][1]} brand" loading="${i < 3 ? "eager" : "lazy"}">
+        <span class="brand"></span>
+        <div class="dots" role="group" aria-label="Designs for ${t.name}"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-kicker"><span>${String(i + 1).padStart(2, "0")} / ${catLabel[t.cat]}</span><span>${t.meta}</span></div>
+        <h3>${t.name}</h3>
+        <p>${t.line}</p>
+      </div>
+      <div class="card-foot">
+        <span class="meta">Gallery format</span>
+        <a href="https://github.com/hyper-elements/hyper-elements/discussions/${t.discussion}" target="_blank" rel="noopener">Read the submission →</a>
+      </div>`;
+    grid.appendChild(card);
+
+    const img = card.querySelector(".shot img");
+    const brand = card.querySelector(".brand");
+    const dots = card.querySelector(".dots");
+    const setImage = (n) => {
+      const [src, b, label] = t.images[n];
+      img.src = src;
+      img.alt = `${t.name}, ${label}, in the ${b} brand`;
+      brand.textContent = b;
+      [...dots.children].forEach((d, j) => d.setAttribute("aria-current", String(j === n)));
+    };
+    t.images.forEach(([src, b, label], n) => {
+      const dot = document.createElement("button");
+      dot.className = "dot";
+      dot.type = "button";
+      dot.setAttribute("aria-label", `Show ${label} in ${b}`);
+      dot.addEventListener("click", (e) => { e.stopPropagation(); setImage(n); });
+      dots.appendChild(dot);
+    });
+    setImage(0);
+
+    card.querySelector(".shot").addEventListener("click", () => {
+      lbImg.src = img.src;
+      lbImg.alt = img.alt;
+      lbCaption.textContent = `${t.name} · ${brand.textContent}`;
+      dialog.showModal();
+    });
+  });
+
+  document.querySelectorAll(".filter").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      const want = btn.dataset.filter;
+      document.querySelectorAll(".card").forEach((c) => { c.hidden = want !== "all" && c.dataset.cat !== want; });
+      document.getElementById("templates-title").textContent = want === "all" ? "Pick a moment." : `Pick a ${catLabel[want].toLowerCase()} moment.`;
+    });
+  });
+
+  document.getElementById("lb-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+</script>
+</body>
+</html>
