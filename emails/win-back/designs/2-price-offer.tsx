@@ -14,7 +14,7 @@ export default function PriceOffer() {
       sentOn="2026-11-29"
       reason="price"
       news={[
-        { title: "Shared inbox", detail: "Answer customers together, without forwarding threads around.", shippedOn: "2026-11-10", icon: icon("chat") },
+        { title: "Shared inbox", detail: "Answer customers together, without forwarding threads around.", shippedOn: "2026-11-10", icon: icon("chat"), picture: { src: `${ART}inbox.png`, width: 1040, height: 520 } },
         { title: "Automations", detail: "Assign, tag and follow up automatically, with no setup.", shippedOn: "2026-10-15", icon: icon("rocket") },
       ]}
       price={24}

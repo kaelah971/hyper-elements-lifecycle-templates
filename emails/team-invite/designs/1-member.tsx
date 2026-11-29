@@ -11,6 +11,8 @@ export default function Member() {
       inviter={{ name: "Maya Patel", email: "maya@northwind.example", avatar: face("maya") }}
       invitee="leo@northwind.example"
       team="Northwind Design"
+      about="planning the spring launch"
+      preview={{ src: `${ART}team-board.gif`, width: 1040, height: 520 }}
       role="member"
       note="We're moving the spring launch here. Your boards from last quarter are already in, come say hi!"
       members={[

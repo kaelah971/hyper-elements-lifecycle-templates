@@ -15,7 +15,7 @@ export default function AskedForIt() {
       reason="missing-feature"
       news={[
         { title: "Calendar sync", detail: "Deadlines show up in Google and Outlook calendars, and move when the plan does.", shippedOn: "2026-11-04", icon: icon("calendar") },
-        { title: "Offline mode", detail: "Work on a plane: everything syncs the moment you're back online.", shippedOn: "2026-10-20", icon: icon("phone"), requested: true },
+        { title: "Offline mode", detail: "Work on a plane: everything syncs the moment you're back online.", shippedOn: "2026-10-20", icon: icon("phone"), picture: { src: `${ART}offline.gif`, width: 1040, height: 520 }, requested: true },
         { title: "Twice as fast", detail: "Boards with thousands of cards now open in under a second.", shippedOn: "2026-09-18", icon: icon("bolt") },
       ]}
       price={12}

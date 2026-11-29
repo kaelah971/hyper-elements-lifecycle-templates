@@ -1,8 +1,9 @@
 /**
- * Draws the cartoon illustrations the invite, waitlist and win-back templates use: a cast of round characters, as
- * SVG, rendered to PNG with resvg. Animated scenes are drawn frame by frame into `_assets/illustrations/frames/`, and
- * `_scripts/make-gifs.py` joins them into GIFs. Each GIF's first frame is a complete picture on its own, since
- * classic Outlook shows only that frame.
+ * Draws the pictures the invite, waitlist and win-back templates use: people avatars, feature icons, and product
+ * pictures (a team board, a dashboard, an offline editor, a welcome checklist, a shared inbox), drawn as SVG and
+ * rendered to PNG with resvg. The animated ones are drawn frame by frame into `_assets/illustrations/frames/`, and
+ * `_scripts/make-gifs.py` joins them into GIFs. Each GIF's first frame is a complete picture on its own, since classic
+ * Outlook shows only that frame.
  *
  *   node _scripts/draw-illustrations.mjs && python _scripts/make-gifs.py
  */
@@ -11,160 +12,164 @@ import { mkdirSync, writeFileSync } from "node:fs";
 
 const OUT = "_assets/illustrations";
 mkdirSync(`${OUT}/frames`, { recursive: true });
-
-const INK = "#1d1b2e";
-const C = { coral: "#ff7a59", sun: "#ffc93c", mint: "#3ecf8e", sky: "#4cc9f0", lilac: "#9b8cff", pink: "#ff8fc7", teal: "#14b8a6" };
-const SHADE = { coral: "#e0603f", sun: "#e5ac1f", mint: "#25a96f", sky: "#2aa7cf", lilac: "#7d6ce6", pink: "#e36aa8", teal: "#0f948a" };
-const CONFETTI = [C.coral, C.sun, C.mint, C.sky, C.lilac, C.pink];
-
-/** One character: a round body, a face, arms and legs. `wave` turns the right arm up (degrees), `hop` lifts it. */
-function character({ x, y, s = 1, color = "coral", wave = 0, hop = 0, mouth = "smile", extra = "", look = 0, armsUp = false }) {
-  const body = C[color];
-  const dark = SHADE[color];
-  const mouths = {
-    smile: `<path d="M-13 16 q13 13 26 0" fill="none" stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/>`,
-    open: `<path d="M-14 13 q14 22 28 0 z" fill="${INK}"/><path d="M-8 22 q8 6 16 0" fill="#ff6b81"/>`,
-    o: `<ellipse cx="0" cy="18" rx="7" ry="9" fill="${INK}"/>`,
-  };
-  const leftArm = armsUp
-    ? `<path d="M-50 0 q-22 -30 -18 -58" fill="none" stroke="${dark}" stroke-width="13" stroke-linecap="round"/>`
-    : `<path d="M-52 8 q-22 14 -20 38" fill="none" stroke="${dark}" stroke-width="13" stroke-linecap="round"/>`;
-  const rightArm = armsUp
-    ? `<path d="M50 0 q22 -30 18 -58" fill="none" stroke="${dark}" stroke-width="13" stroke-linecap="round"/>`
-    : `<g transform="rotate(${-wave} 50 4)"><path d="M52 8 q22 14 20 38" fill="none" stroke="${dark}" stroke-width="13" stroke-linecap="round"/></g>`;
-  return `<g transform="translate(${x} ${y}) scale(${s})">
-    <ellipse cx="0" cy="${86}" rx="${46 - hop * 0.4}" ry="8" fill="${INK}" opacity="0.12"/>
-    <g transform="translate(0 ${-hop})">
-      <rect x="-26" y="46" width="14" height="34" rx="7" fill="${dark}"/>
-      <rect x="12" y="46" width="14" height="34" rx="7" fill="${dark}"/>
-      ${leftArm}${rightArm}
-      <ellipse cx="0" cy="0" rx="60" ry="64" fill="${body}"/>
-      <ellipse cx="-14" cy="-30" rx="20" ry="12" fill="#fff" opacity="0.35" transform="rotate(-25 -14 -30)"/>
-      <ellipse cx="0" cy="24" rx="36" ry="28" fill="#fff" opacity="0.18"/>
-      <circle cx="-20" cy="-8" r="12" fill="#fff"/><circle cx="20" cy="-8" r="12" fill="#fff"/>
-      <circle cx="${-18 + look}" cy="-6" r="6.5" fill="${INK}"/><circle cx="${22 + look}" cy="-6" r="6.5" fill="${INK}"/>
-      <circle cx="${-16 + look}" cy="-9" r="2.2" fill="#fff"/><circle cx="${24 + look}" cy="-9" r="2.2" fill="#fff"/>
-      <ellipse cx="-36" cy="12" rx="9" ry="5.5" fill="#ff5d7a" opacity="0.45"/><ellipse cx="36" cy="12" rx="9" ry="5.5" fill="#ff5d7a" opacity="0.45"/>
-      ${mouths[mouth]}
-      ${extra}
-    </g>
-  </g>`;
-}
-
-const HAT = {
-  beanie: (c) => `<path d="M-46 -40 q46 -60 92 0 z" fill="${c}"/><rect x="-50" y="-44" width="100" height="14" rx="7" fill="${c}" opacity="0.8"/><circle cx="0" cy="-74" r="10" fill="${c}"/>`,
-  sprout: () => `<path d="M0 -62 q-4 -18 0 -30" stroke="#25a96f" stroke-width="5" fill="none"/><ellipse cx="-12" cy="-92" rx="13" ry="7" fill="#3ecf8e" transform="rotate(-30 -12 -92)"/><ellipse cx="12" cy="-94" rx="13" ry="7" fill="#3ecf8e" transform="rotate(30 12 -94)"/>`,
-  glasses: () => `<circle cx="-20" cy="-8" r="16" fill="none" stroke="${INK}" stroke-width="4"/><circle cx="20" cy="-8" r="16" fill="none" stroke="${INK}" stroke-width="4"/><path d="M-4 -8 h8" stroke="${INK}" stroke-width="4"/>`,
-  bow: (c) => `<path d="M0 -60 l-22 -14 v28 z M0 -60 l22 -14 v28 z" fill="${c}"/><circle cx="0" cy="-60" r="7" fill="${c}"/>`,
-  crown: () => `<path d="M-30 -56 l8 -30 l14 18 l8 -24 l8 24 l14 -18 l8 30 z" fill="#ffc93c" stroke="#e5ac1f" stroke-width="3"/>`,
-  cap: (c) => `<path d="M-50 -38 q50 -56 100 0 z" fill="${c}"/><path d="M40 -42 q34 0 44 10 q-20 6 -46 2 z" fill="${c}"/>`,
-};
-
-function confetti(w, h, frame, frames, n = 34, seed = 7) {
-  let r = seed;
-  const rnd = () => ((r = (r * 9301 + 49297) % 233280) / 233280);
-  let out = "";
-  for (let i = 0; i < n; i++) {
-    const x = rnd() * w;
-    const y0 = rnd() * h;
-    const speed = 0.6 + rnd() * 0.8;
-    const y = (y0 + (frame / frames) * h * speed) % h;
-    const rot = rnd() * 360 + frame * 25;
-    const c = CONFETTI[i % CONFETTI.length];
-    out += i % 3 === 0 ? `<circle cx="${x}" cy="${y}" r="6" fill="${c}"/>` : `<rect x="${x}" y="${y}" width="16" height="8" rx="3" fill="${c}" transform="rotate(${rot} ${x + 8} ${y + 4})"/>`;
-  }
-  return out;
-}
-
-const sparkle = (x, y, s, c, o = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -20 Q3 -3 20 0 Q3 3 0 20 Q-3 3 -20 0 Q-3 -3 0 -20z" fill="${c}" opacity="${o}"/>`;
-const blobs = (a, b) => `<circle cx="120" cy="90" r="150" fill="${a}"/><circle cx="960" cy="470" r="190" fill="${b}"/><circle cx="880" cy="70" r="60" fill="${a}"/>`;
-const scene = (w, h, bg, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="${bg}"/>${body}</svg>`;
 const png = (svg) => new Resvg(svg, { font: { loadSystemFonts: true, defaultFontFamily: "Arial" } }).render().asPng();
-const FRAMES = 10;
-const wave = (f) => Math.round(Math.sin((f / FRAMES) * Math.PI * 2) * 38 + 70);
-const bob = (f, phase = 0) => Math.max(0, Math.sin(((f / FRAMES) + phase) * Math.PI * 2)) * 16;
+const pad = (n) => String(n).padStart(2, "0");
+const FRAMES = 12;
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
 
-// ---- Team invite: an open door, the inviter waving, the team cheering, confetti.
-for (let f = 0; f < FRAMES; f++) {
-  const svg = scene(1040, 520, "#f1edff", `${blobs("#e4ddff", "#ffe3ec")}
-    <rect x="96" y="128" width="190" height="322" rx="22" fill="#ffd98a"/>
-    <rect x="96" y="128" width="190" height="322" rx="22" fill="none" stroke="#7d6ce6" stroke-width="10"/>
-    <path d="M110 140 l-58 26 v300 l58 -12 z" fill="#9b8cff"/><circle cx="72" cy="300" r="7" fill="${INK}"/>
-    <path d="M286 450 l210 50 h-400 z" fill="#ffd98a" opacity="0.45"/>
-    <rect x="0" y="448" width="1040" height="72" fill="#e4ddff"/>
-    ${confetti(1040, 448, f, FRAMES)}
-    ${character({ x: 400, y: 352, s: 1.25, color: "coral", wave: wave(f), mouth: "open", extra: HAT.beanie("#9b8cff") })}
-    ${character({ x: 640, y: 380, s: 0.95, color: "mint", hop: bob(f), armsUp: true, mouth: "open", extra: HAT.sprout() })}
-    ${character({ x: 800, y: 372, s: 1.0, color: "sky", hop: bob(f, 0.33), armsUp: true, mouth: "open", extra: HAT.glasses() })}
-    ${character({ x: 945, y: 386, s: 0.85, color: "sun", hop: bob(f, 0.66), mouth: "smile", wave: wave(f + 3), extra: HAT.bow("#ff7a59") })}
-    ${sparkle(560, 120, 1.2, "#ffc93c", 0.5 + 0.5 * Math.abs(Math.sin(f)))}${sparkle(880, 170, 0.8, "#ff8fc7")}`);
-  writeFileSync(`${OUT}/frames/team-invite-${String(f).padStart(2, "0")}.png`, png(svg));
-}
+const INK = "#1f2937";
+const SOFT = "#6b7280";
+const LINE = "#e5e7eb";
+const P = { violet: "#7c5cff", coral: "#ff6b5a", amber: "#ffb020", mint: "#18c08f", sky: "#2fa8ff", pink: "#ff5fa2", teal: "#12b5a6" };
 
-// ---- Waitlist: a line of characters walking toward a door, the reader's spot marked with a star.
-const queue = (f, open) => {
-  const step = (f / FRAMES) * 40;
-  const cast = [
-    ["lilac", HAT.cap("#ff7a59")], ["sun", ""], ["mint", HAT.sprout()], ["coral", HAT.beanie("#4cc9f0")], ["sky", HAT.glasses()], ["pink", HAT.bow("#9b8cff")],
-  ];
-  let out = "";
-  cast.forEach(([color, extra], i) => {
-    const x = 700 - i * 118 + (open ? 0 : step % 40) - (open ? 0 : 20);
-    const you = i === 3;
-    out += character({ x, y: 368, s: you ? 0.98 : 0.8, color, extra, hop: bob(f, i * 0.17) * (open ? 1.4 : 0.6), mouth: you || open ? "open" : "smile", armsUp: open && i < 2, look: 4 });
-    if (you)
-      out += `<g transform="translate(${x} ${238 - bob(f, i * 0.17) * 0.6})"><rect x="-44" y="-26" width="88" height="40" rx="20" fill="${INK}"/><text x="0" y="2" font-family="Arial" font-weight="700" font-size="22" fill="#fff" text-anchor="middle">YOU</text><path d="M-8 14 l8 10 l8 -10z" fill="${INK}"/></g>`;
-  });
-  return out;
+// ---- People: flat portraits on a colored circle.
+const PEOPLE = {
+  maya: { bg: "#ffd9cf", skin: "#a0664a", hair: "#2b1a14", shirt: P.coral, style: "long" },
+  leo: { bg: "#d6ecff", skin: "#f1c7a5", hair: "#6b4226", shirt: P.sky, style: "short", glasses: true },
+  ivy: { bg: "#d4f5e8", skin: "#e8b48f", hair: "#151515", shirt: P.mint, style: "bob" },
+  sol: { bg: "#ffeec2", skin: "#6e4130", hair: "#1c1210", shirt: P.amber, style: "curly" },
+  kit: { bg: "#e7e0ff", skin: "#f3d2b5", hair: "#b5462b", shirt: P.violet, style: "bun" },
+  ren: { bg: "#ffdcec", skin: "#8a5a42", hair: "#24160f", shirt: P.pink, style: "short", beard: true },
 };
-for (const open of [false, true]) {
-  for (let f = 0; f < FRAMES; f++) {
-    const svg = scene(1040, 520, open ? "#e6faf1" : "#e7f6fd", `${blobs(open ? "#c9f2de" : "#cdeefa", open ? "#fff1c9" : "#e4ddff")}
-      <rect x="0" y="448" width="1040" height="72" fill="${open ? "#c9f2de" : "#cdeefa"}"/>
-      <path d="M40 470 H1000" stroke="#fff" stroke-width="8" stroke-dasharray="26 22" stroke-linecap="round"/>
-      <rect x="820" y="150" width="150" height="300" rx="75" fill="${open ? "#ffd98a" : "#2aa7cf"}"/>
-      <rect x="820" y="150" width="150" height="300" rx="75" fill="none" stroke="${INK}" stroke-width="8"/>
-      ${open ? "" : `<circle cx="945" cy="310" r="8" fill="#ffc93c"/>`}
-      <rect x="826" y="96" width="138" height="40" rx="10" fill="${INK}"/>
-      <text x="895" y="124" font-family="Arial" font-weight="700" font-size="22" fill="#fff" text-anchor="middle">${open ? "COME IN" : "SOON"}</text>
-      ${open ? confetti(1040, 448, f, FRAMES, 40, 11) : ""}
-      ${queue(f, open)}
-      ${sparkle(150, 110, 1, "#ffc93c")}${sparkle(560, 80, 0.7, open ? "#3ecf8e" : "#9b8cff")}`);
-    writeFileSync(`${OUT}/frames/waitlist${open ? "-ready" : ""}-${String(f).padStart(2, "0")}.png`, png(svg));
-  }
+function person(p, size = 192) {
+  const hairBack = { long: `<path d="M50 92 q0 -58 46 -58 q46 0 46 58 v56 h-92z" fill="${p.hair}"/>`, bob: `<path d="M52 96 q0 -60 44 -60 q44 0 44 60 v22 h-88z" fill="${p.hair}"/>`, curly: `<circle cx="96" cy="70" r="46" fill="${p.hair}"/>`, bun: `<circle cx="96" cy="34" r="18" fill="${p.hair}"/>`, short: "" }[p.style];
+  const hairTop = {
+    long: `<path d="M60 78 q8 -34 36 -34 q30 0 38 34 q-30 -14 -74 0z" fill="${p.hair}"/>`,
+    bob: `<path d="M58 84 q4 -38 38 -38 q34 0 38 38 q-20 -18 -76 0z" fill="${p.hair}"/>`,
+    curly: `<g fill="${p.hair}"><circle cx="70" cy="58" r="16"/><circle cx="92" cy="48" r="17"/><circle cx="116" cy="54" r="16"/><circle cx="128" cy="72" r="12"/><circle cx="62" cy="76" r="12"/></g>`,
+    bun: `<path d="M60 82 q6 -38 36 -38 q30 0 36 38 q-34 -16 -72 0z" fill="${p.hair}"/>`,
+    short: `<path d="M60 80 q2 -36 36 -36 q34 0 36 32 q-10 -12 -30 -12 q-22 0 -42 16z" fill="${p.hair}"/>`,
+  }[p.style];
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 192 192"><defs><clipPath id="c"><circle cx="96" cy="96" r="96"/></clipPath></defs>
+    <g clip-path="url(#c)"><rect width="192" height="192" fill="${p.bg}"/>${hairBack}
+    <path d="M30 192 q0 -50 66 -50 q66 0 66 50z" fill="${p.shirt}"/><rect x="84" y="118" width="24" height="30" rx="10" fill="${p.skin}"/>
+    <ellipse cx="96" cy="88" rx="36" ry="42" fill="${p.skin}"/>
+    <circle cx="82" cy="90" r="4" fill="${INK}"/><circle cx="110" cy="90" r="4" fill="${INK}"/>
+    <path d="M84 108 q12 10 24 0" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
+    <ellipse cx="72" cy="102" rx="6" ry="3.5" fill="#ff7b7b" opacity="0.35"/><ellipse cx="120" cy="102" rx="6" ry="3.5" fill="#ff7b7b" opacity="0.35"/>
+    ${p.beard ? `<path d="M64 96 q32 52 64 0 q-6 34 -32 34 q-26 0 -32 -34z" fill="${p.hair}"/><path d="M86 108 q10 6 20 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>` : ""}
+    ${p.glasses ? `<g fill="none" stroke="${INK}" stroke-width="3"><circle cx="82" cy="90" r="11"/><circle cx="110" cy="90" r="11"/><path d="M93 90h6"/></g>` : ""}
+    ${hairTop}</g></svg>`;
 }
+for (const [name, p] of Object.entries(PEOPLE)) writeFileSync(`${OUT}/avatar-${name}.png`, png(person(p)));
 
-// ---- Win-back: a character with a heart balloon, waving, sparkles twinkling.
+// ---- Shared pieces of the product pictures.
+const W = 1040;
+const H = 520;
+const bg = (a, b, id = "g") => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#${id})"/>`;
+const windowAt = (x, y, w, h, title) => `<rect x="${x + 6}" y="${y + 10}" width="${w}" height="${h}" rx="18" fill="#000" opacity="0.10"/>
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="#fff"/>
+  <path d="M${x} ${y + 18} a18 18 0 0 1 18 -18 h${w - 36} a18 18 0 0 1 18 18 v26 h-${w}z" fill="#f6f7fb"/>
+  <circle cx="${x + 24}" cy="${y + 22}" r="6" fill="#ff5f57"/><circle cx="${x + 44}" cy="${y + 22}" r="6" fill="#febc2e"/><circle cx="${x + 64}" cy="${y + 22}" r="6" fill="#28c840"/>
+  <text x="${x + w / 2}" y="${y + 28}" font-family="Arial" font-size="15" font-weight="700" fill="${SOFT}" text-anchor="middle">${title}</text>
+  <path d="M${x} ${y + 44} h${w}" stroke="${LINE}" stroke-width="2"/>`;
+const face = (name, cx, cy, r) => `<image href="data:image/png;base64,${png(person(PEOPLE[name], r * 2)).toString("base64")}" x="${cx - r}" y="${cy - r}" width="${r * 2}" height="${r * 2}"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#fff" stroke-width="3"/>`;
+const cursor = (x, y, color, name) => `<g transform="translate(${x} ${y})"><path d="M0 0 l0 26 l7 -7 l6 13 l6 -3 l-6 -12 l10 0z" fill="${color}" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+  <rect x="18" y="26" width="${name.length * 10 + 18}" height="26" rx="13" fill="${color}"/><text x="${27}" y="44" font-family="Arial" font-size="15" font-weight="700" fill="#fff">${name}</text></g>`;
+const bar = (x, y, w, c, o = 1) => `<rect x="${x}" y="${y}" width="${w}" height="10" rx="5" fill="${c}" opacity="${o}"/>`;
+const cardAt = (x, y, tag, w1, who) => `<g><rect x="${x}" y="${y}" width="214" height="78" rx="12" fill="#fff" stroke="${LINE}" stroke-width="2"/>
+  <rect x="${x + 14}" y="${y + 14}" width="44" height="12" rx="6" fill="${tag}"/>${bar(x + 14, y + 36, w1, "#d1d5db")}${bar(x + 14, y + 54, w1 * 0.6, "#e5e7eb")}${face(who, x + 186, y + 52, 15)}</g>`;
+
+// ---- Team board: a card moves from To do to Doing, with two live cursors.
 for (let f = 0; f < FRAMES; f++) {
-  const dy = Math.sin((f / FRAMES) * Math.PI * 2) * 12;
-  const svg = scene(1040, 520, "#fff4e6", `${blobs("#ffe4c7", "#ffe0ea")}
-    <rect x="0" y="448" width="1040" height="72" fill="#ffe4c7"/>
-    <path d="M610 ${150 + dy} q-20 120 -40 200" fill="none" stroke="${INK}" stroke-width="3"/>
-    <path transform="translate(610 ${120 + dy}) scale(2.6)" d="M0 12 C-20 -2 -16 -22 0 -12 C16 -22 20 -2 0 12z" fill="#ff5d7a"/>
-    <ellipse cx="${598}" cy="${96 + dy}" rx="8" ry="12" fill="#fff" opacity="0.5" transform="rotate(-30 598 ${96 + dy})"/>
-    ${character({ x: 520, y: 362, s: 1.3, color: "teal", wave: wave(f), mouth: "open", extra: HAT.cap("#ff7a59") })}
-    ${character({ x: 250, y: 386, s: 0.8, color: "sun", hop: bob(f), mouth: "smile", armsUp: true })}
-    ${character({ x: 800, y: 390, s: 0.75, color: "lilac", hop: bob(f, 0.5), mouth: "open", extra: HAT.crown() })}
-    ${sparkle(360, 140, 1.3, "#ffc93c", f % 2 ? 1 : 0.4)}${sparkle(760, 200, 1, "#ff8fc7", f % 2 ? 0.4 : 1)}${sparkle(900, 110, 0.8, "#9b8cff")}${sparkle(160, 230, 0.7, "#3ecf8e", f % 3 ? 1 : 0.3)}`);
-  writeFileSync(`${OUT}/frames/win-back-${String(f).padStart(2, "0")}.png`, png(svg));
+  const t = ease(Math.min(1, f / (FRAMES - 3)));
+  const cols = [["To do", P.coral, 3], ["Doing", P.amber, 2], ["Done", P.mint, 3]];
+  let body = bg("#efeaff", "#ffe9e1") + `<circle cx="80" cy="460" r="120" fill="#fff" opacity="0.35"/><circle cx="980" cy="60" r="90" fill="#fff" opacity="0.35"/>` + windowAt(70, 34, 900, 452, "Northwind Design · Spring launch");
+  cols.forEach(([name, c, n], i) => {
+    const x = 96 + i * 290;
+    body += `<rect x="${x}" y="98" width="262" height="370" rx="14" fill="#f6f7fb"/><circle cx="${x + 22}" cy="122" r="7" fill="${c}"/><text x="${x + 38}" y="128" font-family="Arial" font-size="17" font-weight="700" fill="${INK}">${name}</text><text x="${x + 240}" y="128" font-family="Arial" font-size="15" fill="${SOFT}" text-anchor="end">${i === 0 ? (t < 0.5 ? 3 : 2) : i === 1 ? (t < 0.5 ? 2 : 3) : n}</text>`;
+    const who = ["maya", "leo", "ivy", "sol", "kit", "ren"];
+    const tags = [P.violet, P.sky, P.pink, P.teal];
+    for (let k = 0; k < (i === 1 ? 2 : 3); k++) {
+      if (i === 0 && k === 0) continue;
+      body += cardAt(x + 24, 146 + k * 94 + (i === 1 ? 94 : 0), tags[(i + k) % 4], 130 - k * 18, who[(i * 2 + k) % 6]);
+    }
+  });
+  const mx = 96 + 24 + t * 290;
+  const my = 146 + t * 0;
+  body += `<g transform="rotate(${Math.sin(t * Math.PI) * -4} ${mx + 107} ${my + 39})"><rect x="${mx + 4}" y="${my + 8}" width="214" height="78" rx="12" fill="#000" opacity="${0.1 * Math.sin(t * Math.PI)}"/>${cardAt(mx, my, P.violet, 150, "maya")}</g>`;
+  body += cursor(mx + 150, my + 50, P.coral, "Maya");
+  body += cursor(760 + Math.sin((f / FRAMES) * Math.PI * 2) * 30, 330 + Math.cos((f / FRAMES) * Math.PI * 2) * 16, P.sky, "Leo");
+  writeFileSync(`${OUT}/frames/team-board-${pad(f)}.png`, png(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${body}</svg>`));
 }
 
-// ---- Avatars: one head each, on a pastel circle.
-const AVATARS = [
-  ["maya", "coral", "#ffe0d6", HAT.beanie("#9b8cff")],
-  ["leo", "sky", "#d9f2fc", HAT.glasses()],
-  ["ivy", "mint", "#d6f7e8", HAT.sprout()],
-  ["sol", "sun", "#fff1c9", HAT.bow("#ff7a59")],
-  ["kit", "lilac", "#ebe7ff", HAT.cap("#3ecf8e")],
-  ["ren", "pink", "#ffe3f1", HAT.crown()],
-];
-for (const [name, color, bg, extra] of AVATARS) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192"><rect width="192" height="192" rx="96" fill="${bg}"/><g clip-path="url(#c)">${character({ x: 96, y: 118, s: 0.95, color, mouth: "smile", extra })}</g><defs><clipPath id="c"><circle cx="96" cy="96" r="96"/></clipPath></defs></svg>`;
-  writeFileSync(`${OUT}/avatar-${name}.png`, png(svg));
+// ---- Product dashboard (what they're waiting for): bars and a line grow in.
+for (let f = 0; f < FRAMES; f++) {
+  const g = f === 0 ? 1 : ease(Math.min(1, f / (FRAMES - 4)));
+  let body = bg("#e3f3ff", "#efe9ff") + `<circle cx="960" cy="470" r="140" fill="#fff" opacity="0.4"/>` + windowAt(70, 34, 900, 452, "Keel Studio");
+  body += `<rect x="70" y="78" width="190" height="408" fill="#f6f7fb"/><path d="M70 468 a18 18 0 0 0 18 18 h172 v-18z" fill="#f6f7fb"/>`;
+  [["Overview", P.violet], ["Reports", P.sky], ["Clients", P.mint], ["Invoices", P.amber], ["Settings", "#9ca3af"]].forEach(([n, c], i) => {
+    body += `${i === 0 ? `<rect x="84" y="${96 + i * 46}" width="162" height="36" rx="10" fill="#fff"/>` : ""}<rect x="100" y="${106 + i * 46}" width="16" height="16" rx="5" fill="${c}"/><text x="128" y="${120 + i * 46}" font-family="Arial" font-size="16" font-weight="${i === 0 ? 700 : 400}" fill="${INK}">${n}</text>`;
+  });
+  [["Revenue", "$48.2k", P.mint, "+12%"], ["Projects", "126", P.sky, "+8"], ["Hours", "1,940", P.violet, "+5%"]].forEach(([k, v, c, d], i) => {
+    const x = 284 + i * 228;
+    body += `<rect x="${x}" y="98" width="210" height="96" rx="14" fill="#fff" stroke="${LINE}" stroke-width="2"/><text x="${x + 18}" y="128" font-family="Arial" font-size="15" fill="${SOFT}">${k}</text><text x="${x + 18}" y="170" font-family="Arial" font-size="30" font-weight="700" fill="${INK}">${v}</text><rect x="${x + 136}" y="146" width="58" height="26" rx="13" fill="${c}" opacity="0.15"/><text x="${x + 165}" y="165" font-family="Arial" font-size="14" font-weight="700" fill="${c}" text-anchor="middle">${d}</text>`;
+  });
+  body += `<rect x="284" y="212" width="666" height="256" rx="14" fill="#fff" stroke="${LINE}" stroke-width="2"/><text x="304" y="244" font-family="Arial" font-size="16" font-weight="700" fill="${INK}">This year</text>`;
+  const hs = [70, 110, 90, 140, 120, 170, 150, 190, 175, 205];
+  hs.forEach((h, i) => {
+    const hh = h * g;
+    body += `<rect x="${318 + i * 62}" y="${448 - hh}" width="34" height="${hh}" rx="8" fill="${i % 2 ? P.violet : P.sky}" opacity="${i === hs.length - 1 ? 1 : 0.85}"/>`;
+  });
+  const pts = hs.map((h, i) => `${335 + i * 62},${430 - h * g - 20}`).join(" ");
+  body += `<polyline points="${pts}" fill="none" stroke="${P.coral}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`;
+  writeFileSync(`${OUT}/frames/dashboard-${pad(f)}.png`, png(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${body}</svg>`));
 }
 
-// ---- Feature icons for "what's new": a picture on a pastel tile.
-const tile = (bg, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="${bg}"/>${body}</svg>`;
+// ---- Welcome checklist (the spot is ready): steps tick off one by one.
+const STEPS = ["Claim your spot", "Name your studio", "Import a client", "Send your first invoice"];
+for (let f = 0; f < FRAMES; f++) {
+  const done = f === 0 ? 1 : Math.min(4, Math.floor(f / 2.5) + 1);
+  let body = bg("#dcfbef", "#fff3d6") + `<circle cx="90" cy="80" r="110" fill="#fff" opacity="0.4"/>` + windowAt(150, 34, 740, 452, "Keel Studio · Welcome");
+  body += `<text x="200" y="128" font-family="Arial" font-size="30" font-weight="700" fill="${INK}">Welcome in, Ava</text><text x="200" y="160" font-family="Arial" font-size="17" fill="${SOFT}">Four steps and you're set up.</text>`;
+  body += `<rect x="200" y="182" width="640" height="12" rx="6" fill="#eef0f4"/><rect x="200" y="182" width="${(640 * done) / 4}" height="12" rx="6" fill="${P.mint}"/>`;
+  STEPS.forEach((s, i) => {
+    const y = 218 + i * 62;
+    const ok = i < done;
+    body += `<rect x="200" y="${y}" width="640" height="50" rx="12" fill="${ok ? "#ecfdf5" : "#fff"}" stroke="${ok ? "#a7f3d0" : LINE}" stroke-width="2"/>
+      <circle cx="228" cy="${y + 25}" r="13" fill="${ok ? P.mint : "#fff"}" stroke="${ok ? P.mint : "#d1d5db"}" stroke-width="3"/>${ok ? `<path d="M221 ${y + 25} l5 5 l9 -10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` : ""}
+      <text x="256" y="${y + 31}" font-family="Arial" font-size="17" font-weight="${ok ? 700 : 400}" fill="${ok ? "#047857" : INK}">${s}</text>`;
+  });
+  for (let k = 0; k < 14 && done === 4; k++) body += `<rect x="${120 + ((k * 137 + f * 31) % 820)}" y="${(k * 71 + f * 40) % 460}" width="12" height="7" rx="3" fill="${Object.values(P)[k % 7]}" transform="rotate(${k * 40 + f * 30} ${126 + ((k * 137 + f * 31) % 820)} ${(k * 71 + f * 40) % 460})"/>`;
+  writeFileSync(`${OUT}/frames/welcome-${pad(f)}.png`, png(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${body}</svg>`));
+}
+
+// ---- Offline editor (win-back): editing offline, then syncing, then synced.
+for (let f = 0; f < FRAMES; f++) {
+  const phase = f < 5 ? "offline" : f < 9 ? "sync" : "done";
+  let body = bg("#fff1e0", "#ffe4ef") + `<circle cx="960" cy="90" r="120" fill="#fff" opacity="0.4"/>` + windowAt(110, 34, 820, 452, "Trip plan · Oyen");
+  const pill = { offline: ["Working offline", P.amber, "#fff7e6"], sync: ["Syncing…", P.sky, "#e8f5ff"], done: ["All changes synced", P.mint, "#e7f9f1"] }[phase];
+  body += `<rect x="690" y="92" width="214" height="38" rx="19" fill="${pill[2]}" stroke="${pill[1]}" stroke-width="2"/><circle cx="714" cy="111" r="7" fill="${pill[1]}"/><text x="730" y="117" font-family="Arial" font-size="16" font-weight="700" fill="${INK}">${pill[0]}</text>`;
+  body += `<text x="150" y="122" font-family="Arial" font-size="28" font-weight="700" fill="${INK}">Lisbon, 4 days</text>`;
+  const typed = 5;
+  [["Day 1 · Alfama walk, tram 28", P.coral], ["Day 2 · Sintra by train", P.violet], ["Day 3 · LX Factory, sunset at Miradouro", P.sky], ["Day 4 · Belém, pastéis", P.amber], ["Pack: adapter, light jacket", P.mint]].forEach(([s, c], i) => {
+    const y = 156 + i * 58;
+    const show = i < typed;
+    body += `<rect x="150" y="${y}" width="520" height="44" rx="10" fill="#f8f9fc"/><rect x="150" y="${y}" width="6" height="44" rx="3" fill="${c}"/>`;
+    if (show) body += `<text x="172" y="${y + 28}" font-family="Arial" font-size="17" fill="${INK}">${s}</text>`;
+    if (i === typed - 1 && phase === "offline" && f % 2 === 0) body += `<rect x="${178 + s.length * 8.6}" y="${y + 11}" width="3" height="22" fill="${INK}"/>`;
+  });
+  body += `<rect x="700" y="156" width="196" height="276" rx="14" fill="#f8f9fc"/><text x="716" y="186" font-family="Arial" font-size="15" font-weight="700" fill="${SOFT}">CHANGES</text>`;
+  const pend = phase === "offline" ? 5 : phase === "sync" ? 5 - (f - 4) : 0;
+  body += `<text x="716" y="236" font-family="Arial" font-size="46" font-weight="700" fill="${phase === "done" ? P.mint : P.amber}">${phase === "done" ? "✓" : pend}</text><text x="716" y="266" font-family="Arial" font-size="15" fill="${SOFT}">${phase === "done" ? "saved to the cloud" : "waiting to sync"}</text>`;
+  if (phase === "sync") body += `<rect x="716" y="292" width="160" height="10" rx="5" fill="#e5e7eb"/><rect x="716" y="292" width="${40 * (f - 4)}" height="10" rx="5" fill="${P.sky}"/>`;
+  body += `<g transform="translate(724 330)"><path d="M10 40 q-14 0 -14 -14 q0 -14 16 -14 q4 -16 22 -16 q20 0 22 20 q14 0 14 12 q0 12 -14 12z" fill="${phase === "offline" ? "#e5e7eb" : "#dbeafe"}"/>${phase === "offline" ? `<path d="M-2 -8 l70 60" stroke="${P.coral}" stroke-width="5" stroke-linecap="round"/>` : ""}</g>`;
+  writeFileSync(`${OUT}/frames/offline-${pad(f)}.png`, png(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${body}</svg>`));
+}
+
+// ---- Shared inbox (still).
+{
+  let body = bg("#ece7ff", "#e0f4ff") + windowAt(110, 34, 820, 452, "Support · Shared inbox");
+  [["Refund for order #2218", "maya", P.coral, "Maya"], ["Can I change my plan?", "leo", P.sky, "Leo"], ["Invoice address update", "ivy", P.mint, "Ivy"], ["Love the new export!", "sol", P.amber, "Sol"], ["Login link expired", "kit", P.violet, "Kit"]].forEach(([s, who, c, n], i) => {
+    const y = 100 + i * 74;
+    body += `<rect x="140" y="${y}" width="760" height="60" rx="12" fill="${i === 0 ? "#f5f3ff" : "#fff"}" stroke="${LINE}" stroke-width="2"/><circle cx="168" cy="${y + 30}" r="7" fill="${i < 2 ? P.coral : "#d1d5db"}"/><text x="190" y="${y + 36}" font-family="Arial" font-size="18" font-weight="${i < 2 ? 700 : 400}" fill="${INK}">${s}</text>
+      <rect x="${742}" y="${y + 16}" width="${n.length * 10 + 46}" height="28" rx="14" fill="${c}" opacity="0.15"/>${face(who, 758, y + 30, 12)}<text x="776" y="${y + 36}" font-family="Arial" font-size="15" font-weight="700" fill="${c}">${n}</text>`;
+  });
+  writeFileSync(`${OUT}/inbox.png`, png(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${body}</svg>`));
+}
+
+// ---- Feature icons: a picture on a pastel tile.
+const tile = (bgc, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="${bgc}"/>${body}</svg>`;
 const ICONS = {
   rocket: tile("#ffe0d6", `<g transform="rotate(35 96 96)"><path d="M96 28 q34 30 30 92 h-60 q-4 -62 30 -92z" fill="#fff" stroke="${INK}" stroke-width="6"/><circle cx="96" cy="78" r="14" fill="#4cc9f0" stroke="${INK}" stroke-width="6"/><path d="M66 104 l-20 26 h22z M126 104 l20 26 h-22z" fill="#ff7a59" stroke="${INK}" stroke-width="5"/><path d="M80 124 q16 40 32 0z" fill="#ffc93c"/></g>`),
   bolt: tile("#fff1c9", `<path d="M108 30 L58 108 h34 l-10 56 l52 -82 h-36z" fill="#ffc93c" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`),
@@ -172,6 +177,9 @@ const ICONS = {
   chat: tile("#ebe7ff", `<path d="M40 56 h112 a14 14 0 0 1 14 14 v50 a14 14 0 0 1 -14 14 h-62 l-30 24 v-24 h-20 a14 14 0 0 1 -14 -14 v-50 a14 14 0 0 1 14 -14z" fill="#9b8cff" stroke="${INK}" stroke-width="6"/><circle cx="72" cy="96" r="8" fill="#fff"/><circle cx="98" cy="96" r="8" fill="#fff"/><circle cx="124" cy="96" r="8" fill="#fff"/>`),
   phone: tile("#d9f2fc", `<rect x="62" y="30" width="68" height="132" rx="14" fill="#fff" stroke="${INK}" stroke-width="6"/><rect x="72" y="46" width="48" height="84" rx="6" fill="#4cc9f0"/><circle cx="96" cy="146" r="6" fill="${INK}"/><path d="M80 90 l10 10 l20 -22" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>`),
   heart: tile("#ffe3f1", `<path transform="translate(96 100) scale(3.6)" d="M0 12 C-20 -2 -16 -22 0 -12 C16 -22 20 -2 0 12z" fill="#ff5d7a" stroke="${INK}" stroke-width="1.6"/>`),
+  gift: tile("#ffe0d6", `<rect x="44" y="84" width="104" height="70" rx="10" fill="#ff7a59" stroke="${INK}" stroke-width="6"/><rect x="36" y="64" width="120" height="28" rx="8" fill="#ffc93c" stroke="${INK}" stroke-width="6"/><rect x="88" y="64" width="16" height="90" fill="#fff" stroke="${INK}" stroke-width="5"/><path d="M96 64 q-30 -34 -38 -8 q-4 12 38 8 q42 4 38 -8 q-8 -26 -38 8z" fill="#fff" stroke="${INK}" stroke-width="5"/>`),
+  shield: tile("#d6f7e8", `<path d="M96 32 l50 18 v40 q0 46 -50 70 q-50 -24 -50 -70 v-40z" fill="#3ecf8e" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M74 96 l16 16 l30 -32" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`),
+  key: tile("#fff1c9", `<circle cx="72" cy="96" r="26" fill="#ffc93c" stroke="${INK}" stroke-width="6"/><circle cx="72" cy="96" r="9" fill="#fff" stroke="${INK}" stroke-width="5"/><path d="M98 96 h56 v22 M134 96 v16" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/>`),
 };
 for (const [name, svg] of Object.entries(ICONS)) writeFileSync(`${OUT}/icon-${name}.png`, png(svg));
 console.log("drawn");

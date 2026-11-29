@@ -13,9 +13,9 @@ people's data is at stake. None of them was in the gallery, and nobody else in t
 | 6 | [**Free trial ending**](#6-free-trial-ending) | A free trial about to turn into a paid plan, or just end | Exact charge, day, time and card. Reminder at least 3 days ahead; 3 to 21 days for trials over 31 days (California) |
 | 7 | [**Review request**](#7-review-request) | Asking for a product review after delivery | No review gating: every star goes to the same public form. Thank-yous for any review (FTC 16 CFR 465). Not too soon, not too late |
 | 8 | [**Account deletion**](#8-account-deletion) | Answering a request to delete an account and its data | GDPR one month / CCPA 45 days, extension only with a reason. Every record kept needs a reason and an end date |
-| 9 | [**Team invite**](#9-team-invite) ✨ animated | A teammate invites someone into a workspace | Who sent it and to which address, what the role can and can't do (from the role), expiry within 30 days |
-| 10 | [**Waitlist**](#10-waitlist) ✨ animated | Joined, moved up, or your spot is ready | Real place in line, wait estimated only from the real invite rate, referral worth stated, spot held for a set time |
-| 11 | [**Win-back**](#11-win-back) ✨ animated | Asking someone who cancelled to come back | Only what shipped since they left; leads with what they asked for; offer states the price after; not before 30 days |
+| 9 | [**Team invite**](#9-team-invite) 🖼 pictures | A teammate invites someone into a workspace | Who sent it and to which address, what the role can and can't do (from the role), expiry within 30 days |
+| 10 | [**Waitlist**](#10-waitlist) 🖼 pictures | Joined, moved up, or your spot is ready | Real place in line, wait estimated only from the real invite rate, referral worth stated, spot held for a set time |
+| 11 | [**Win-back**](#11-win-back) 🖼 pictures | Asking someone who cancelled to come back | Only what shipped since they left; leads with what they asked for; offer states the price after; not before 30 days |
 
 All eleven follow one idea: **every claim comes from data, never from copy.** A person or an AI agent fills in the facts
 (dates, decline codes, inventory, prices, what was exposed), and the template writes the words. If the facts don't add
@@ -216,23 +216,25 @@ built so it can't be used to collect only good ones.
 |---|---|---|
 | ![](docs/screenshots/account-deletion.1-scheduled.orbit.png) | ![](docs/screenshots/account-deletion.2-completed.quarry.png) | ![](docs/screenshots/account-deletion.3-extended.slow-signals.png) |
 
-## The illustrated three
+## Pictures in the newest three
 
-Templates 9 to 11 open with cartoon scenes drawn for them: a cast of round characters, drawn as SVG and rendered to
-animated GIFs (`_scripts/draw-illustrations.mjs`, then `_scripts/make-gifs.py`). Each GIF's first frame is a complete
-picture, because classic Outlook only shows that frame. Each template has an optional `illustration` field for your
-own art, and the avatars and feature icons are ordinary image fields.
+Templates 9 to 11 mix their write-up with pictures: product screenshots between the paragraphs (some of them animated
+GIFs: cards moving on a team board with live cursors, a dashboard's chart drawing itself, a checklist ticking off, an
+offline editor syncing), people's avatars, and colored icons beside each feature. All of it is drawn in
+`_scripts/draw-illustrations.mjs` and joined into GIFs by `_scripts/make-gifs.py`. Each GIF's first frame is a
+complete picture, because classic Outlook only shows that frame. Every picture is an ordinary image field, so a real
+product swaps in its own screenshots.
 
-| Team invite | Waitlist | Your spot is ready | Win-back |
+| Team board (invite) | Dashboard (waitlist) | Welcome (spot ready) | Offline sync (win-back) |
 |---|---|---|---|
-| ![](_assets/illustrations/team-invite.gif) | ![](_assets/illustrations/waitlist.gif) | ![](_assets/illustrations/waitlist-ready.gif) | ![](_assets/illustrations/win-back.gif) |
+| ![](_assets/illustrations/team-board.gif) | ![](_assets/illustrations/dashboard.gif) | ![](_assets/illustrations/welcome.gif) | ![](_assets/illustrations/offline.gif) |
 
 ## 9. Team invite
 
 `emails/team-invite/template.tsx`: `teamInvite(brand)`. Invites are a favourite disguise for phishing, so this one
 is explicit:
 
-- **Who and to whom:** the inviter's name, photo and address, and "This invite is for leo@…". The links can only go
+- **Who and to whom:** the inviter's photo, name and address in the band, a picture of the workspace, and "This invite is for leo@…". The links can only go
   to the brand's own domains.
 - **What the role means is worked out from `role`** (viewer, member, admin), not written by hand. An admin invite
   always says it can manage billing and remove people, and a viewer invite says what it can't do.
@@ -247,15 +249,17 @@ is explicit:
 
 ## 10. Waitlist
 
-`emails/waitlist/template.tsx`: `waitlist(brand)`. Three kinds: `joined`, `moved` and `ready`. The illustration shows
-the line with the reader marked **YOU**. When the spot is ready, the door opens and the confetti falls.
+`emails/waitlist/template.tsx`: `waitlist(brand)`. Three kinds: `joined`, `moved` and `ready`. The band shows their
+place in big type with a bar of the line. The write-up explains how the line works, followed by a picture of the
+product, its features with icons, and a timeline from the day they joined to their expected turn.
 
 - **The place is real:** a big "#1,284", the bar, and the people ahead and behind all come from `position` and
   `total`. A spot past the end of the line, or a "move up" to a worse spot, is refused.
 - **No invented wait:** "~4 wks" appears only when `invitesPerWeek` is given, and is worked out from it.
 - **The referral says what it's worth:** "Skip ahead 50 spots per friend", and how many friends joined so far.
-- **A ready spot is held for a set time** (24 hours to 7 days), and the email gives the exact end. There's no way in
-  before the spot is ready.
+- **No invented wait:** the timeline's "Your turn" date is also worked out from the invite rate, and left out without it.
+- **A ready spot is held for a set time** (24 hours to 7 days): "72 hours" in the band, and the exact end in the
+  write-up and the timeline. There's no way in before the spot is ready.
 
 | Joined | Moved up (#962 → #812) | Your spot is ready |
 |---|---|---|
@@ -266,8 +270,8 @@ the line with the reader marked **YOU**. When the spot is ready, the door opens 
 `emails/win-back/template.tsx`: `winBack(brand)`. Most win-back emails are a guilt trip and a coupon. This one answers
 the reason they left.
 
-- **Only real news:** each item in "What's new since you left" has its icon and must have shipped after they
-  cancelled and before this email. Old features and roadmap promises are refused.
+- **Only real news:** the lead item gets a picture (a GIF can show it working) and the others an icon. Each must have
+  shipped after they cancelled and before this email. Old features and roadmap promises are refused.
 - **It answers their reason:** if they left over a missing feature (`reason: "missing-feature"`), an item has to be
   marked `requested`. It leads the email ("You asked for offline mode. It's here.") and is highlighted.
 - **An honest offer:** "$14.40 a month for 3 months, then $24.00", with the code and its end date.
@@ -386,7 +390,7 @@ _brand.ts, _brands/     the gallery's brand contract and its nine sample brands
 _test/                  the gallery's test: every design checked and rendered in every brand
 _scripts/               preview, guardrails, and the script that draws the product images
 _assets/products/       product images, drawn as SVG and rendered to PNG (draw-products.mjs)
-_assets/illustrations/  the cartoon scenes (animated GIFs), avatars and icons (draw-illustrations.mjs, make-gifs.py)
+_assets/illustrations/  product pictures (some animated GIFs), avatars and icons (draw-illustrations.mjs, make-gifs.py)
 ```
 
 The shared scaffolding (`_brand.ts`, `_brands/`, `_companies/`, `_test/`, `_scripts/`, fonts and logos in `_assets/`)

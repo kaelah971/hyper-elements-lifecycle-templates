@@ -8,6 +8,7 @@ export default function Viewer() {
       inviter={{ name: "Ren Okafor", email: "ren@studio.example" }}
       invitee="client@acme.example"
       team="Acme rebrand"
+      about="sharing drafts of the new identity"
       role="viewer"
       note="Here's where we'll share drafts. Comment on anything."
       members={[{ name: "Ren Okafor" }, { name: "Kit Moreau" }, { name: "Ivy Chen" }]}

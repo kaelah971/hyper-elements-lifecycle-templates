@@ -11,6 +11,8 @@ export default function Admin() {
       inviter={{ name: "Leo Brandt", email: "leo@harbor.example", avatar: face("leo") }}
       invitee="sol@harbor.example"
       team="Harbor Ops"
+      about="running support and operations"
+      preview={{ src: `${ART}inbox.png`, width: 1040, height: 520 }}
       role="admin"
       members={[
         { name: "Leo", avatar: face("leo") },

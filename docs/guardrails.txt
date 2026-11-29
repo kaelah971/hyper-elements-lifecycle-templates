@@ -104,7 +104,7 @@
 
 ✗ Invite: 'join us' on a look-alike domain
     info email/more-checks at root: Email client checks (what classic Outlook, Gmail, Apple Mail and other clients remove or change, from caniemail's tables and captures of the real clients) come from @hyper-elements/email-clients Fix: npm i @hyper-elements/email-clients, then validate(email, { plugins: [await emailClients()] })
-    error template/link-domain at root.children[0].children[1].children[1].children[3].props.href: orbit-invites.example.net isn't one of emails.TeamInvite's domains (orbit.example, *.orbit.example) (required by emails.TeamInvite)
+    error template/link-domain at root.children[0].children[1].children[1].children[1].children[0].props.href: orbit-invites.example.net isn't one of emails.TeamInvite's domains (orbit.example, *.orbit.example) (required by emails.TeamInvite)
 
 ✗ Waitlist: spot #12,000 in a line of 9,870
     error template/render at root: emails.Waitlist's render threw: position (12000) is past the end of the line (9870 people)
