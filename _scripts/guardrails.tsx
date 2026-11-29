@@ -14,6 +14,9 @@ import breach from "../emails/breach-notice/template";
 import trial from "../emails/trial-ending/template";
 import review from "../emails/review-request/template";
 import deletion from "../emails/account-deletion/template";
+import invite from "../emails/team-invite/template";
+import line from "../emails/waitlist/template";
+import back from "../emails/win-back/template";
 
 const P = "https://hyperelements.dev/generated/gallery/assets/products/";
 const pay = { ...payment.example } as Record<string, unknown>;
@@ -24,6 +27,9 @@ const br = { ...breach.example } as Record<string, unknown>;
 const tr = { ...trial.example } as Record<string, unknown>;
 const rv = { ...review.example } as Record<string, unknown>;
 const dl = { ...deletion.example } as Record<string, unknown>;
+const ti = { ...invite.example } as Record<string, unknown>;
+const wl = { ...line.example } as Record<string, unknown>;
+const wb = { ...back.example } as Record<string, unknown>;
 const mug = (cart.example as unknown as { items: readonly object[] }).items[0];
 
 type Checkable = { check: (values: never) => { valid: boolean; diagnostics: readonly Diagnostic[] } };
@@ -61,6 +67,16 @@ const cases: Array<[string, Checkable, Record<string, unknown>]> = [
   ["Deletion: records kept with no end date beyond the deletion", deletion, { ...dl, kept: [{ what: "Invoices", why: "Tax law", until: "2026-12-01" }] }],
   ["Deletion: a scheduled deletion with no way to undo it", deletion, { ...dl, undoLink: undefined }],
   ["Deletion: a data download that outlasts the deletion", deletion, { ...dl, exportLink: "https://orbit.example/export", exportUntil: "2026-12-31" }],
+  ["Invite: a link that never expires (a year)", invite, { ...ti, expiresOn: "2027-11-29" }],
+  ["Invite: an invite that already expired", invite, { ...ti, expiresOn: "2026-11-28" }],
+  ["Invite: 'join us' on a look-alike domain", invite, { ...ti, acceptLink: "https://orbit-invites.example.net/join" }],
+  ["Waitlist: spot #12,000 in a line of 9,870", line, { ...wl, position: 12000 }],
+  ["Waitlist: 'moved up' to a worse spot", line, { ...wl, kind: "moved", previousPosition: 900 }],
+  ["Waitlist: 'your spot is ready' with no way in", line, { ...wl, kind: "ready" }],
+  ["Win-back: sent a week after they cancelled", back, { ...wb, sentOn: "2026-09-19" }],
+  ["Win-back: 'new' feature that shipped before they left", back, { ...wb, news: [{ ...(wb.news as object[])[0], shippedOn: "2026-08-01" }] }],
+  ["Win-back: a roadmap promise listed as news", back, { ...wb, news: [{ ...(wb.news as object[])[0], shippedOn: "2027-01-15" }] }],
+  ["Win-back: left over a missing feature, none delivered", back, { ...wb, reason: "missing-feature" }],
 ];
 
 for (const [name, tpl, values] of cases) {

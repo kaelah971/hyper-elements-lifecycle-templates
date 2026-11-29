@@ -95,3 +95,34 @@
 
 ✗ Deletion: a data download that outlasts the deletion
     error template/render at root: emails.AccountDeletion's render threw: the download (until 2026-12-31) can't outlast the deletion (2026-12-11)
+
+✗ Invite: a link that never expires (a year)
+    error template/render at root: emails.TeamInvite's render threw: the invite lasts 365 days: an invite link should expire within 30 days, so an old email can't be used to get in
+
+✗ Invite: an invite that already expired
+    error template/render at root: emails.TeamInvite's render threw: expiresOn (2026-11-28) has to be after sentOn (2026-11-29): an invite that's already expired can't be accepted
+
+✗ Invite: 'join us' on a look-alike domain
+    info email/more-checks at root: Email client checks (what classic Outlook, Gmail, Apple Mail and other clients remove or change, from caniemail's tables and captures of the real clients) come from @hyper-elements/email-clients Fix: npm i @hyper-elements/email-clients, then validate(email, { plugins: [await emailClients()] })
+    error template/link-domain at root.children[0].children[1].children[1].children[3].props.href: orbit-invites.example.net isn't one of emails.TeamInvite's domains (orbit.example, *.orbit.example) (required by emails.TeamInvite)
+
+✗ Waitlist: spot #12,000 in a line of 9,870
+    error template/render at root: emails.Waitlist's render threw: position (12000) is past the end of the line (9870 people)
+
+✗ Waitlist: 'moved up' to a worse spot
+    error template/render at root: emails.Waitlist's render threw: previousPosition (900) isn't behind position (1284): that's not moving up
+
+✗ Waitlist: 'your spot is ready' with no way in
+    error template/render at root: emails.Waitlist's render threw: accessLink is required for kind "ready": it's how they claim the spot
+
+✗ Win-back: sent a week after they cancelled
+    error template/render at root: emails.WinBack's render threw: they cancelled 7 days ago: wait at least 30 days before asking them back (from 2026-10-12)
+
+✗ Win-back: 'new' feature that shipped before they left
+    error template/render at root: emails.WinBack's render threw: news[0] (Offline mode) shipped on 2026-08-01, before they cancelled: it isn't new since they left
+
+✗ Win-back: a roadmap promise listed as news
+    error template/render at root: emails.WinBack's render threw: news[0] (Offline mode) ships on 2027-01-15, after this email: only list what's live now
+
+✗ Win-back: left over a missing feature, none delivered
+    error template/render at root: emails.WinBack's render threw: they left over a missing feature: mark the item that answers it with requested: true, or don't send this yet

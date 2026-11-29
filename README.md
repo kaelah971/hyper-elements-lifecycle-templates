@@ -1,6 +1,6 @@
 # Lifecycle templates for Hyper Elements
 
-Eight [Hyper Elements](https://hyperelements.dev) templates for the messages a business sends when money, a promise or
+Eleven [Hyper Elements](https://hyperelements.dev) templates for the messages a business sends when money, a promise or
 people's data is at stake. None of them was in the gallery, and nobody else in the challenge built them:
 
 | # | Template | What it's for | Rules it enforces |
@@ -13,16 +13,19 @@ people's data is at stake. None of them was in the gallery, and nobody else in t
 | 6 | [**Free trial ending**](#6-free-trial-ending) | A free trial about to turn into a paid plan, or just end | Exact charge, day, time and card. Reminder at least 3 days ahead; 3 to 21 days for trials over 31 days (California) |
 | 7 | [**Review request**](#7-review-request) | Asking for a product review after delivery | No review gating: every star goes to the same public form. Thank-yous for any review (FTC 16 CFR 465). Not too soon, not too late |
 | 8 | [**Account deletion**](#8-account-deletion) | Answering a request to delete an account and its data | GDPR one month / CCPA 45 days, extension only with a reason. Every record kept needs a reason and an end date |
+| 9 | [**Team invite**](#9-team-invite) ✨ animated | A teammate invites someone into a workspace | Who sent it and to which address, what the role can and can't do (from the role), expiry within 30 days |
+| 10 | [**Waitlist**](#10-waitlist) ✨ animated | Joined, moved up, or your spot is ready | Real place in line, wait estimated only from the real invite rate, referral worth stated, spot held for a set time |
+| 11 | [**Win-back**](#11-win-back) ✨ animated | Asking someone who cancelled to come back | Only what shipped since they left; leads with what they asked for; offer states the price after; not before 30 days |
 
-All eight follow one idea: **every claim comes from data, never from copy.** A person or an AI agent fills in the facts
+All eleven follow one idea: **every claim comes from data, never from copy.** A person or an AI agent fills in the facts
 (dates, decline codes, inventory, prices, what was exposed), and the template writes the words. If the facts don't add
 up, or the law's conditions aren't met, the template refuses the design instead of sending something untrue.
 
-![Eight emails rendered from the templates, in different sample brands](docs/hero.png)
+![Eleven emails rendered from the templates, in different sample brands](docs/hero.png)
 
 > Built for the [Hyper Elements Template Challenge](https://github.com/hyper-elements/hyper-elements/discussions/209).
 > Every template follows the official gallery's format: `template(brand)`, designs in `designs/`, and checked and
-> rendered in all nine sample brands (102 tests). They could go into the gallery's `templates/` folder as they are.
+> rendered in all nine sample brands (135 tests). They could go into the gallery's `templates/` folder as they are.
 >
 > Templates 3 to 8 encode legal requirements as checks. They're a careful starting point, **not legal advice**: check
 > them against the laws that apply to you.
@@ -213,9 +216,72 @@ built so it can't be used to collect only good ones.
 |---|---|---|
 | ![](docs/screenshots/account-deletion.1-scheduled.orbit.png) | ![](docs/screenshots/account-deletion.2-completed.quarry.png) | ![](docs/screenshots/account-deletion.3-extended.slow-signals.png) |
 
+## The illustrated three
+
+Templates 9 to 11 open with cartoon scenes drawn for them: a cast of round characters, drawn as SVG and rendered to
+animated GIFs (`_scripts/draw-illustrations.mjs`, then `_scripts/make-gifs.py`). Each GIF's first frame is a complete
+picture, because classic Outlook only shows that frame. Each template has an optional `illustration` field for your
+own art, and the avatars and feature icons are ordinary image fields.
+
+| Team invite | Waitlist | Your spot is ready | Win-back |
+|---|---|---|---|
+| ![](_assets/illustrations/team-invite.gif) | ![](_assets/illustrations/waitlist.gif) | ![](_assets/illustrations/waitlist-ready.gif) | ![](_assets/illustrations/win-back.gif) |
+
+## 9. Team invite
+
+`emails/team-invite/template.tsx`: `teamInvite(brand)`. Invites are a favourite disguise for phishing, so this one
+is explicit:
+
+- **Who and to whom:** the inviter's name, photo and address, and "This invite is for leo@…". The links can only go
+  to the brand's own domains.
+- **What the role means is worked out from `role`** (viewer, member, admin), not written by hand. An admin invite
+  always says it can manage billing and remove people, and a viewer invite says what it can't do.
+- **Real faces:** up to five members with their avatars (or initials), plus "+8 more" from `memberCount`. A count
+  smaller than the faces shown is refused.
+- **It expires:** 1 to 30 days after it's sent, and the email says the day. An expired invite is refused, and the
+  footer says that ignoring it is safe.
+
+| Member, with a note | Admin, small team | Viewer, initials instead of photos |
+|---|---|---|
+| ![](docs/screenshots/team-invite.1-member.orbit.png) | ![](docs/screenshots/team-invite.2-admin.keel.png) | ![](docs/screenshots/team-invite.3-viewer-no-photos.ember.png) |
+
+## 10. Waitlist
+
+`emails/waitlist/template.tsx`: `waitlist(brand)`. Three kinds: `joined`, `moved` and `ready`. The illustration shows
+the line with the reader marked **YOU**. When the spot is ready, the door opens and the confetti falls.
+
+- **The place is real:** a big "#1,284", the bar, and the people ahead and behind all come from `position` and
+  `total`. A spot past the end of the line, or a "move up" to a worse spot, is refused.
+- **No invented wait:** "~4 wks" appears only when `invitesPerWeek` is given, and is worked out from it.
+- **The referral says what it's worth:** "Skip ahead 50 spots per friend", and how many friends joined so far.
+- **A ready spot is held for a set time** (24 hours to 7 days), and the email gives the exact end. There's no way in
+  before the spot is ready.
+
+| Joined | Moved up (#962 → #812) | Your spot is ready |
+|---|---|---|
+| ![](docs/screenshots/waitlist.1-joined.keel.png) | ![](docs/screenshots/waitlist.2-moved.pith.png) | ![](docs/screenshots/waitlist.3-ready.oyen.png) |
+
+## 11. Win-back
+
+`emails/win-back/template.tsx`: `winBack(brand)`. Most win-back emails are a guilt trip and a coupon. This one answers
+the reason they left.
+
+- **Only real news:** each item in "What's new since you left" has its icon and must have shipped after they
+  cancelled and before this email. Old features and roadmap promises are refused.
+- **It answers their reason:** if they left over a missing feature (`reason: "missing-feature"`), an item has to be
+  marked `requested`. It leads the email ("You asked for offline mode. It's here.") and is highlighted.
+- **An honest offer:** "$14.40 a month for 3 months, then $24.00", with the code and its end date.
+- **Saved work** is mentioned only with the date it's deleted (`keptUntil`), and only while that's still ahead.
+- No "we're so sad" or "last chance", and it can't go out until 30 days after they cancelled. It's a marketing email,
+  so an unsubscribe link is required.
+
+| Asked for a feature: it shipped | Left over price: news and an offer | Weren't using it |
+|---|---|---|
+| ![](docs/screenshots/win-back.1-asked-for-it.oyen.png) | ![](docs/screenshots/win-back.2-price-offer.slow-signals.png) | ![](docs/screenshots/win-back.3-not-using.casa-albero.png) |
+
 ## What it refuses
 
-`npm run guardrails` gives the templates 32 sets of values that a careless person or a confused agent might send, and
+`npm run guardrails` gives the templates 42 sets of values that a careless person or a confused agent might send, and
 prints what `check()` says back. Every case is refused before it could render. The first ten:
 
 ```text
@@ -241,7 +307,7 @@ prints what `check()` says back. Every case is refused before it could render. T
     error template/asset-aspect at values.items[0].image: Photo is 1200×400, 3:1; it takes 1:1 or narrower
 ```
 
-The other 22 cover templates 3 to 8: an increase with 10 days' notice, a renewal reminder 3 days ahead, "thrilled to share" in the reason, a delay notice sent after the promised date, six weeks late with no way to consent, "out of an abundance of caution", ID numbers with no credit monitoring, a UK notice with no regulator, a trial reminder the day before the charge, a 60-day trial reminded 40 days early, a review request two days after delivery, a thank-you only for 5-star reviews, "if you loved it", a GDPR deletion 60 days out with no reason, kept records with no real end date, a deletion with no undo, and a data download that outlasts the deletion. See the [full output](docs/guardrails.txt).
+The other 32 cover templates 3 to 11: an increase with 10 days' notice, a renewal reminder 3 days ahead, "thrilled to share" in the reason, a delay notice sent after the promised date, six weeks late with no way to consent, "out of an abundance of caution", ID numbers with no credit monitoring, a UK notice with no regulator, a trial reminder the day before the charge, a 60-day trial reminded 40 days early, a review request two days after delivery, a thank-you only for 5-star reviews, "if you loved it", a GDPR deletion 60 days out with no reason, kept records with no real end date, a deletion with no undo, a data download that outlasts the deletion, an invite valid for a year, spot #12,000 in a line of 9,870, a win-back a week after cancelling, a feature from before they left listed as new, and a roadmap promise listed as shipped. See the [full output](docs/guardrails.txt).
 
 ## How Hyper Elements is used
 
@@ -263,7 +329,7 @@ Requires Node 20 or newer.
 
 ```bash
 npm install
-npm test              # every design and example: checked and rendered in all 9 sample brands (102 tests)
+npm test              # every design and example: checked and rendered in all 9 sample brands (135 tests)
 npm run guardrails    # the refusals above
 npm run preview       # writes .preview/index.html: every design in every brand, side by side
 npm run pdfs         # writes the breach letters as PDFs into docs/pdf/
@@ -311,12 +377,16 @@ emails/
   trial-ending/         trialEnding(brand): three designs
   review-request/       reviewRequest(brand): three designs
   account-deletion/     accountDeletion(brand): three designs
+  team-invite/          teamInvite(brand): three designs
+  waitlist/             waitlist(brand): three designs
+  win-back/             winBack(brand): three designs
 documents/
   breach-letter/        breachLetter(brand): the same three, as A4 PDF letters
 _brand.ts, _brands/     the gallery's brand contract and its nine sample brands
 _test/                  the gallery's test: every design checked and rendered in every brand
 _scripts/               preview, guardrails, and the script that draws the product images
 _assets/products/       product images, drawn as SVG and rendered to PNG (draw-products.mjs)
+_assets/illustrations/  the cartoon scenes (animated GIFs), avatars and icons (draw-illustrations.mjs, make-gifs.py)
 ```
 
 The shared scaffolding (`_brand.ts`, `_brands/`, `_companies/`, `_test/`, `_scripts/`, fonts and logos in `_assets/`)
