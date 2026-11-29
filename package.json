@@ -1,0 +1,30 @@
+{
+  "name": "lifecycle-templates",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Two Hyper Elements templates for the revenue emails every store and SaaS sends: payment recovery (dunning) and cart / back-in-stock reminders.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "preview": "tsx _scripts/preview.tsx"
+  },
+  "devDependencies": {
+    "@hyper-elements/cli": "0.3.3",
+    "@hyper-elements/email-clients": "0.5.3",
+    "@hyper-elements/lint": "0.1.11",
+    "@hyper-elements/react": "0.5.2",
+    "@react-pdf/renderer": "4.9.0",
+    "@resvg/resvg-js": "2.6.2",
+    "@types/node": "^24.9.1",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "satori": "0.33.5",
+    "tsx": "^4.20.5",
+    "typescript": "^5.6.3",
+    "vitest": "^3.2.4"
+  }
+}
