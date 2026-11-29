@@ -14,7 +14,7 @@
  * and the domains its links may go to (with its payment processor's, for the page that updates the card).
  */
 import { Fragment } from "react";
-import { Button, Column, Divider, Email, Heading, Image, Link, Row, Text, prop, token } from "@hyper-elements/react";
+import { Button, Column, Divider, Email, Heading, Image, Link, Row, Span, Text, prop, token } from "@hyper-elements/react";
 import { template } from "@hyper-elements/react/template";
 import { lint } from "@hyper-elements/lint";
 import type { Brand } from "../../_brand";
@@ -170,6 +170,13 @@ export function paymentRecovery(brand: Brand) {
           : [{ at: pauses, label: `Access pauses (${v.plan})`, done: false, strong: true }]),
       ].sort((a, b) => a.at - b.at);
 
+
+      // How much of the grace period is gone, for the bar in the header.
+      const elapsed = Math.max(0, Math.min(v.graceDays, Math.round((sent - failed) / DAY)));
+      const onBand = { color: token("colors.primaryForeground") } as const;
+      const label = { fontSize: token("fontSizes.small"), fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase" } as const;
+      const rule = { borderTop: { width: 1, style: "solid", color: token("colors.border") } } as const;
+
       return (
         <Email
           width={600}
@@ -179,99 +186,117 @@ export function paymentRecovery(brand: Brand) {
           dir={brand.dir}
           theme={brand.theme}
           fonts={brand.fonts}
-          style={{ backgroundColor: token("colors.background"), color: token("colors.foreground"), fontSize: token("fontSizes.body"), lineHeight: token("lineHeights.body") }}
+          style={{ backgroundColor: token("colors.surface"), color: token("colors.foreground"), fontSize: token("fontSizes.body"), lineHeight: token("lineHeights.body") }}
         >
-          <Column style={{ padding: token("spacing.xl"), gap: token("spacing.lg"), mobile: { padding: token("spacing.md") } }}>
-            <Row stackOnMobile={false} style={{ alignItems: "center", gap: token("spacing.md") }}>
+          <Column style={{ padding: [token("spacing.lg"), token("spacing.md")], gap: token("spacing.md"), mobile: { padding: [token("spacing.md"), token("spacing.xs")] } }}>
+            <Row stackOnMobile={false} style={{ alignItems: "center", gap: token("spacing.md"), padding: [0, token("spacing.xs")] }}>
               <Column>
-                <Image src={{ src: brand.logo.src, width: brand.logo.width, height: brand.logo.height }} alt={brand.logo.alt} style={{ width: 140 }} />
+                <Image src={{ src: brand.logo.src, width: brand.logo.width, height: brand.logo.height }} alt={brand.logo.alt} style={{ width: 132 }} />
               </Column>
               <Column>
-                <Text style={{ ...small, textAlign: "right", fontWeight: 700, letterSpacing: 1 }}>
-                  {{ first: "BILLING", reminder: "BILLING · REMINDER", final: "BILLING · FINAL NOTICE", recovered: "BILLING · RESOLVED" }[notice]}
-                </Text>
+                <Text style={{ ...small, textAlign: "right" }}>{{ first: "Billing", reminder: "Billing reminder", final: "Final notice", recovered: "Billing · resolved" }[notice]}</Text>
               </Column>
             </Row>
 
-            <Column style={{ gap: token("spacing.sm") }}>
-              <Heading level={1}>{heading}</Heading>
-              <Text field="customer">{`Hi ${v.customer},`}</Text>
-              <Text field="reason">{intro}</Text>
-            </Column>
-
-            <Column
-              style={{
-                backgroundColor: token("colors.surface"),
-                padding: token("spacing.lg"),
-                gap: token("spacing.md"),
-                borderRadius: token("radii.md"),
-                mobile: { padding: token("spacing.md") },
-              }}
-            >
-              <Row stackOnMobile={false} style={{ gap: token("spacing.md"), alignItems: "end" }}>
-                <Column style={{ gap: 2 }}>
-                  <Text style={small}>{recovered ? "Paid" : "Amount due"}</Text>
-                  <Text field="amount" style={{ fontSize: 30, fontWeight: 700, lineHeight: 1.15 }}>{amount}</Text>
-                  <Text field="plan" style={small}>{v.plan}</Text>
-                </Column>
-                <Column style={{ gap: 2 }}>
-                  <Text style={{ ...small, textAlign: "right" }}>{recovered ? "Card" : "Card on file"}</Text>
-                  <Text field="card.last4" style={{ fontWeight: 700, textAlign: "right" }}>{`${v.card.network} •••• ${v.card.last4}`}</Text>
-                  {reason === "expired" && !recovered ? <Text field="card.expires" style={{ ...small, textAlign: "right" }}>{`Expired ${v.card.expires}`}</Text> : null}
-                </Column>
-              </Row>
-              <Divider style={{ borderTop: { width: 1, style: "solid", color: token("colors.border") } }} />
-              <Column style={{ gap: token("spacing.sm") }}>
-                {steps.map((s, i) => (
-                  <Fragment key={i}>
-                    <Row stackOnMobile={false} style={{ gap: token("spacing.sm"), alignItems: "center" }}>
-                      <Column style={{ width: 16 }}>
-                        <Text style={{ fontSize: 14, lineHeight: 1, color: s.done ? token("colors.primary") : token("colors.muted") }}>{s.done ? "●" : "○"}</Text>
-                      </Column>
-                      <Column style={{ width: 72 }}>
-                        <Text style={{ ...small, fontWeight: 700, color: s.done ? token("colors.muted") : token("colors.foreground") }}>{day(s.at)}</Text>
-                      </Column>
-                      <Column>
-                        <Text style={{ fontWeight: s.strong ? 700 : 400, color: s.done && !s.strong ? token("colors.muted") : token("colors.foreground") }}>{s.label}</Text>
-                      </Column>
+            <Column style={{ backgroundColor: token("colors.background"), borderRadius: token("radii.md"), border: { width: 1, style: "solid", color: token("colors.border") }, overflow: "hidden" }}>
+              {/* The header band: the amount, and how much of the grace period is left. */}
+              <Column style={{ backgroundColor: token("colors.primary"), padding: [token("spacing.xl"), token("spacing.lg")], gap: token("spacing.sm"), mobile: { padding: [token("spacing.lg"), token("spacing.md")] } }}>
+                <Text style={{ ...label, ...onBand }}>{recovered ? "Payment received" : notice === "final" ? "Final notice" : "Payment failed"}</Text>
+                <Heading level={1} style={{ ...onBand, fontSize: 30, lineHeight: 1.2 }}>{heading}</Heading>
+                <Row stackOnMobile={false} style={{ gap: token("spacing.md"), alignItems: "end", padding: [token("spacing.sm"), 0, 0] }}>
+                  <Column>
+                    <Text field="amount" style={{ ...onBand, fontSize: 44, fontWeight: 800, lineHeight: 1.05, letterSpacing: -1 }}>{amount}</Text>
+                    <Text field="plan" style={{ ...onBand, fontSize: token("fontSizes.small") }}>{v.plan}</Text>
+                  </Column>
+                  <Column>
+                    <Text field="card.last4" style={{ ...onBand, textAlign: "right", fontWeight: 700 }}>{`${v.card.network} •••• ${v.card.last4}`}</Text>
+                    {reason === "expired" && !recovered ? (
+                      <Text field="card.expires" style={{ ...onBand, textAlign: "right", fontSize: token("fontSizes.small") }}>{`Expired ${v.card.expires}`}</Text>
+                    ) : null}
+                  </Column>
+                </Row>
+                {recovered ? null : (
+                  <Column style={{ gap: token("spacing.xs"), padding: [token("spacing.sm"), 0, 0] }}>
+                    <Row stackOnMobile={false} style={{ height: 8, borderRadius: 4, overflow: "hidden", backgroundColor: token("colors.primaryForeground") }}>
+                      {elapsed > 0 ? <Column style={{ flex: elapsed, height: 8, backgroundColor: token("colors.primaryForeground") }} /> : null}
+                      <Column style={{ flex: v.graceDays - elapsed, height: 8, backgroundColor: token("colors.primary"), border: { width: 2, style: "solid", color: token("colors.primaryForeground") } }} />
                     </Row>
-                  </Fragment>
-                ))}
+                    <Text style={{ ...onBand, fontSize: token("fontSizes.small") }}>
+                      {daysLeft === 1 ? `1 day left before access pauses on ${day(pauses)}` : `${daysLeft} of ${v.graceDays} days left before access pauses on ${day(pauses)}`}
+                    </Text>
+                  </Column>
+                )}
               </Column>
-              {!helps && !recovered ? (
-                <Text style={small}>{reason === "expired" ? "An expired card can't be charged, so there are no more automatic retries." : "Your bank has to hear from you first, so there are no automatic retries until you confirm."}</Text>
-              ) : null}
-            </Column>
 
-            {recovered ? null : (
-              <Column style={{ gap: token("spacing.sm") }}>
-                <Button
-                  field="updateLink"
-                  href={v.updateLink}
-                  style={{ borderRadius: token("radii.sm"), padding: [token("spacing.sm"), token("spacing.lg")], fontWeight: 700 }}
-                >
-                  {action}
-                </Button>
-                {notice === "final" ? (
-                  <Text style={small}>{`If you meant to cancel, you don't need to do anything: access simply pauses on ${day(pauses)}, and you won't be charged again.`}</Text>
+              <Column style={{ padding: token("spacing.lg"), gap: token("spacing.lg"), mobile: { padding: token("spacing.md") } }}>
+                <Column style={{ gap: token("spacing.sm") }}>
+                  <Text field="customer" style={{ fontWeight: 700 }}>{`Hi ${v.customer},`}</Text>
+                  <Text field="reason">{intro}</Text>
+                </Column>
+
+                {recovered ? null : (
+                  <Column style={{ gap: token("spacing.sm") }}>
+                    <Button
+                      field="updateLink"
+                      href={v.updateLink}
+                      style={{ borderRadius: token("radii.sm"), padding: [token("spacing.sm"), token("spacing.xl")], fontWeight: 700, fontSize: 17, mobile: { width: "100%" } }}
+                    >
+                      {`${action} →`}
+                    </Button>
+                    {notice === "final" ? (
+                      <Text style={small}>{`If you meant to cancel, you don't need to do anything: access simply pauses on ${day(pauses)}, and you won't be charged again.`}</Text>
+                    ) : null}
+                  </Column>
+                )}
+
+                <Column style={{ gap: token("spacing.sm") }}>
+                  <Text style={{ ...label, color: token("colors.muted") }}>{recovered ? "What happened" : "What happens next"}</Text>
+                  <Column style={{ border: { width: 1, style: "solid", color: token("colors.border") }, borderRadius: token("radii.sm") }}>
+                    {steps.map((s, i) => (
+                      <Fragment key={i}>
+                        {i > 0 ? <Divider style={rule} /> : null}
+                        <Row stackOnMobile={false} style={{ gap: token("spacing.sm"), alignItems: "center", padding: [token("spacing.sm"), token("spacing.md")] }}>
+                          <Column style={{ width: 18 }}>
+                            <Text style={{ fontSize: 14, lineHeight: 1, color: s.strong || s.done ? token("colors.primary") : token("colors.muted") }}>{s.strong ? "◆" : s.done ? "●" : "○"}</Text>
+                          </Column>
+                          <Column style={{ width: 64 }}>
+                            <Text style={{ ...small, fontWeight: 700, color: s.done ? token("colors.muted") : token("colors.foreground") }}>{day(s.at)}</Text>
+                          </Column>
+                          <Column>
+                            <Text style={{ fontWeight: s.strong ? 700 : 400, color: s.done && !s.strong ? token("colors.muted") : token("colors.foreground") }}>{s.label}</Text>
+                          </Column>
+                        </Row>
+                      </Fragment>
+                    ))}
+                  </Column>
+                  {!helps && !recovered ? (
+                    <Text style={small}>{reason === "expired" ? "An expired card can't be charged, so there are no more automatic retries." : "Your bank has to hear from you first, so there are no automatic retries until you confirm."}</Text>
+                  ) : null}
+                </Column>
+
+                {!recovered && (v.keptDays ?? 0) > 0 ? (
+                  <Row stackOnMobile={false} style={{ gap: token("spacing.sm"), backgroundColor: token("colors.surface"), padding: token("spacing.md"), borderRadius: token("radii.sm") }}>
+                    <Column style={{ width: 22 }}>
+                      <Text style={{ fontSize: 16, lineHeight: 1.3, color: token("colors.primary") }}>✓</Text>
+                    </Column>
+                    <Column>
+                      <Text field="keptDays" style={{ fontSize: token("fontSizes.small") }}>
+                        <Span style={{ fontWeight: 700 }}>{"Your data is safe. "}</Span>
+                        {`Nothing is deleted when access pauses: we keep it for ${v.keptDays} days, and it's all there when you come back.`}
+                      </Text>
+                    </Column>
+                  </Row>
                 ) : null}
               </Column>
-            )}
+            </Column>
 
-            <Column style={{ gap: token("spacing.xs") }}>
-              {!recovered && (v.keptDays ?? 0) > 0 ? (
-                <Text field="keptDays" style={small}>
-                  {`Your data is safe. Nothing is deleted when access pauses: we keep it for ${v.keptDays} days, and it's all there when you come back.`}
-                </Text>
-              ) : null}
+            <Column style={{ gap: token("spacing.xs"), alignItems: "center", textAlign: "center", padding: [token("spacing.sm"), token("spacing.md")] }}>
               <Text style={small}>
                 {"Questions about billing? "}
                 <Link href={brand.links.help}>Get help from {brand.name}</Link>
                 {brand.support?.phone ? `, or call ${brand.support.phone}${brand.support.hours ? ` (${brand.support.hours})` : ""}` : ""}.
               </Text>
-              {brand.legal || brand.address ? (
-                <Text style={small}>{[brand.legal?.entity ?? brand.name, brand.address].filter(Boolean).join(" · ")}</Text>
-              ) : null}
+              {brand.legal || brand.address ? <Text style={small}>{[brand.legal?.entity ?? brand.name, brand.address].filter(Boolean).join(" · ")}</Text> : null}
             </Column>
           </Column>
         </Email>

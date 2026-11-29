@@ -143,20 +143,22 @@ export function cartReminder(brand: Brand) {
           dir={brand.dir}
           theme={brand.theme}
           fonts={brand.fonts}
-          style={{ backgroundColor: token("colors.background"), color: token("colors.foreground"), fontSize: token("fontSizes.body"), lineHeight: token("lineHeights.body") }}
+          style={{ backgroundColor: token("colors.surface"), color: token("colors.foreground"), fontSize: token("fontSizes.body"), lineHeight: token("lineHeights.body") }}
         >
-          <Column style={{ padding: token("spacing.xl"), gap: token("spacing.lg"), mobile: { padding: token("spacing.md") } }}>
-            <Column style={{ alignItems: "center" }}>
+          <Column style={{ padding: [token("spacing.lg"), token("spacing.md")], gap: token("spacing.md"), mobile: { padding: [token("spacing.md"), token("spacing.xs")] } }}>
+            <Column style={{ alignItems: "center", padding: [0, 0, token("spacing.xs")] }}>
               <Link href={brand.links.site}>
                 <Image src={{ src: brand.logo.src, width: brand.logo.width, height: brand.logo.height }} alt={brand.logo.alt} style={{ width: 140 }} />
               </Link>
             </Column>
 
-            <Column style={{ gap: token("spacing.sm"), alignItems: "center", textAlign: "center" }}>
-              <Text style={{ ...small, fontWeight: 700, letterSpacing: 1 }}>{restock ? "BACK IN STOCK" : "SAVED FOR YOU"}</Text>
-              <Heading level={1}>{heading}</Heading>
-              <Text field="customer">{intro}</Text>
+            <Column style={{ backgroundColor: token("colors.background"), borderRadius: token("radii.md"), border: { width: 1, style: "solid", color: token("colors.border") }, overflow: "hidden" }}>
+            <Column style={{ backgroundColor: token("colors.primary"), padding: [token("spacing.xl"), token("spacing.lg")], gap: token("spacing.sm"), alignItems: "center", textAlign: "center", mobile: { padding: [token("spacing.lg"), token("spacing.md")] } }}>
+              <Text style={{ fontSize: token("fontSizes.small"), fontWeight: 700, letterSpacing: 1.5, color: token("colors.primaryForeground") }}>{restock ? "BACK IN STOCK" : "SAVED FOR YOU"}</Text>
+              <Heading level={1} style={{ color: token("colors.primaryForeground"), fontSize: 34, lineHeight: 1.15 }}>{heading}</Heading>
+              <Text field="customer" style={{ color: token("colors.primaryForeground") }}>{intro}</Text>
             </Column>
+            <Column style={{ padding: token("spacing.lg"), gap: token("spacing.lg"), mobile: { padding: token("spacing.md") } }}>
 
             {restock ? (
               <Column style={{ gap: token("spacing.md"), alignItems: "center", textAlign: "center" }}>
@@ -230,14 +232,15 @@ export function cartReminder(brand: Brand) {
             ) : null}
 
             <Column style={{ gap: token("spacing.sm"), alignItems: "center", textAlign: "center" }}>
-              <Button field="link" href={v.link} style={{ borderRadius: token("radii.sm"), padding: [token("spacing.sm"), token("spacing.xl")], fontWeight: 700 }}>
-                {cta}
+              <Button field="link" href={v.link} style={{ borderRadius: token("radii.sm"), padding: [token("spacing.sm"), token("spacing.xl")], fontWeight: 700, fontSize: 17, mobile: { width: "100%" } }}>
+                {`${cta} →`}
               </Button>
               {v.discount ? <Text field="discount.endsOn" style={small}>{`The code ${v.discount.code} ends ${endsText}.`}</Text> : null}
             </Column>
+            </Column>
+            </Column>
 
-            <Divider style={{ borderTop: { width: 1, style: "solid", color: token("colors.border") } }} />
-            <Column style={{ gap: token("spacing.xs"), alignItems: "center", textAlign: "center" }}>
+            <Column style={{ gap: token("spacing.xs"), alignItems: "center", textAlign: "center", padding: [token("spacing.sm"), token("spacing.md")] }}>
               <Text style={small}>
                 {restock
                   ? `You're getting this one-time alert because you asked ${brand.name} to tell you when this item was back.`
