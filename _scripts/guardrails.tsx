@@ -11,6 +11,9 @@ import cart from "../emails/cart-reminder/template";
 import price from "../emails/price-change/template";
 import delay from "../emails/shipping-delay/template";
 import breach from "../emails/breach-notice/template";
+import trial from "../emails/trial-ending/template";
+import review from "../emails/review-request/template";
+import deletion from "../emails/account-deletion/template";
 
 const P = "https://hyperelements.dev/generated/gallery/assets/products/";
 const pay = { ...payment.example } as Record<string, unknown>;
@@ -18,6 +21,9 @@ const shop = { ...cart.example } as Record<string, unknown>;
 const pc = { ...price.example } as Record<string, unknown>;
 const sd = { ...delay.example } as Record<string, unknown>;
 const br = { ...breach.example } as Record<string, unknown>;
+const tr = { ...trial.example } as Record<string, unknown>;
+const rv = { ...review.example } as Record<string, unknown>;
+const dl = { ...deletion.example } as Record<string, unknown>;
 const mug = (cart.example as unknown as { items: readonly object[] }).items[0];
 
 type Checkable = { check: (values: never) => { valid: boolean; diagnostics: readonly Diagnostic[] } };
@@ -43,6 +49,18 @@ const cases: Array<[string, Checkable, Record<string, unknown>]> = [
   ["Breach: a US notice with ID numbers and no credit monitoring", breach, { ...br, involved: ["name", "government-id"] }],
   ["Breach: a UK notice that doesn't name the regulator", breach, { ...br, region: "eu-uk" }],
   ["Breach: 'passwords' both involved and not involved", breach, { ...br, involved: ["email", "password"], notInvolved: ["password"] }],
+  ["Trial: a reminder the day before the card is charged", trial, { ...tr, sentOn: "2026-12-01" }],
+  ["Trial: a 60-day trial reminded 40 days early", trial, { ...tr, startedOn: "2026-10-01", endsOn: "2026-11-30", sentOn: "2026-10-21" }],
+  ["Trial: no card, and no word on what happens next", trial, { ...tr, card: undefined }],
+  ["Trial: 'Don't miss out' in the usage figures", trial, { ...tr, usage: [{ value: 3, label: "don't miss these projects" }] }],
+  ["Review: asking two days after delivery", review, { ...rv, sentOn: "2026-11-22" }],
+  ["Review: a thank-you only for 5-star reviews", review, { ...rv, incentive: "$10 credit for a 5-star review" }],
+  ["Review: 'if you loved it' in the ask", review, { ...rv, ask: "If you loved it, a review would mean the world to us!" }],
+  ["Review: asking about an order from five months ago", review, { ...rv, deliveredOn: "2026-06-20" }],
+  ["Deletion: 60 days after a GDPR request, no reason given", deletion, { ...dl, deletesOn: "2027-01-26" }],
+  ["Deletion: records kept with no end date beyond the deletion", deletion, { ...dl, kept: [{ what: "Invoices", why: "Tax law", until: "2026-12-01" }] }],
+  ["Deletion: a scheduled deletion with no way to undo it", deletion, { ...dl, undoLink: undefined }],
+  ["Deletion: a data download that outlasts the deletion", deletion, { ...dl, exportLink: "https://orbit.example/export", exportUntil: "2026-12-31" }],
 ];
 
 for (const [name, tpl, values] of cases) {

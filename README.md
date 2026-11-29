@@ -1,6 +1,6 @@
 # Lifecycle templates for Hyper Elements
 
-Five [Hyper Elements](https://hyperelements.dev) templates for the messages a business sends when money, a promise or
+Eight [Hyper Elements](https://hyperelements.dev) templates for the messages a business sends when money, a promise or
 people's data is at stake. None of them was in the gallery, and nobody else in the challenge built them:
 
 | # | Template | What it's for | Rules it enforces |
@@ -10,18 +10,21 @@ people's data is at stake. None of them was in the gallery, and nobody else in t
 | 3 | [**Price change and renewal notice**](#3-price-change-and-renewal-notice) | A price going up, or a yearly plan about to renew | Notice period from the brand's terms. Automatic-renewal reminder 15 to 45 days ahead. One-step cancel link |
 | 4 | [**Shipping delay notice**](#4-shipping-delay-notice) | An order that won't ship on time | US FTC Mail Order Rule: notice before the promised date, wait-or-cancel, consent past 30 days |
 | 5 | [**Data breach notice and letter**](#5-data-breach-notice-and-letter) | People's data was exposed (email and PDF letter) | GDPR Art. 34 and US state laws: required content, advice worked out from the data involved, no spin |
+| 6 | [**Free trial ending**](#6-free-trial-ending) | A free trial about to turn into a paid plan, or just end | Exact charge, day, time and card. Reminder at least 3 days ahead; 3 to 21 days for trials over 31 days (California) |
+| 7 | [**Review request**](#7-review-request) | Asking for a product review after delivery | No review gating: every star goes to the same public form. Thank-yous for any review (FTC 16 CFR 465). Not too soon, not too late |
+| 8 | [**Account deletion**](#8-account-deletion) | Answering a request to delete an account and its data | GDPR one month / CCPA 45 days, extension only with a reason. Every record kept needs a reason and an end date |
 
-All five follow one idea: **every claim comes from data, never from copy.** A person or an AI agent fills in the facts
+All eight follow one idea: **every claim comes from data, never from copy.** A person or an AI agent fills in the facts
 (dates, decline codes, inventory, prices, what was exposed), and the template writes the words. If the facts don't add
 up, or the law's conditions aren't met, the template refuses the design instead of sending something untrue.
 
-![Four emails rendered from the templates, in three different sample brands](docs/hero.png)
+![Eight emails rendered from the templates, in different sample brands](docs/hero.png)
 
 > Built for the [Hyper Elements Template Challenge](https://github.com/hyper-elements/hyper-elements/discussions/209).
 > Every template follows the official gallery's format: `template(brand)`, designs in `designs/`, and checked and
-> rendered in all nine sample brands (69 tests). They could go into the gallery's `templates/` folder as they are.
+> rendered in all nine sample brands (102 tests). They could go into the gallery's `templates/` folder as they are.
 >
-> Templates 3 to 5 encode legal requirements as checks. They're a careful starting point, **not legal advice**: check
+> Templates 3 to 8 encode legal requirements as checks. They're a careful starting point, **not legal advice**: check
 > them against the laws that apply to you.
 
 ---
@@ -147,9 +150,72 @@ the notice many US states require by post). They take the same facts.
 
 The rendered PDFs are in [`docs/pdf/`](docs/pdf).
 
+## 6. Free trial ending
+
+`emails/trial-ending/template.tsx`: `trialEnding(brand)`. The reminder before a free trial ends. Whether there's a
+card on file decides which email it is.
+
+| You give | The template works out |
+|---|---|
+| `startedOn`, `endsOn`, `sentOn` | The progress bar, "Day 11 of 14", "ends in 3 days", the weekday of the charge |
+| `card` (or none) | Card on file: the first charge, its date, time and card, and a cancel button. No card: "nothing will be charged", what they keep (`keeps`, required), and a button to choose a plan |
+| `price`, `billing` | The first charge, and what it costs over a year |
+| `usage` (real counts only) | "Your 11 days so far": up to three figures from their account. Left out when empty, never guessed |
+
+- **Never too late:** a reminder less than 3 days before a charge is refused. For a trial longer than 31 days, the
+  3-to-21-day window of California's automatic-renewal law is enforced.
+- **Cancel is a one-step link**, and the email gives the exact time ("before 09:00 UTC on Wednesday, December 2")
+  after which the charge happens.
+- No "don't miss out", "last chance" or "hurry" in anything the filler writes.
+
+| Card on file, 14-day trial | 60-day trial, yearly plan | No card: ends with no charge |
+|---|---|---|
+| ![](docs/screenshots/trial-ending.1-card-on-file.orbit.png) | ![](docs/screenshots/trial-ending.2-long-trial-yearly.keel.png) | ![](docs/screenshots/trial-ending.3-no-card.ember.png) |
+
+## 7. Review request
+
+`emails/review-request/template.tsx`: `reviewRequest(brand)`. Asks for an honest review after an order arrives, and is
+built so it can't be used to collect only good ones.
+
+- **No review gating.** The five stars all lead to the same public review form: the template adds `?rating=1` to `5`
+  to the one `reviewLink` it's given. There is no field for a "not happy? tell us privately" route. The FTC's
+  Endorsement Guides and Google's review policy treat that kind of gating as deceptive.
+- **No paid praise.** A thank-you (`incentive`) is optional. When there is one, the email says it's for any honest
+  review, good or bad, and the template refuses wording such as "for a 5-star review", "positive review" or "if you
+  loved it" in the incentive or the ask. The FTC's Consumer Reviews rule (16 CFR 465.4) bans incentives that depend
+  on what the review says.
+- **The right moment:** it refuses to ask before the customer has had the product for `waitDays` (7 by default), or
+  more than 90 days after delivery.
+- It's a marketing email, so lint's `marketing` rules require an unsubscribe link. The footer says which reviews are
+  published, with a link to the guidelines.
+
+| A mug, nine days in | With a thank-you for any review | A guest order, no name |
+|---|---|---|
+| ![](docs/screenshots/review-request.1-mug.casa-albero.png) | ![](docs/screenshots/review-request.2-with-thank-you.pith.png) | ![](docs/screenshots/review-request.3-no-name.oyen.png) |
+
+## 8. Account deletion
+
+`emails/account-deletion/template.tsx`: `accountDeletion(brand)`. Answers a request to delete an account and its data
+(GDPR Article 17, the CCPA right to delete). Two kinds: `scheduled` (with an undo button and a data download) and
+`completed`.
+
+- **The deadline is checked:** one month under GDPR (`region: "eu-uk"`), 45 days under the CCPA (`"us-ca"`). Past it,
+  a reason (`extension`) is required, the email shows it, and it must go out within that first period. Past 90 days is
+  refused outright.
+- **"We keep some data" can't stay vague:** each kept item needs what, why, and the day it's deleted too, which has to
+  come after the deletion. They're listed in a "What we keep, and why" table and on the timeline.
+- **Backups are stated, not hidden:** give `backupDays` and the email says how long backups hold a copy. Leave it out
+  only when there are none.
+- A data download can't outlast the deletion, or be offered once the data is gone. A scheduled deletion requires an
+  undo link.
+
+| Scheduled (GDPR), download and records kept | Completed (CCPA), nothing kept | Extended, with the reason |
+|---|---|---|
+| ![](docs/screenshots/account-deletion.1-scheduled.orbit.png) | ![](docs/screenshots/account-deletion.2-completed.quarry.png) | ![](docs/screenshots/account-deletion.3-extended.slow-signals.png) |
+
 ## What it refuses
 
-`npm run guardrails` gives the templates 20 sets of values that a careless person or a confused agent might send, and
+`npm run guardrails` gives the templates 32 sets of values that a careless person or a confused agent might send, and
 prints what `check()` says back. Every case is refused before it could render. The first ten:
 
 ```text
@@ -175,13 +241,13 @@ prints what `check()` says back. Every case is refused before it could render. T
     error template/asset-aspect at values.items[0].image: Photo is 1200×400, 3:1; it takes 1:1 or narrower
 ```
 
-The other ten cover templates 3 to 5: an increase with 10 days' notice, a renewal reminder 3 days ahead, "thrilled to share" in the reason, a delay notice sent after the promised date, six weeks late with no way to consent, "out of an abundance of caution", ID numbers with no credit monitoring, a UK notice with no regulator, and a kind of data listed as both involved and not involved. See the [full output](docs/guardrails.txt).
+The other 22 cover templates 3 to 8: an increase with 10 days' notice, a renewal reminder 3 days ahead, "thrilled to share" in the reason, a delay notice sent after the promised date, six weeks late with no way to consent, "out of an abundance of caution", ID numbers with no credit monitoring, a UK notice with no regulator, a trial reminder the day before the charge, a 60-day trial reminded 40 days early, a review request two days after delivery, a thank-you only for 5-star reviews, "if you loved it", a GDPR deletion 60 days out with no reason, kept records with no real end date, a deletion with no undo, and a data download that outlasts the deletion. See the [full output](docs/guardrails.txt).
 
 ## How Hyper Elements is used
 
 | Feature | Where |
 |---|---|
-| **`template()`** from `@hyper-elements/react/template`, with `id`, `version`, `label`, `description`, `guidance`, `example` | Both templates. Each is a function of a brand, `paymentRecovery(brand)` and `cartReminder(brand)`, as in the gallery |
+| **`template()`** from `@hyper-elements/react/template`, with `id`, `version`, `label`, `description`, `guidance`, `example` | Every template. Each is a function of a brand, `paymentRecovery(brand)`, `trialEnding(brand)` and so on, as in the gallery |
 | **Typed fields**: `prop.choice`, `prop.date`, `prop.number` (`min`/`max`), `prop.text` (`pattern`, `maxLength`), `prop.link`, `prop.list`, `prop.object` | Last four digits (`^[0-9]{4}$`), card expiry (`MM/YY`), discount codes, percent between 5 and 50, the retry schedule, up to 4 cart items |
 | **`field.image()`** with `aspect`, `minWidth`, `accepts`, bound with `field=` | Product photos must be square PNG or JPEG files, at least 320 px wide |
 | **Rules over the result**: `rules.links.domains` (with the brand's `payments` hosts), `rules.require.lint`, `rules.require.core: ["layout/overflow"]` | Links can only go to the brand's own domains (and its payment processor's). Dunning uses lint's `transactional` rules. Cart uses `marketing`, which requires `unsubscribe`, as well as `contrast`, `alt-text`, `link-text`, `preview-text`, `text-size` and `lang` |
@@ -197,7 +263,7 @@ Requires Node 20 or newer.
 
 ```bash
 npm install
-npm test              # every design and example: checked and rendered in all 9 sample brands (69 tests)
+npm test              # every design and example: checked and rendered in all 9 sample brands (102 tests)
 npm run guardrails    # the refusals above
 npm run preview       # writes .preview/index.html: every design in every brand, side by side
 npm run pdfs         # writes the breach letters as PDFs into docs/pdf/
@@ -242,6 +308,9 @@ emails/
   price-change/         priceChange(brand): three designs
   shipping-delay/       shippingDelay(brand): three designs
   breach-notice/        breachNotice(brand): three designs
+  trial-ending/         trialEnding(brand): three designs
+  review-request/       reviewRequest(brand): three designs
+  account-deletion/     accountDeletion(brand): three designs
 documents/
   breach-letter/        breachLetter(brand): the same three, as A4 PDF letters
 _brand.ts, _brands/     the gallery's brand contract and its nine sample brands

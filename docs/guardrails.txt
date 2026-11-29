@@ -12,7 +12,8 @@
     error template/render at root: emails.PaymentRecovery's render threw: card.expires is required when the reason is "expired": the email names the month the card ran out
 
 ✗ Payment: a link to a look-alike payment page
-    error template/link-domain at root.children[0].children[3].children[0].props.href: orbit-billing.example.net isn't one of emails.PaymentRecovery's domains (orbit.example, *.orbit.example) (required by emails.PaymentRecovery)
+    info email/more-checks at root: Email client checks (what classic Outlook, Gmail, Apple Mail and other clients remove or change, from caniemail's tables and captures of the real clients) come from @hyper-elements/email-clients Fix: npm i @hyper-elements/email-clients, then validate(email, { plugins: [await emailClients()] })
+    error template/link-domain at root.children[0].children[1].children[1].children[1].children[0].props.href: orbit-billing.example.net isn't one of emails.PaymentRecovery's domains (orbit.example, *.orbit.example) (required by emails.PaymentRecovery)
 
 ✗ Cart: a discount code that already ended
     error template/render at root: emails.CartReminder's render threw: the code COMEBACK10 ended 2026-11-30, before this email goes out (2026-12-02): leave the discount out, or give a code that still works
@@ -58,3 +59,39 @@
 
 ✗ Breach: 'passwords' both involved and not involved
     error template/render at root: emails.BreachNotice's render threw: password is listed as both involved and not involved
+
+✗ Trial: a reminder the day before the card is charged
+    error template/render at root: emails.TrialEnding's render threw: the first charge is 1 day away: a reminder before a charge goes out at least 3 days ahead, so there's time to cancel
+
+✗ Trial: a 60-day trial reminded 40 days early
+    error template/render at root: emails.TrialEnding's render threw: for a trial longer than 31 days, the reminder goes out 3 to 21 days before it ends (California's automatic-renewal law), and this one is 40 days before
+
+✗ Trial: no card, and no word on what happens next
+    error template/render at root: emails.TrialEnding's render threw: keeps is required when there's no card: say what happens to their account when the trial ends
+
+✗ Trial: 'Don't miss out' in the usage figures
+    error template/value at values.usage[0].label: What: doesn't match ^(?![\s\S]*\b([Dd]on't miss|[Ll]ast chance|[Aa]ct now|[Hh]urry|[Bb]efore it's too late)\b)[\s\S]{2,120}$
+
+✗ Review: asking two days after delivery
+    error template/render at root: emails.ReviewRequest's render threw: they've had it 2 days, and the template waits 7 days so the review is about using it: send it on 2026-11-27 or later
+
+✗ Review: a thank-you only for 5-star reviews
+    error template/value at values.incentive: Thank-you: doesn't match ^(?![\s\S]*\b(5|[Ff]ive)[- ]?[Ss]tars?\b)(?![\s\S]*\b([Pp]ositive|[Gg]ood|[Gg]reat|[Gg]lowing|[Ff]avou?rable) [Rr]eviews?\b)(?![\s\S]*\b[Ii]f you (loved|liked|enjoyed|are happy|were happy|'re happy)\b)[\s\S]{2,200}$
+
+✗ Review: 'if you loved it' in the ask
+    error template/value at values.ask: A line of your own: doesn't match ^(?![\s\S]*\b(5|[Ff]ive)[- ]?[Ss]tars?\b)(?![\s\S]*\b([Pp]ositive|[Gg]ood|[Gg]reat|[Gg]lowing|[Ff]avou?rable) [Rr]eviews?\b)(?![\s\S]*\b[Ii]f you (loved|liked|enjoyed|are happy|were happy|'re happy)\b)[\s\S]{2,200}$
+
+✗ Review: asking about an order from five months ago
+    error template/render at root: emails.ReviewRequest's render threw: the order was delivered 162 days ago: after 90 days, don't ask for a review of it
+
+✗ Deletion: 60 days after a GDPR request, no reason given
+    error template/render at root: emails.AccountDeletion's render threw: GDPR gives 30 days to act on a deletion request, and this one takes 60: delete by 2026-12-27, or give the reason for the extension in extension
+
+✗ Deletion: records kept with no end date beyond the deletion
+    error template/render at root: emails.AccountDeletion's render threw: kept[0] (Invoices) is kept until 2026-12-01, which isn't after the deletion: then it's deleted, list it there
+
+✗ Deletion: a scheduled deletion with no way to undo it
+    error template/render at root: emails.AccountDeletion's render threw: undoLink is required for a scheduled deletion: they must be able to change their mind before 2026-12-11
+
+✗ Deletion: a data download that outlasts the deletion
+    error template/render at root: emails.AccountDeletion's render threw: the download (until 2026-12-31) can't outlast the deletion (2026-12-11)
