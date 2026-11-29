@@ -81,7 +81,7 @@ legal name.
 
 | First notice: short balance | Reminder: bank decline | Final notice: expired card | Confirm payment (3-D Secure) | Recovered |
 |---|---|---|---|---|
-| ![](docs/screenshots/payment-recovery.1-first-notice.keel.png) | ![](docs/screenshots/payment-recovery.2-reminder.orbit.png) | ![](docs/screenshots/payment-recovery.3-final-notice.ember.png) | ![](docs/screenshots/payment-recovery.4-confirm-payment.pith.png) | ![](docs/screenshots/payment-recovery.5-recovered.casa-albero.png) |
+| ![](docs/screenshots/payment-recovery.1-first-notice.keel-v2.png) | ![](docs/screenshots/payment-recovery.2-reminder.orbit-v2.png) | ![](docs/screenshots/payment-recovery.3-final-notice.ember-v2.png) | ![](docs/screenshots/payment-recovery.4-confirm-payment.pith-v2.png) | ![](docs/screenshots/payment-recovery.5-recovered.casa-albero-v2.png) |
 
 ## 2. Cart reminder and back in stock
 
@@ -99,7 +99,7 @@ legal name.
 
 | Cart: one item running low | Second reminder: code and a sold-out item | Back in stock: low count | Back in stock: plenty |
 |---|---|---|---|
-| ![](docs/screenshots/cart-reminder.1-cart.casa-albero.png) | ![](docs/screenshots/cart-reminder.2-cart-with-code.ember.png) | ![](docs/screenshots/cart-reminder.3-back-in-stock.pith.png) | ![](docs/screenshots/cart-reminder.4-back-in-stock-plenty.keel.png) |
+| ![](docs/screenshots/cart-reminder.1-cart.casa-albero-v2.png) | ![](docs/screenshots/cart-reminder.2-cart-with-code.ember-v2.png) | ![](docs/screenshots/cart-reminder.3-back-in-stock.pith-v2.png) | ![](docs/screenshots/cart-reminder.4-back-in-stock-plenty.keel-v2.png) |
 
 ## 3. Price change and renewal notice
 
@@ -117,7 +117,7 @@ legal name.
 
 | Increase: team plan, 8 seats | Yearly renewal reminder | Renewal at a new price |
 |---|---|---|
-| ![](docs/screenshots/price-change.1-increase.keel.png) | ![](docs/screenshots/price-change.2-renewal.oyen.png) | ![](docs/screenshots/price-change.3-renewal-new-price.ember.png) |
+| ![](docs/screenshots/price-change.1-increase.keel-v2.png) | ![](docs/screenshots/price-change.2-renewal.oyen-v2.png) | ![](docs/screenshots/price-change.3-renewal-new-price.ember-v2.png) |
 
 ## 4. Shipping delay notice
 
@@ -137,7 +137,7 @@ but gives no `consentLink`.
 
 | Two weeks late | Six weeks late: consent needed | No new date |
 |---|---|---|
-| ![](docs/screenshots/shipping-delay.1-short-delay.pell-ashby.png) | ![](docs/screenshots/shipping-delay.2-long-delay.quarry.png) | ![](docs/screenshots/shipping-delay.3-no-date.slow-signals.png) |
+| ![](docs/screenshots/shipping-delay.1-short-delay.pell-ashby-v2.png) | ![](docs/screenshots/shipping-delay.2-long-delay.quarry-v2.png) | ![](docs/screenshots/shipping-delay.3-no-date.slow-signals-v2.png) |
 
 ## 5. Data breach notice and letter
 
@@ -159,7 +159,7 @@ the notice many US states require by post). They take the same facts.
 
 | Email: SSNs, with credit monitoring | Email: UK, passwords, not yet contained | PDF letter (2 pages) |
 |---|---|---|
-| ![](docs/screenshots/breach-notice.2-identity-data.orbit.png) | ![](docs/screenshots/breach-notice.3-uk-passwords.slow-signals.png) | ![](docs/screenshots/breach-letter.2-identity-data.orbit.png) |
+| ![](docs/screenshots/breach-notice.2-identity-data.orbit-v2.png) | ![](docs/screenshots/breach-notice.3-uk-passwords.slow-signals-v2.png) | ![](docs/screenshots/breach-letter.2-identity-data.orbit-v2.png) |
 
 The rendered PDFs are in [`docs/pdf/`](docs/pdf).
 
@@ -183,7 +183,7 @@ card on file decides which email it is.
 
 | Card on file, 14-day trial | 60-day trial, yearly plan | No card: ends with no charge |
 |---|---|---|
-| ![](docs/screenshots/trial-ending.1-card-on-file.orbit.png) | ![](docs/screenshots/trial-ending.2-long-trial-yearly.keel.png) | ![](docs/screenshots/trial-ending.3-no-card.ember.png) |
+| ![](docs/screenshots/trial-ending.1-card-on-file.orbit-v2.png) | ![](docs/screenshots/trial-ending.2-long-trial-yearly.keel-v2.png) | ![](docs/screenshots/trial-ending.3-no-card.ember-v2.png) |
 
 ## 7. Review request
 
@@ -204,7 +204,7 @@ built so it can't be used to collect only good ones.
 
 | A mug, nine days in | With a thank-you for any review | A guest order, no name |
 |---|---|---|
-| ![](docs/screenshots/review-request.1-mug.casa-albero.png) | ![](docs/screenshots/review-request.2-with-thank-you.pith.png) | ![](docs/screenshots/review-request.3-no-name.oyen.png) |
+| ![](docs/screenshots/review-request.1-mug.casa-albero-v2.png) | ![](docs/screenshots/review-request.2-with-thank-you.pith-v2.png) | ![](docs/screenshots/review-request.3-no-name.oyen-v2.png) |
 
 ## 8. Account deletion
 
@@ -224,7 +224,7 @@ built so it can't be used to collect only good ones.
 
 | Scheduled (GDPR), download and records kept | Completed (CCPA), nothing kept | Extended, with the reason |
 |---|---|---|
-| ![](docs/screenshots/account-deletion.1-scheduled.orbit.png) | ![](docs/screenshots/account-deletion.2-completed.quarry.png) | ![](docs/screenshots/account-deletion.3-extended.slow-signals.png) |
+| ![](docs/screenshots/account-deletion.1-scheduled.orbit-v2.png) | ![](docs/screenshots/account-deletion.2-completed.quarry-v2.png) | ![](docs/screenshots/account-deletion.3-extended.slow-signals-v2.png) |
 
 ## Pictures and icons
 
@@ -262,7 +262,7 @@ is explicit:
 
 | Member, with a note | Admin, small team | Viewer, initials instead of photos |
 |---|---|---|
-| ![](docs/screenshots/team-invite.1-member.orbit.png) | ![](docs/screenshots/team-invite.2-admin.keel.png) | ![](docs/screenshots/team-invite.3-viewer-no-photos.ember.png) |
+| ![](docs/screenshots/team-invite.1-member.orbit-v2.png) | ![](docs/screenshots/team-invite.2-admin.keel-v2.png) | ![](docs/screenshots/team-invite.3-viewer-no-photos.ember-v2.png) |
 
 ## 10. Waitlist
 
@@ -280,7 +280,7 @@ product, its features with icons, and a timeline from the day they joined to the
 
 | Joined | Moved up (#962 → #812) | Your spot is ready |
 |---|---|---|
-| ![](docs/screenshots/waitlist.1-joined.keel.png) | ![](docs/screenshots/waitlist.2-moved.pith.png) | ![](docs/screenshots/waitlist.3-ready.oyen.png) |
+| ![](docs/screenshots/waitlist.1-joined.keel-v2.png) | ![](docs/screenshots/waitlist.2-moved.pith-v2.png) | ![](docs/screenshots/waitlist.3-ready.oyen-v2.png) |
 
 ## 11. Win-back
 
@@ -298,7 +298,7 @@ the reason they left.
 
 | Asked for a feature: it shipped | Left over price: news and an offer | Weren't using it |
 |---|---|---|
-| ![](docs/screenshots/win-back.1-asked-for-it.oyen.png) | ![](docs/screenshots/win-back.2-price-offer.slow-signals.png) | ![](docs/screenshots/win-back.3-not-using.casa-albero.png) |
+| ![](docs/screenshots/win-back.1-asked-for-it.oyen-v2.png) | ![](docs/screenshots/win-back.2-price-offer.slow-signals-v2.png) | ![](docs/screenshots/win-back.3-not-using.casa-albero-v2.png) |
 
 ## A new look for 12 to 14
 
@@ -336,7 +336,7 @@ and a dashed RSVP card.
 
 | Garden wedding (Juniper & Vine) | Thirtieth birthday (Ember) | Supper club (Pell & Ashby) |
 |---|---|---|
-| ![](docs/screenshots/invitation.1-wedding.juniper.png) | ![](docs/screenshots/invitation.2-birthday.ember.png) | ![](docs/screenshots/invitation.3-dinner.pell-ashby.png) |
+| ![](docs/screenshots/invitation.1-wedding.juniper-v2.png) | ![](docs/screenshots/invitation.2-birthday.ember-v2.png) | ![](docs/screenshots/invitation.3-dinner.pell-ashby-v2.png) |
 
 ## 13. Rewards statement
 
@@ -356,7 +356,7 @@ card itself:
 
 | Silver, close to Gold (Halcyon) | First statement (Sherbet) | Top tier (Quarry) |
 |---|---|---|
-| ![](docs/screenshots/rewards-statement.1-silver.halcyon.png) | ![](docs/screenshots/rewards-statement.2-new-member.sherbet.png) | ![](docs/screenshots/rewards-statement.3-top-tier.quarry.png) |
+| ![](docs/screenshots/rewards-statement.1-silver.halcyon-v2.png) | ![](docs/screenshots/rewards-statement.2-new-member.sherbet-v2.png) | ![](docs/screenshots/rewards-statement.3-top-tier.quarry-v2.png) |
 
 ## 14. Year in review
 
@@ -376,7 +376,7 @@ card itself:
 
 | An ice cream regular (Sherbet) | A family's year (Casa Albero) | A light year, an honest rank (Halcyon) |
 |---|---|---|
-| ![](docs/screenshots/year-in-review.1-ice-cream.sherbet.png) | ![](docs/screenshots/year-in-review.2-sharing.casa-albero.png) | ![](docs/screenshots/year-in-review.3-just-numbers.halcyon.png) |
+| ![](docs/screenshots/year-in-review.1-ice-cream.sherbet-v2.png) | ![](docs/screenshots/year-in-review.2-sharing.casa-albero-v2.png) | ![](docs/screenshots/year-in-review.3-just-numbers.halcyon-v2.png) |
 
 ## What it refuses
 
