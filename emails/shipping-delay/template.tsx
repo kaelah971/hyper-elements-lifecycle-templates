@@ -128,20 +128,25 @@ export function shippingDelay(brand: Brand) {
           dir={brand.dir}
           theme={brand.theme}
           fonts={brand.fonts}
-          style={{ backgroundColor: token("colors.background"), color: token("colors.foreground"), fontSize: token("fontSizes.body"), lineHeight: token("lineHeights.body") }}
+          style={{ backgroundColor: token("colors.surface"), color: token("colors.foreground"), fontSize: token("fontSizes.body"), lineHeight: token("lineHeights.body") }}
         >
-          <Column style={{ padding: token("spacing.xl"), gap: token("spacing.lg"), mobile: { padding: token("spacing.md") } }}>
+          <Column style={{ padding: [token("spacing.lg"), token("spacing.md")], gap: token("spacing.md"), mobile: { padding: [token("spacing.md"), token("spacing.xs")] } }}>
             <Row stackOnMobile={false} style={{ alignItems: "center", gap: token("spacing.md") }}>
               <Column>
                 <Image src={{ src: brand.logo.src, width: brand.logo.width, height: brand.logo.height }} alt={brand.logo.alt} style={{ width: 140 }} />
               </Column>
               <Column>
-                <Text field="orderNumber" style={{ ...small, textAlign: "right", fontWeight: 700, letterSpacing: 1 }}>{`ORDER ${v.orderNumber.toUpperCase()}`}</Text>
+                <Text field="orderNumber" style={{ ...small, textAlign: "right" }}>{`ORDER ${v.orderNumber.toUpperCase()}`}</Text>
               </Column>
             </Row>
 
+            <Column style={{ backgroundColor: token("colors.background"), borderRadius: token("radii.md"), border: { width: 1, style: "solid", color: token("colors.border") }, overflow: "hidden" }}>
+            <Column style={{ backgroundColor: token("colors.primary"), padding: [token("spacing.xl"), token("spacing.lg")], gap: token("spacing.sm"), mobile: { padding: [token("spacing.lg"), token("spacing.md")] } }}>
+              <Text style={{ fontSize: token("fontSizes.small"), fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", color: token("colors.primaryForeground") }}>{needsConsent ? "Action needed · shipping delay" : "Shipping delay"}</Text>
+              <Heading level={1} style={{ color: token("colors.primaryForeground"), fontSize: 32, lineHeight: 1.15 }}>{heading}</Heading>
+            </Column>
+            <Column style={{ padding: token("spacing.lg"), gap: token("spacing.lg"), mobile: { padding: token("spacing.md") } }}>
             <Column style={{ gap: token("spacing.sm") }}>
-              <Heading level={1}>{heading}</Heading>
               <Text field="customer">
                 {`Hi ${v.customer}, we're sorry: we can't ship ${v.items.length === 1 ? `your ${v.items[0].name}` : "part of your order"} by ${day(promised)}${dated ? ", as we said we would" : ""}.`}
               </Text>
@@ -191,7 +196,7 @@ export function shippingDelay(brand: Brand) {
                     {`we'll cancel the delayed items by ${day(cancelBy)} and refund the ${money(v.paid)} you paid for them, in full.`}
                   </Text>
                   <Row stackOnMobile style={{ gap: token("spacing.sm") }}>
-                    <Button field="consentLink" href={v.consentLink!} style={{ borderRadius: token("radii.sm"), padding: [token("spacing.sm"), token("spacing.lg")], fontWeight: 700 }}>
+                    <Button field="consentLink" href={v.consentLink!} style={{ borderRadius: token("radii.sm"), padding: [token("spacing.sm"), token("spacing.xl")], fontWeight: 700, fontSize: 17, mobile: { width: "100%" } }}>
                       Yes, I'll wait
                     </Button>
                     <Button
@@ -220,7 +225,7 @@ export function shippingDelay(brand: Brand) {
                     <Span style={bold}>{"To cancel, "}</Span>
                     {`use the button below any time before it ships, and we'll refund the ${money(v.paid)} you paid for these items, in full.`}
                   </Text>
-                  <Button field="cancelLink" href={v.cancelLink} style={{ borderRadius: token("radii.sm"), padding: [token("spacing.sm"), token("spacing.lg")], fontWeight: 700 }}>
+                  <Button field="cancelLink" href={v.cancelLink} style={{ borderRadius: token("radii.sm"), padding: [token("spacing.sm"), token("spacing.xl")], fontWeight: 700, fontSize: 17, mobile: { width: "100%" } }}>
                     {`Cancel and refund ${money(v.paid)}`}
                   </Button>
                 </>
@@ -228,8 +233,10 @@ export function shippingDelay(brand: Brand) {
               <Text style={small}>Cancelling costs nothing, and the refund goes back to how you paid. Anything else in your order isn't affected.</Text>
             </Column>
 
-            <Divider style={rule} />
-            <Column style={{ gap: token("spacing.xs") }}>
+            </Column>
+            </Column>
+
+            <Column style={{ gap: token("spacing.xs"), alignItems: "center", textAlign: "center", padding: [token("spacing.sm"), token("spacing.md")] }}>
               <Text style={small}>
                 {"Questions about your order? "}
                 <Link href={brand.links.help}>Get help from {brand.name}</Link>

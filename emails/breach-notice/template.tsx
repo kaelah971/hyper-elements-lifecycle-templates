@@ -200,22 +200,26 @@ export function breachNotice(brand: Brand) {
           dir={brand.dir}
           theme={brand.theme}
           fonts={brand.fonts}
-          style={{ backgroundColor: token("colors.background"), color: token("colors.foreground"), fontSize: token("fontSizes.body"), lineHeight: token("lineHeights.body") }}
+          style={{ backgroundColor: token("colors.surface"), color: token("colors.foreground"), fontSize: token("fontSizes.body"), lineHeight: token("lineHeights.body") }}
         >
-          <Column style={{ padding: token("spacing.xl"), gap: token("spacing.lg"), mobile: { padding: token("spacing.md") } }}>
+          <Column style={{ padding: [token("spacing.lg"), token("spacing.md")], gap: token("spacing.md"), mobile: { padding: [token("spacing.md"), token("spacing.xs")] } }}>
             <Row stackOnMobile={false} style={{ alignItems: "center", gap: token("spacing.md") }}>
               <Column>
                 <Image src={{ src: brand.logo.src, width: brand.logo.width, height: brand.logo.height }} alt={brand.logo.alt} style={{ width: 140 }} />
               </Column>
               <Column>
-                <Text field="reference" style={{ ...small, textAlign: "right", fontWeight: 700, letterSpacing: 1 }}>{"SECURITY NOTICE"}</Text>
+                <Text field="reference" style={{ ...small, textAlign: "right" }}>{`Reference ${v.reference}`}</Text>
               </Column>
             </Row>
 
+            <Column style={{ backgroundColor: token("colors.background"), borderRadius: token("radii.md"), border: { width: 1, style: "solid", color: token("colors.border") }, overflow: "hidden" }}>
+            <Column style={{ backgroundColor: token("colors.primary"), padding: [token("spacing.xl"), token("spacing.lg")], gap: token("spacing.sm"), mobile: { padding: [token("spacing.lg"), token("spacing.md")] } }}>
+              <Text style={{ fontSize: token("fontSizes.small"), fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", color: token("colors.primaryForeground") }}>{"Security notice"}</Text>
+              <Heading level={1} style={{ color: token("colors.primaryForeground"), fontSize: 32, lineHeight: 1.15 }}>{`An incident involved your ${brand.name} information`}</Heading>
+            </Column>
+            <Column style={{ padding: token("spacing.lg"), gap: token("spacing.lg"), mobile: { padding: token("spacing.md") } }}>
             <Column style={{ gap: token("spacing.sm") }}>
-              <Heading level={1}>{`An incident involved your ${brand.name} information`}</Heading>
               <Text field="customer">{`Dear ${v.customer},`}</Text>
-              <Text field="reference" style={small}>{`Reference ${v.reference}`}</Text>
               <Text>{`We're writing to tell you about a security incident that involved some of your information, what we've done about it, and what you can do.`}</Text>
             </Column>
 
@@ -287,8 +291,10 @@ export function breachNotice(brand: Brand) {
               ) : null}
             </Column>
 
-            <Divider style={rule} />
-            <Column style={{ gap: token("spacing.xs") }}>
+            </Column>
+            </Column>
+
+            <Column style={{ gap: token("spacing.xs"), alignItems: "center", textAlign: "center", padding: [token("spacing.sm"), token("spacing.md")] }}>
               <Heading level={3}>For more information</Heading>
               <Text field="contact.mailbox">
                 {"Email "}

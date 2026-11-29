@@ -149,20 +149,25 @@ export function priceChange(brand: Brand) {
           dir={brand.dir}
           theme={brand.theme}
           fonts={brand.fonts}
-          style={{ backgroundColor: token("colors.background"), color: token("colors.foreground"), fontSize: token("fontSizes.body"), lineHeight: token("lineHeights.body") }}
+          style={{ backgroundColor: token("colors.surface"), color: token("colors.foreground"), fontSize: token("fontSizes.body"), lineHeight: token("lineHeights.body") }}
         >
-          <Column style={{ padding: token("spacing.xl"), gap: token("spacing.lg"), mobile: { padding: token("spacing.md") } }}>
+          <Column style={{ padding: [token("spacing.lg"), token("spacing.md")], gap: token("spacing.md"), mobile: { padding: [token("spacing.md"), token("spacing.xs")] } }}>
             <Row stackOnMobile={false} style={{ alignItems: "center", gap: token("spacing.md") }}>
               <Column>
                 <Image src={{ src: brand.logo.src, width: brand.logo.width, height: brand.logo.height }} alt={brand.logo.alt} style={{ width: 140 }} />
               </Column>
               <Column>
-                <Text style={{ ...small, textAlign: "right", fontWeight: 700, letterSpacing: 1 }}>{increase ? "PRICE CHANGE" : "RENEWAL REMINDER"}</Text>
+                <Text style={{ ...small, textAlign: "right" }}>{`${v.plan} plan · billed ${v.billing}`}</Text>
               </Column>
             </Row>
 
+            <Column style={{ backgroundColor: token("colors.background"), borderRadius: token("radii.md"), border: { width: 1, style: "solid", color: token("colors.border") }, overflow: "hidden" }}>
+            <Column style={{ backgroundColor: token("colors.primary"), padding: [token("spacing.xl"), token("spacing.lg")], gap: token("spacing.sm"), mobile: { padding: [token("spacing.lg"), token("spacing.md")] } }}>
+              <Text style={{ fontSize: token("fontSizes.small"), fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase", color: token("colors.primaryForeground") }}>{increase ? "Price change" : "Renewal reminder"}</Text>
+              <Heading level={1} style={{ color: token("colors.primaryForeground"), fontSize: 32, lineHeight: 1.15 }}>{heading}</Heading>
+            </Column>
+            <Column style={{ padding: token("spacing.lg"), gap: token("spacing.lg"), mobile: { padding: token("spacing.md") } }}>
             <Column style={{ gap: token("spacing.sm") }}>
-              <Heading level={1}>{heading}</Heading>
               <Text field="customer">{intro}</Text>
               {v.reason ? <Text field="reason">{v.reason}</Text> : null}
             </Column>
@@ -232,13 +237,15 @@ export function priceChange(brand: Brand) {
                 <Span style={{ fontWeight: 700 }}>Cancel. </Span>
                 {`You can cancel online in one step, any time before ${day(effective)}, and you won't be charged ${increase ? "the new price" : "for the renewal"}.`}
               </Text>
-              <Button field="cancelLink" href={v.cancelLink} style={{ borderRadius: token("radii.sm"), padding: [token("spacing.sm"), token("spacing.lg")], fontWeight: 700 }}>
+              <Button field="cancelLink" href={v.cancelLink} style={{ borderRadius: token("radii.sm"), padding: [token("spacing.sm"), token("spacing.xl")], fontWeight: 700, fontSize: 17, mobile: { width: "100%" } }}>
                 {increase ? "Review or cancel my plan" : "Manage or cancel my renewal"}
               </Button>
             </Column>
 
-            <Divider style={rule} />
-            <Column style={{ gap: token("spacing.xs") }}>
+            </Column>
+            </Column>
+
+            <Column style={{ gap: token("spacing.xs"), alignItems: "center", textAlign: "center", padding: [token("spacing.sm"), token("spacing.md")] }}>
               <Text style={small}>
                 {"Questions? "}
                 <Link href={brand.links.help}>Get help from {brand.name}</Link>
