@@ -8,7 +8,8 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "preview": "tsx _scripts/preview.tsx"
+    "preview": "tsx _scripts/preview.tsx",
+    "guardrails": "tsx _scripts/guardrails.tsx"
   },
   "devDependencies": {
     "@hyper-elements/cli": "0.3.3",

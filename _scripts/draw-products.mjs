@@ -1,0 +1,10 @@
+import { Resvg } from "@resvg/resvg-js";
+import { writeFileSync } from "node:fs";
+const S = (bg, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640"><rect width="640" height="640" fill="${bg}"/><ellipse cx="320" cy="520" rx="190" ry="26" fill="#000" opacity="0.08"/>${body}</svg>`;
+const items = {
+  mug: S("#efe6da", `<path d="M430 270 q80 0 80 70 q0 70 -80 70" fill="none" stroke="#c4673f" stroke-width="30"/><rect x="190" y="200" width="250" height="320" rx="40" fill="#d4774c"/><rect x="190" y="200" width="250" height="60" rx="30" fill="#e48c62"/><ellipse cx="315" cy="212" rx="112" ry="16" fill="#8a3f22" opacity="0.6"/>`),
+  notebook: S("#dfe6e9", `<g transform="rotate(-8 320 330)"><rect x="185" y="130" width="280" height="380" rx="14" fill="#2f4858"/><rect x="185" y="130" width="34" height="380" rx="10" fill="#243a47"/><rect x="250" y="200" width="160" height="70" rx="6" fill="#f4efe6"/><rect x="270" y="222" width="120" height="8" rx="4" fill="#2f4858"/><rect x="270" y="240" width="80" height="8" rx="4" fill="#2f4858" opacity="0.5"/><rect x="430" y="130" width="14" height="420" fill="#e0a83b"/></g>`),
+  candle: S("#ede8f2", `<rect x="215" y="230" width="210" height="290" rx="30" fill="#f9f6f1" stroke="#cfc6d8" stroke-width="6"/><rect x="215" y="330" width="210" height="110" fill="#7b5ea7"/><text x="320" y="397" font-family="Georgia, serif" font-size="30" fill="#f9f6f1" text-anchor="middle">fig + cedar</text><rect x="316" y="185" width="8" height="45" fill="#3b3b3b"/><path d="M320 120 q24 34 0 64 q-24 -30 0 -64z" fill="#f2b33d"/><path d="M320 145 q10 16 0 34 q-10 -16 0 -34z" fill="#fff3c4"/>`),
+  tote: S("#e9efe4", `<path d="M250 250 q0 -120 70 -120 q70 0 70 120" fill="none" stroke="#b89f73" stroke-width="18"/><path d="M180 240 h280 l-20 290 h-240z" fill="#d9c7a1"/><rect x="250" y="320" width="140" height="120" rx="8" fill="#5b7553"/><circle cx="320" cy="380" r="34" fill="#e9efe4"/>`),
+};
+for (const [n, svg] of Object.entries(items)) writeFileSync(`_assets/products/${n}.png`, new Resvg(svg, { font: { loadSystemFonts: true } }).render().asPng());

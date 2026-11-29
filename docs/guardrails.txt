@@ -1,0 +1,30 @@
+
+✗ Payment: a reminder dated before the charge failed
+    error template/render at root: emails.PaymentRecovery's render threw: sentOn (2026-11-28) is before failedOn (2026-12-01): an email can't follow up on a charge that hasn't failed yet
+
+✗ Payment: still chasing after access already paused
+    error template/render at root: emails.PaymentRecovery's render threw: sentOn (2026-12-20) is on or after access paused (Dec 15): send the "access paused" email, not a reminder
+
+✗ Payment: a retry scheduled after access pauses
+    error template/render at root: emails.PaymentRecovery's render threw: a retry on day 21 is on or after access pauses (day 14): it would never run
+
+✗ Payment: an expired card with no expiry date
+    error template/render at root: emails.PaymentRecovery's render threw: card.expires is required when the reason is "expired": the email names the month the card ran out
+
+✗ Payment: a link to a look-alike payment page
+    error template/link-domain at root.children[0].children[3].children[0].props.href: orbit-billing.example.net isn't one of emails.PaymentRecovery's domains (orbit.example, *.orbit.example) (required by emails.PaymentRecovery)
+
+✗ Cart: a discount code that already ended
+    error template/render at root: emails.CartReminder's render threw: the code COMEBACK10 ended 2026-11-30, before this email goes out (2026-12-02): leave the discount out, or give a code that still works
+
+✗ Cart: a 70% off code
+    error template/value at values.discount.percent: Percent off: expected a number from 5 to 50, not 70
+
+✗ Restock: an alert for something with 0 in stock
+    error template/render at root: emails.CartReminder's render threw: "Stoneware mug" has a stock of 0: a back-in-stock alert can't be sent for something that isn't in stock
+
+✗ Cart: every item sold out
+    error template/render at root: emails.CartReminder's render threw: every item in the cart has sold out: there's nothing to come back for, so don't send the reminder
+
+✗ Cart: a product photo that isn't square
+    error template/asset-aspect at values.items[0].image: Photo is 1200×400, 3:1; it takes 1:1 or narrower
