@@ -5,6 +5,14 @@
   "description": "Two Hyper Elements templates for the revenue emails every store and SaaS sends: payment recovery (dunning) and cart / back-in-stock reminders.",
   "license": "MIT",
   "type": "module",
+  "hyperElements": {
+    "templates": [
+      "emails/**",
+      "documents/**",
+      "_brands/**",
+      "_brand.ts"
+    ]
+  },
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.json",
