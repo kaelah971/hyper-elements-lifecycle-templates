@@ -17,6 +17,9 @@ import deletion from "../emails/account-deletion/template";
 import invite from "../emails/team-invite/template";
 import line from "../emails/waitlist/template";
 import back from "../emails/win-back/template";
+import invite2 from "../emails/invitation/template";
+import rewards from "../emails/rewards-statement/template";
+import review2 from "../emails/year-in-review/template";
 
 const P = "https://hyperelements.dev/generated/gallery/assets/products/";
 const pay = { ...payment.example } as Record<string, unknown>;
@@ -30,6 +33,9 @@ const dl = { ...deletion.example } as Record<string, unknown>;
 const ti = { ...invite.example } as Record<string, unknown>;
 const wl = { ...line.example } as Record<string, unknown>;
 const wb = { ...back.example } as Record<string, unknown>;
+const iv = { ...invite2.example } as Record<string, unknown>;
+const rs = { ...rewards.example } as Record<string, unknown>;
+const yr = { ...review2.example } as Record<string, unknown>;
 const mug = (cart.example as unknown as { items: readonly object[] }).items[0];
 
 type Checkable = { check: (values: never) => { valid: boolean; diagnostics: readonly Diagnostic[] } };
@@ -77,6 +83,16 @@ const cases: Array<[string, Checkable, Record<string, unknown>]> = [
   ["Win-back: 'new' feature that shipped before they left", back, { ...wb, news: [{ ...(wb.news as object[])[0], shippedOn: "2026-08-01" }] }],
   ["Win-back: a roadmap promise listed as news", back, { ...wb, news: [{ ...(wb.news as object[])[0], shippedOn: "2027-01-15" }] }],
   ["Win-back: left over a missing feature, none delivered", back, { ...wb, reason: "missing-feature" }],
+  ["Invitation: reply by a date after the wedding", invite2, { ...iv, rsvpBy: "2027-06-20" }],
+  ["Invitation: a wedding with one name", invite2, { ...iv, hosts: ["Amara"] }],
+  ["Invitation: dinner at 18:00 listed before drinks at 17:00", invite2, { ...iv, schedule: [{ time: "18:00", what: "Dinner", icon: "dinner" }, { time: "17:00", what: "Drinks", icon: "glass" }] }],
+  ["Invitation: a map link to a look-alike site", invite2, { ...iv, venue: { name: "The Orchard Barn", address: "Stow", mapLink: "https://maps-google.example.net/barn" } }],
+  ["Rewards: spending more points than the member has", rewards, { ...rs, activity: [{ date: "2026-11-14", what: "Upgrade", points: -20000 }] }],
+  ["Rewards: activity from outside the statement period", rewards, { ...rs, activity: [{ date: "2026-10-14", what: "Flight", points: 900 }] }],
+  ["Rewards: more points expiring than the balance", rewards, { ...rs, expiring: { points: 50000, on: "2027-01-31" } }],
+  ["Rewards: tiers listed out of order", rewards, { ...rs, tiers: [{ name: "Blue", from: 0 }, { name: "Gold", from: 40000 }, { name: "Silver", from: 15000 }] }],
+  ["Year in review: sent in November, before the year is over", review2, { ...yr, sentOn: "2026-11-20" }],
+  ["Year in review: a favourite counted more than the total", review2, { ...yr, favourites: [{ name: "Pistachio", count: 90, image: { src: `${P}mug.png`, width: 640, height: 640 } }] }],
 ];
 
 for (const [name, tpl, values] of cases) {

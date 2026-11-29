@@ -4,9 +4,9 @@ import os
 from PIL import Image
 
 OUT = "_assets/illustrations"
-for name in ["team-board", "dashboard", "welcome", "offline", "card-update", "delivery"]:
+for name in ["team-board", "dashboard", "welcome", "offline", "card-update", "delivery", "floral", "route", "cone"]:
     files = sorted(glob.glob(f"{OUT}/frames/{name}-[0-9][0-9].png"))
-    frames = [Image.open(f).convert("RGB").resize((1040, 520), Image.LANCZOS) for f in files]
+    frames = [Image.open(f).convert("RGB") for f in files]
     first = frames[0].quantize(colors=128, method=Image.MEDIANCUT, dither=Image.NONE)
     rest = [f.quantize(palette=first, dither=Image.NONE) for f in frames[1:]]
     first.save(f"{OUT}/{name}.gif", save_all=True, append_images=rest, duration=170, loop=0, optimize=True, disposal=1)

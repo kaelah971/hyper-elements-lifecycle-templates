@@ -1,0 +1,2 @@
+Playfair Display, Lora, Fredoka, Nunito, Space Grotesk and DM Sans are licensed under the SIL Open Font License 1.1
+(https://openfontlicense.org). Files from Google Fonts, via Fontsource (https://fontsource.org), Latin subset.

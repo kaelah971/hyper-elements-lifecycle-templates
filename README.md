@@ -1,6 +1,6 @@
 # Lifecycle templates for Hyper Elements
 
-Eleven [Hyper Elements](https://hyperelements.dev) templates for the messages a business sends when money, a promise or
+Fourteen [Hyper Elements](https://hyperelements.dev) templates for the messages a business sends when money, a promise or
 people's data is at stake. None of them was in the gallery, and nobody else in the challenge built them:
 
 | # | Template | What it's for | Rules it enforces |
@@ -16,16 +16,19 @@ people's data is at stake. None of them was in the gallery, and nobody else in t
 | 9 | [**Team invite**](#9-team-invite) 🖼 pictures | A teammate invites someone into a workspace | Who sent it and to which address, what the role can and can't do (from the role), expiry within 30 days |
 | 10 | [**Waitlist**](#10-waitlist) 🖼 pictures | Joined, moved up, or your spot is ready | Real place in line, wait estimated only from the real invite rate, referral worth stated, spot held for a set time |
 | 11 | [**Win-back**](#11-win-back) 🖼 pictures | Asking someone who cancelled to come back | Only what shipped since they left; leads with what they asked for; offer states the price after; not before 30 days |
+| 12 | [**Invitation with RSVP**](#12-invitation-with-rsvp) 🌸 | A wedding, party or dinner | Reads like a printed card. Reply date after the email and before the day, schedule in order, who's invited from `plusOnes`, map links only to maps services |
+| 13 | [**Rewards statement**](#13-rewards-statement) 🏅 | A loyalty program's monthly statement | Balance worked out from the activity, tiers rising from 0, "redeem now" only when the balance covers it, expiring points no more than the balance |
+| 14 | [**Year in review**](#14-year-in-review) 🍦 | A customer's year with a brand | Every number from twelve monthly counts; no activity in months that haven't happened; "top 2%" only from a real rank |
 
-All eleven follow one idea: **every claim comes from data, never from copy.** A person or an AI agent fills in the facts
+All fourteen follow one idea: **every claim comes from data, never from copy.** A person or an AI agent fills in the facts
 (dates, decline codes, inventory, prices, what was exposed), and the template writes the words. If the facts don't add
 up, or the law's conditions aren't met, the template refuses the design instead of sending something untrue.
 
-![Eleven emails rendered from the templates, in different sample brands](docs/hero.png)
+![Fourteen emails rendered from the templates, in different sample brands](docs/hero.png)
 
 > Built for the [Hyper Elements Template Challenge](https://github.com/hyper-elements/hyper-elements/discussions/209).
 > Every template follows the official gallery's format: `template(brand)`, designs in `designs/`, and checked and
-> rendered in all nine sample brands (135 tests). They could go into the gallery's `templates/` folder as they are.
+> rendered in all twelve sample brands (213 tests): the gallery's nine, and three added here with their own fonts. They could go into the gallery's `templates/` folder as they are.
 >
 > Templates 3 to 8 encode legal requirements as checks. They're a careful starting point, **not legal advice**: check
 > them against the laws that apply to you.
@@ -290,9 +293,87 @@ the reason they left.
 |---|---|---|
 | ![](docs/screenshots/win-back.1-asked-for-it.oyen.png) | ![](docs/screenshots/win-back.2-price-offer.slow-signals.png) | ![](docs/screenshots/win-back.3-not-using.casa-albero.png) |
 
+## A new look for 12 to 14
+
+The last three templates each have a style of their own, and come with three new sample brands to show them off.
+Each brand has its own fonts (Google Fonts, under the SIL Open Font License) and palette:
+
+| Brand | Fonts | Palette | Used for |
+|---|---|---|---|
+| **Juniper & Vine** (`_brands/juniper.ts`) | Playfair Display over Lora | sage, gold, ivory | the invitation |
+| **Sherbet** (`_brands/sherbet.ts`) | Fredoka over Nunito | bubblegum pink, sunny yellow | the year in review |
+| **Halcyon** (`_brands/halcyon.ts`) | Space Grotesk over DM Sans | midnight navy, amber | the rewards statement |
+
+Like the gallery's brands, they work with every template here, and every template works in them. Each of the three
+templates has its own illustration style too (`_scripts/draw-occasions.mjs`):
+
+| Invitation: florals and fine gold line icons | Rewards: medals, stickers and a route | Year in review: scoops with faces and sticker badges |
+|---|---|---|
+| ![](_assets/illustrations/floral.gif) | ![](_assets/illustrations/route.gif) | ![](_assets/illustrations/cone.gif) |
+
+## 12. Invitation with RSVP
+
+`emails/invitation/template.tsx`: `invitation(brand)`. A wedding, party or dinner invitation that reads like a printed
+card. It has a double-line frame in the brand's accent color, a floral header with falling petals, and the hosts'
+names large in the heading font's italic. The date is set out the classic way, the weekday, then the day and month in
+a dotted box, then the time. Below that come the day's schedule with fine gold line icons, the venue with a map link,
+and a dashed RSVP card.
+
+- **Who's invited comes from data:** "This invitation is for Priya and Sam" or "for Leo and one guest", from `guest`
+  and `plusOnes`, so nobody is told they can bring someone by a wording slip.
+- **The reply date has to fit:** after the email and before the day. The card says how many days are left.
+- **The schedule runs in order**, from the start time to the end time. A wedding names two people, and a party or
+  dinner says what it's for.
+- **Map links go only to Google, Apple or OpenStreetMap**, so a look-alike link is refused. Every other link stays on
+  the brand's domains.
+
+| Garden wedding (Juniper & Vine) | Thirtieth birthday (Ember) | Supper club (Pell & Ashby) |
+|---|---|---|
+| ![](docs/screenshots/invitation.1-wedding.juniper.png) | ![](docs/screenshots/invitation.2-birthday.ember.png) | ![](docs/screenshots/invitation.3-dinner.pell-ashby.png) |
+
+## 13. Rewards statement
+
+`emails/rewards-statement/template.tsx`: `rewardsStatement(brand)`. A loyalty statement laid out like the membership
+card itself:
+- the balance in big type, with the member's tier medal;
+- a progress bar to the next tier, with every tier's medal along it;
+- the month's activity on a ticket stub with dashed borders;
+- reward pictures, marked "Yours to redeem" or "9,370 to go";
+- expiring points in a dotted box.
+
+- **The balance is worked out, never typed:** the opening balance plus each line of activity. It can't go below 0, and
+  every line has to fall in the statement period.
+- **Tiers rise from 0**, and "5,200 more by December 31 and you move up to Gold" comes from the qualifying points.
+- **"Yours to redeem" only when the balance covers it.** The other rewards say how many points to go.
+- **Expiring points** can't be more than the balance, or expire before the email goes out.
+
+| Silver, close to Gold (Halcyon) | First statement (Sherbet) | Top tier (Quarry) |
+|---|---|---|
+| ![](docs/screenshots/rewards-statement.1-silver.halcyon.png) | ![](docs/screenshots/rewards-statement.2-new-member.sherbet.png) | ![](docs/screenshots/rewards-statement.3-top-tier.quarry.png) |
+
+## 14. Year in review
+
+`emails/year-in-review/template.tsx`: `yearInReview(brand)`. A customer's year with a brand, as a playful email:
+- an animated header of scoops stacking on a cone;
+- big stat bubbles;
+- a month-by-month bar chart built from table cells, so it works in every email client;
+- favourites ranked with pictures and share bars;
+- sticker badges;
+- their rank.
+
+- **Every number is worked out from twelve monthly counts**: the total, the busiest month, the monthly average. A
+  month that hasn't happened when the email goes out has to be 0, and a review goes out in December at the earliest.
+- **Favourites can't be counted more times than the total**, and are listed most first.
+- **"You're in our top 2%" only from a real rank**, and only in the top half. Otherwise it just gives the rank
+  ("#11,200 of 18,400") and doesn't dress it up.
+
+| An ice cream regular (Sherbet) | A family's year (Casa Albero) | A light year, an honest rank (Halcyon) |
+|---|---|---|
+| ![](docs/screenshots/year-in-review.1-ice-cream.sherbet.png) | ![](docs/screenshots/year-in-review.2-sharing.casa-albero.png) | ![](docs/screenshots/year-in-review.3-just-numbers.halcyon.png) |
+
 ## What it refuses
 
-`npm run guardrails` gives the templates 42 sets of values that a careless person or a confused agent might send, and
+`npm run guardrails` gives the templates 52 sets of values that a careless person or a confused agent might send, and
 prints what `check()` says back. Every case is refused before it could render. The first ten:
 
 ```text
@@ -318,7 +399,7 @@ prints what `check()` says back. Every case is refused before it could render. T
     error template/asset-aspect at values.items[0].image: Photo is 1200×400, 3:1; it takes 1:1 or narrower
 ```
 
-The other 32 cover templates 3 to 11: an increase with 10 days' notice, a renewal reminder 3 days ahead, "thrilled to share" in the reason, a delay notice sent after the promised date, six weeks late with no way to consent, "out of an abundance of caution", ID numbers with no credit monitoring, a UK notice with no regulator, a trial reminder the day before the charge, a 60-day trial reminded 40 days early, a review request two days after delivery, a thank-you only for 5-star reviews, "if you loved it", a GDPR deletion 60 days out with no reason, kept records with no real end date, a deletion with no undo, a data download that outlasts the deletion, an invite valid for a year, spot #12,000 in a line of 9,870, a win-back a week after cancelling, a feature from before they left listed as new, and a roadmap promise listed as shipped. See the [full output](docs/guardrails.txt).
+The other 42 cover templates 3 to 14: an increase with 10 days' notice, a renewal reminder 3 days ahead, "thrilled to share" in the reason, a delay notice sent after the promised date, six weeks late with no way to consent, "out of an abundance of caution", ID numbers with no credit monitoring, a UK notice with no regulator, a trial reminder the day before the charge, a 60-day trial reminded 40 days early, a review request two days after delivery, a thank-you only for 5-star reviews, "if you loved it", a GDPR deletion 60 days out with no reason, kept records with no real end date, a deletion with no undo, a data download that outlasts the deletion, an invite valid for a year, spot #12,000 in a line of 9,870, a win-back a week after cancelling, a feature from before they left listed as new, a roadmap promise listed as shipped, a reply date after the wedding, a wedding with one name, a schedule out of order, a look-alike map link, spending more points than the member has, activity outside the statement period, more points expiring than the balance, tiers out of order, a year in review sent in November, and a favourite counted more than the total. See the [full output](docs/guardrails.txt).
 
 ## How Hyper Elements is used
 
@@ -331,7 +412,7 @@ The other 32 cover templates 3 to 11: an increase with 10 days' notice, a renewa
 | **Rules that depend on several fields**: `render` throws when the facts don't add up, and the template turns that into a `template/render` diagnostic with our message | The date, retry, stock and discount checks shown above |
 | **Values worked out in `render`, not typed by whoever fills the template** | Which notice it is, the next retry, the day access pauses, totals, discount amounts, "ends tomorrow", subject and preview text |
 | **`field=` bindings** on text, buttons and images | A diagnostic names the field to fix (`items[0].stock`, `discount.code`), so an agent knows what to change |
-| **Brand tokens**: `token("colors.primary")`, `token("spacing.lg")`, `token("radii.md")`, and so on | No colors, fonts or spacing are hard-coded, so the same template works in all nine sample brands, light and dark |
+| **Brand tokens**: `token("colors.primary")`, `token("spacing.lg")`, `token("radii.md")`, and so on | No colors, fonts or spacing are hard-coded, so the same template works in all twelve sample brands, light and dark |
 | **`Email`** root with `previewText`, `lang`, `dir`, `theme`, `fonts`, and `mobile:` styles | Email-safe HTML and a plain-text version through `render()` |
 
 ## Run it
@@ -340,7 +421,7 @@ Requires Node 20 or newer.
 
 ```bash
 npm install
-npm test              # every design and example: checked and rendered in all 9 sample brands (135 tests)
+npm test              # every design and example: checked and rendered in all 12 sample brands (213 tests)
 npm run guardrails    # the refusals above
 npm run preview       # writes .preview/index.html: every design in every brand, side by side
 npm run pdfs         # writes the breach letters as PDFs into docs/pdf/
@@ -391,9 +472,12 @@ emails/
   team-invite/          teamInvite(brand): three designs
   waitlist/             waitlist(brand): three designs
   win-back/             winBack(brand): three designs
+  invitation/           invitation(brand): three designs
+  rewards-statement/    rewardsStatement(brand): three designs
+  year-in-review/       yearInReview(brand): three designs
 documents/
   breach-letter/        breachLetter(brand): the same three, as A4 PDF letters
-_brand.ts, _brands/     the gallery's brand contract and its nine sample brands
+_brand.ts, _brands/     the gallery's brand contract and its nine sample brands, plus juniper, sherbet and halcyon
 _test/                  the gallery's test: every design checked and rendered in every brand
 _scripts/               preview, guardrails, and the script that draws the product images
 _assets/products/       product images, drawn as SVG and rendered to PNG (draw-products.mjs)

@@ -126,3 +126,33 @@
 
 ✗ Win-back: left over a missing feature, none delivered
     error template/render at root: emails.WinBack's render threw: they left over a missing feature: mark the item that answers it with requested: true, or don't send this yet
+
+✗ Invitation: reply by a date after the wedding
+    error template/render at root: emails.Invitation's render threw: rsvpBy (2027-06-20) has to be before the day itself (2027-06-12)
+
+✗ Invitation: a wedding with one name
+    error template/render at root: emails.Invitation's render threw: a wedding invitation names the two people getting married (hosts), and 1 is given
+
+✗ Invitation: dinner at 18:00 listed before drinks at 17:00
+    error template/render at root: emails.Invitation's render threw: schedule[1] (17:00) comes before schedule[0] (18:00): list the day in order
+
+✗ Invitation: a map link to a look-alike site
+    error template/render at root: emails.Invitation's render threw: venue.mapLink goes to maps-google.example.net: use a Google, Apple or OpenStreetMap link
+
+✗ Rewards: spending more points than the member has
+    error template/render at root: emails.RewardsStatement's render threw: the activity spends 20,000 points from 12,000: the balance can't go below 0
+
+✗ Rewards: activity from outside the statement period
+    error template/render at root: emails.RewardsStatement's render threw: activity[0] (Flight, 2026-10-14) isn't in the statement period, 2026-11-01 to 2026-11-30
+
+✗ Rewards: more points expiring than the balance
+    error template/render at root: emails.RewardsStatement's render threw: expiring.points (50000) is more than the balance (13240)
+
+✗ Rewards: tiers listed out of order
+    error template/render at root: emails.RewardsStatement's render threw: tiers[2] (Silver, from 15000) doesn't start above Gold (40000): list tiers lowest first
+
+✗ Year in review: sent in November, before the year is over
+    error template/render at root: emails.YearInReview's render threw: a review of 2026 goes out in December at the earliest, and this one is sent on 2026-11-20
+
+✗ Year in review: a favourite counted more than the total
+    error template/render at root: emails.YearInReview's render threw: favourites[0] (Pistachio) is counted 90 times, more than the 58 scoops in total
