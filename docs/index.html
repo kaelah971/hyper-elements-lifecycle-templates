@@ -93,6 +93,7 @@
   }
   .card[hidden] { display: none; }
   .shot { position: relative; background: #e5dccb; cursor: zoom-in; }
+  .shot:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   .shot img {
     display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top center;
     transition: opacity .18s ease;
@@ -484,11 +485,19 @@
     });
     setImage(0);
 
-    card.querySelector(".shot").addEventListener("click", () => {
+    const shot = card.querySelector(".shot");
+    shot.tabIndex = 0;
+    shot.setAttribute("role", "button");
+    shot.setAttribute("aria-label", `Open ${t.name} full size`);
+    const openLightbox = () => {
       lbImg.src = img.src;
       lbImg.alt = img.alt;
       lbCaption.textContent = `${t.name} · ${brand.textContent}`;
       dialog.showModal();
+    };
+    shot.addEventListener("click", openLightbox);
+    shot.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(); }
     });
   });
 
