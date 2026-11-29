@@ -14,6 +14,7 @@ export default function CardOnFile() {
       chargeTime="09:00 UTC"
       sentOn="2026-11-29"
       card={{ network: "Visa", last4: "4242" }}
+      preview={{ src: "https://hyperelements.dev/generated/gallery/assets/illustrations/team-board.gif", width: 1040, height: 520 }}
       usage={[
         { value: 12, label: "projects created" },
         { value: 3, label: "teammates invited" },

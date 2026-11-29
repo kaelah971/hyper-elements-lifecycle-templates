@@ -4,7 +4,7 @@ import os
 from PIL import Image
 
 OUT = "_assets/illustrations"
-for name in ["team-board", "dashboard", "welcome", "offline"]:
+for name in ["team-board", "dashboard", "welcome", "offline", "card-update", "delivery"]:
     files = sorted(glob.glob(f"{OUT}/frames/{name}-[0-9][0-9].png"))
     frames = [Image.open(f).convert("RGB").resize((1040, 520), Image.LANCZOS) for f in files]
     first = frames[0].quantize(colors=128, method=Image.MEDIANCUT, dither=Image.NONE)

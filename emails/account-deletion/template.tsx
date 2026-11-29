@@ -18,9 +18,28 @@
 import { Fragment } from "react";
 import { Button, Column, Divider, Email, Heading, Image, Link, Row, Text, prop, token } from "@hyper-elements/react";
 import { template } from "@hyper-elements/react/template";
+import type { ReactNode } from "react";
 import { lint } from "@hyper-elements/lint";
 import type { Brand } from "../../_brand";
 import { brand } from "../../_brands/orbit";
+
+const ART = "https://hyperelements.dev/generated/gallery/assets/illustrations/";
+/** A colored icon tile, decorative (its meaning is in the text beside it). */
+const icon = (name: string, size = 44) => <Image src={{ src: `${ART}icon-${name}.png`, width: 192, height: 192 }} alt="" style={{ width: size, borderRadius: Math.round(size / 4) }} />;
+/** A heading or label with its icon tile beside it. */
+const titled = (name: string, title: ReactNode, size = 44) => (
+  <Row stackOnMobile={false} style={{ gap: token("spacing.sm"), alignItems: "center" }}>
+    <Column style={{ width: size }}>{icon(name, size)}</Column>
+    <Column>{title}</Column>
+  </Row>
+);
+/** A line of text with a small icon tile before it. */
+const point = (name: string, body: ReactNode, key?: number | string) => (
+  <Row key={key} stackOnMobile={false} style={{ gap: token("spacing.sm"), alignItems: "center" }}>
+    <Column style={{ width: 36 }}>{icon(name, 36)}</Column>
+    <Column>{body}</Column>
+  </Row>
+);
 
 const DAY = 86_400_000;
 
@@ -194,6 +213,7 @@ export function accountDeletion(brand: Brand) {
 
                 {v.exportLink ? (
                   <Row stackOnMobile={false} style={{ gap: token("spacing.md"), alignItems: "center", padding: token("spacing.md"), borderRadius: token("radii.md"), backgroundColor: token("colors.surface") }}>
+                    <Column style={{ width: 48 }}>{icon("download", 48)}</Column>
                     <Column>
                       <Text style={{ fontWeight: 700 }}>Your data is ready to download</Text>
                       <Text field="exportUntil" style={small}>{`A copy of everything, until ${day(at(v.exportUntil!))}`}</Text>
@@ -205,7 +225,7 @@ export function accountDeletion(brand: Brand) {
                 ) : null}
 
                 <Column style={{ gap: token("spacing.sm") }}>
-                  <Text style={label}>{scheduled ? "What will be deleted" : "What we deleted"}</Text>
+                  {titled("trash", <Text style={label}>{scheduled ? "What will be deleted" : "What we deleted"}</Text>, 36)}
                   <Column style={{ gap: token("spacing.xs") }}>
                     {v.deleted.map((d, i) => (
                       <Row key={i} stackOnMobile={false} style={{ gap: token("spacing.sm") }}>
@@ -221,7 +241,7 @@ export function accountDeletion(brand: Brand) {
                 </Column>
 
                 <Column style={{ gap: token("spacing.sm") }}>
-                  <Text style={label}>What we keep, and why</Text>
+                  {titled("box", <Text style={label}>What we keep, and why</Text>, 36)}
                   {v.kept.length ? (
                     <Column style={{ border: { width: 1, style: "solid", color: token("colors.border") }, borderRadius: token("radii.sm") }}>
                       {v.kept.map((k, i) => (
@@ -248,7 +268,7 @@ export function accountDeletion(brand: Brand) {
                 </Column>
 
                 <Column style={{ gap: token("spacing.sm") }}>
-                  <Text style={label}>Timeline</Text>
+                  {titled("clock", <Text style={label}>Timeline</Text>, 36)}
                   <Column style={{ border: { width: 1, style: "solid", color: token("colors.border") }, borderRadius: token("radii.sm") }}>
                     {steps.map((s, i) => (
                       <Fragment key={i}>

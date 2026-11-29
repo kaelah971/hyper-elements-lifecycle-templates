@@ -16,9 +16,28 @@
  */
 import { Button, Column, Email, Heading, Image, Link, Row, Text, prop, token } from "@hyper-elements/react";
 import { field, template } from "@hyper-elements/react/template";
+import type { ReactNode } from "react";
 import { lint } from "@hyper-elements/lint";
 import type { Brand } from "../../_brand";
 import { brand } from "../../_brands/casa-albero";
+
+const ART = "https://hyperelements.dev/generated/gallery/assets/illustrations/";
+/** A colored icon tile, decorative (its meaning is in the text beside it). */
+const icon = (name: string, size = 44) => <Image src={{ src: `${ART}icon-${name}.png`, width: 192, height: 192 }} alt="" style={{ width: size, borderRadius: Math.round(size / 4) }} />;
+/** A heading or label with its icon tile beside it. */
+const titled = (name: string, title: ReactNode, size = 44) => (
+  <Row stackOnMobile={false} style={{ gap: token("spacing.sm"), alignItems: "center" }}>
+    <Column style={{ width: size }}>{icon(name, size)}</Column>
+    <Column>{title}</Column>
+  </Row>
+);
+/** A line of text with a small icon tile before it. */
+const point = (name: string, body: ReactNode, key?: number | string) => (
+  <Row key={key} stackOnMobile={false} style={{ gap: token("spacing.sm"), alignItems: "center" }}>
+    <Column style={{ width: 36 }}>{icon(name, 36)}</Column>
+    <Column>{body}</Column>
+  </Row>
+);
 
 const DAY = 86_400_000;
 /** Words that tie a review, or a reward, to a rating. */
@@ -169,12 +188,12 @@ export function reviewRequest(brand: Brand) {
 
                 <Column style={{ gap: token("spacing.sm") }}>
                   {v.ask ? <Text field="ask">{v.ask}</Text> : null}
-                  <Text>
+                  {point("chat", <Text>
                     {"What worked, what didn't, and who you'd recommend it to. A line or two is plenty, and a photo helps."}
-                  </Text>
+                  </Text>)}
                   {v.incentive ? (
                     <Column style={{ padding: token("spacing.md"), borderRadius: token("radii.sm"), border: { width: 1, style: "dashed", color: token("colors.primary") } }}>
-                      <Text field="incentive" style={{ fontWeight: 700 }}>{`As a thank-you: ${v.incentive}`}</Text>
+                      {titled("gift", <Text field="incentive" style={{ fontWeight: 700 }}>{`As a thank-you: ${v.incentive}`}</Text>, 36)}
                       <Text style={small}>For any honest review, good or bad. It doesn't depend on your rating or what you write.</Text>
                     </Column>
                   ) : null}

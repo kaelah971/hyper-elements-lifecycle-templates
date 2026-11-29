@@ -18,9 +18,28 @@
  */
 import { Button, Column, Divider, Email, Heading, Image, Link, Row, Span, Text, prop, token } from "@hyper-elements/react";
 import { template } from "@hyper-elements/react/template";
+import type { ReactNode } from "react";
 import { lint } from "@hyper-elements/lint";
 import type { Brand } from "../../_brand";
 import { brand } from "../../_brands/pell-ashby";
+
+const ART = "https://hyperelements.dev/generated/gallery/assets/illustrations/";
+/** A colored icon tile, decorative (its meaning is in the text beside it). */
+const icon = (name: string, size = 44) => <Image src={{ src: `${ART}icon-${name}.png`, width: 192, height: 192 }} alt="" style={{ width: size, borderRadius: Math.round(size / 4) }} />;
+/** A heading or label with its icon tile beside it. */
+const titled = (name: string, title: ReactNode, size = 44) => (
+  <Row stackOnMobile={false} style={{ gap: token("spacing.sm"), alignItems: "center" }}>
+    <Column style={{ width: size }}>{icon(name, size)}</Column>
+    <Column>{title}</Column>
+  </Row>
+);
+/** A line of text with a small icon tile before it. */
+const point = (name: string, body: ReactNode, key?: number | string) => (
+  <Row key={key} stackOnMobile={false} style={{ gap: token("spacing.sm"), alignItems: "center" }}>
+    <Column style={{ width: 36 }}>{icon(name, 36)}</Column>
+    <Column>{body}</Column>
+  </Row>
+);
 
 const MOST = 999999;
 const DAY = 86_400_000;
@@ -153,6 +172,8 @@ export function shippingDelay(brand: Brand) {
               <Text field="why">{v.why}</Text>
             </Column>
 
+            <Image src={{ src: `${ART}delivery.gif`, width: 1040, height: 520 }} alt="A delivery van on its way, and a calendar page marked with a new date" style={{ width: "100%", borderRadius: token("radii.md") }} />
+
             <Column style={{ backgroundColor: token("colors.surface"), padding: token("spacing.lg"), gap: token("spacing.md"), borderRadius: token("radii.md"), mobile: { padding: token("spacing.md") } }}>
               <Row stackOnMobile={false} style={{ gap: token("spacing.md") }}>
                 <Column style={{ gap: 2 }}>
@@ -170,7 +191,8 @@ export function shippingDelay(brand: Brand) {
               </Row>
               <Divider style={rule} />
               {v.items.map((item, i) => (
-                <Row key={i} stackOnMobile={false} style={{ gap: token("spacing.md") }}>
+                <Row key={i} stackOnMobile={false} style={{ gap: token("spacing.md"), alignItems: "center" }}>
+                  <Column style={{ width: 36 }}>{icon("box", 36)}</Column>
                   <Column>
                     <Text field={`items[${i}].name`}>{item.name}</Text>
                   </Column>
@@ -182,7 +204,7 @@ export function shippingDelay(brand: Brand) {
             </Column>
 
             <Column style={{ gap: token("spacing.sm") }}>
-              <Heading level={2}>{needsConsent ? "Please choose: wait or cancel" : "You can wait, or cancel"}</Heading>
+              {titled("truck", <Heading level={2}>{needsConsent ? "Please choose: wait or cancel" : "You can wait, or cancel"}</Heading>)}
               {needsConsent ? (
                 <>
                   <Text>
@@ -230,7 +252,7 @@ export function shippingDelay(brand: Brand) {
                   </Button>
                 </>
               )}
-              <Text style={small}>Cancelling costs nothing, and the refund goes back to how you paid. Anything else in your order isn't affected.</Text>
+              {point("check", <Text style={small}>Cancelling costs nothing, and the refund goes back to how you paid. Anything else in your order isn't affected.</Text>)}
             </Column>
 
             </Column>

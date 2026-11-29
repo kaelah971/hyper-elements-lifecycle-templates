@@ -14,6 +14,7 @@ export default function LongTrial() {
       chargeTime="00:00 UTC"
       sentOn="2026-12-12"
       card={{ network: "Mastercard", last4: "8810" }}
+      preview={{ src: "https://hyperelements.dev/generated/gallery/assets/illustrations/dashboard.gif", width: 1040, height: 520 }}
       usage={[
         { value: 41, label: "invoices sent" },
         { value: 9, label: "clients added" },

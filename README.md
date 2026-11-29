@@ -216,18 +216,25 @@ built so it can't be used to collect only good ones.
 |---|---|---|
 | ![](docs/screenshots/account-deletion.1-scheduled.orbit.png) | ![](docs/screenshots/account-deletion.2-completed.quarry.png) | ![](docs/screenshots/account-deletion.3-extended.slow-signals.png) |
 
-## Pictures in the newest three
+## Pictures and icons
 
-Templates 9 to 11 mix their write-up with pictures: product screenshots between the paragraphs (some of them animated
+Every template mixes its write-up with color: a colored icon tile beside each section and option (a clock on the
+timeline, a key on "What you can do", a box beside each delayed item), coupon panels in the brand color, and pictures
+where they help: a card being updated in the payment email, a delivery van in the shipping delay. Templates 9 to 11
+add product pictures between the paragraphs: product screenshots between the paragraphs (some of them animated
 GIFs: cards moving on a team board with live cursors, a dashboard's chart drawing itself, a checklist ticking off, an
 offline editor syncing), people's avatars, and colored icons beside each feature. All of it is drawn in
 `_scripts/draw-illustrations.mjs` and joined into GIFs by `_scripts/make-gifs.py`. Each GIF's first frame is a
 complete picture, because classic Outlook only shows that frame. Every picture is an ordinary image field, so a real
 product swaps in its own screenshots.
 
-| Team board (invite) | Dashboard (waitlist) | Welcome (spot ready) | Offline sync (win-back) |
-|---|---|---|---|
-| ![](_assets/illustrations/team-board.gif) | ![](_assets/illustrations/dashboard.gif) | ![](_assets/illustrations/welcome.gif) | ![](_assets/illustrations/offline.gif) |
+| Team board (invite) | Dashboard (waitlist) | Welcome (spot ready) |
+|---|---|---|
+| ![](_assets/illustrations/team-board.gif) | ![](_assets/illustrations/dashboard.gif) | ![](_assets/illustrations/welcome.gif) |
+
+| Offline sync (win-back) | Updating a card (payment recovery) | On its way (shipping delay) |
+|---|---|---|
+| ![](_assets/illustrations/offline.gif) | ![](_assets/illustrations/card-update.gif) | ![](_assets/illustrations/delivery.gif) |
 
 ## 9. Team invite
 

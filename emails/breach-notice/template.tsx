@@ -22,9 +22,28 @@
 import { Fragment } from "react";
 import { Column, Divider, Email, Heading, Image, Link, List, ListItem, Row, Span, Text, prop, token } from "@hyper-elements/react";
 import { template } from "@hyper-elements/react/template";
+import type { ReactNode } from "react";
 import { lint } from "@hyper-elements/lint";
 import type { Brand } from "../../_brand";
 import { brand } from "../../_brands/orbit";
+
+const ART = "https://hyperelements.dev/generated/gallery/assets/illustrations/";
+/** A colored icon tile, decorative (its meaning is in the text beside it). */
+const icon = (name: string, size = 44) => <Image src={{ src: `${ART}icon-${name}.png`, width: 192, height: 192 }} alt="" style={{ width: size, borderRadius: Math.round(size / 4) }} />;
+/** A heading or label with its icon tile beside it. */
+const titled = (name: string, title: ReactNode, size = 44) => (
+  <Row stackOnMobile={false} style={{ gap: token("spacing.sm"), alignItems: "center" }}>
+    <Column style={{ width: size }}>{icon(name, size)}</Column>
+    <Column>{title}</Column>
+  </Row>
+);
+/** A line of text with a small icon tile before it. */
+const point = (name: string, body: ReactNode, key?: number | string) => (
+  <Row key={key} stackOnMobile={false} style={{ gap: token("spacing.sm"), alignItems: "center" }}>
+    <Column style={{ width: 36 }}>{icon(name, 36)}</Column>
+    <Column>{body}</Column>
+  </Row>
+);
 
 const DAY = 86_400_000;
 const DATA = ["name", "email", "phone", "address", "birth-date", "password", "payment-card", "bank-account", "government-id", "health", "activity"] as const;
@@ -241,13 +260,13 @@ export function breachNotice(brand: Brand) {
             </Column>
 
             <Column style={{ gap: token("spacing.sm") }}>
-              <Heading level={2}>What happened</Heading>
+              {titled("alert", <Heading level={2}>What happened</Heading>)}
               <Text field="happened">{v.happened}</Text>
               <Text>{`It happened ${when}.`}</Text>
             </Column>
 
             <Column style={{ gap: token("spacing.sm") }}>
-              <Heading level={2}>What information was involved</Heading>
+              {titled("id", <Heading level={2}>What information was involved</Heading>)}
               <List>
                 {v.involved.map((d, i) => (
                   <ListItem key={i} field={`involved[${i}]`}>{LABEL[d as Data]}</ListItem>
@@ -261,7 +280,7 @@ export function breachNotice(brand: Brand) {
             </Column>
 
             <Column style={{ gap: token("spacing.sm") }}>
-              <Heading level={2}>What we've done</Heading>
+              {titled("shield", <Heading level={2}>What we've done</Heading>)}
               <List>
                 {v.done.map((step, i) => (
                   <ListItem key={i} field={`done[${i}]`}>{step}</ListItem>
@@ -270,16 +289,20 @@ export function breachNotice(brand: Brand) {
             </Column>
 
             <Column style={{ gap: token("spacing.sm") }}>
-              <Heading level={2}>What you can do</Heading>
-              {advice.map((a, i) => (
-                <Text key={i}>
-                  <Span style={bold}>{`${a.title} `}</Span>
-                  {a.text}
-                </Text>
-              ))}
+              {titled("key", <Heading level={2}>What you can do</Heading>)}
+              {advice.map((a, i) =>
+                point(
+                  "check",
+                  <Text>
+                    <Span style={bold}>{`${a.title} `}</Span>
+                    {a.text}
+                  </Text>,
+                  i,
+                ),
+              )}
               {v.monitoring ? (
-                <Column style={{ backgroundColor: token("colors.surface"), padding: token("spacing.md"), gap: token("spacing.xs"), borderRadius: token("radii.sm") }}>
-                  <Text field="monitoring.provider" style={bold}>{`Free credit monitoring for ${v.monitoring.months} months, from ${v.monitoring.provider}`}</Text>
+                <Column style={{ backgroundColor: token("colors.surface"), padding: token("spacing.md"), gap: token("spacing.xs"), borderRadius: token("radii.sm"), border: { width: 2, style: "solid", color: token("colors.primary") } }}>
+                  {titled("lock", <Text field="monitoring.provider" style={bold}>{`Free credit monitoring for ${v.monitoring.months} months, from ${v.monitoring.provider}`}</Text>)}
                   <Text field="monitoring.code">
                     {`Enroll by ${day(at(v.monitoring.enrollBy))} with the code `}
                     <Span style={bold}>{v.monitoring.code}</Span>

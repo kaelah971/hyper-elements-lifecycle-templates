@@ -13,7 +13,7 @@
 
 ✗ Payment: a link to a look-alike payment page
     info email/more-checks at root: Email client checks (what classic Outlook, Gmail, Apple Mail and other clients remove or change, from caniemail's tables and captures of the real clients) come from @hyper-elements/email-clients Fix: npm i @hyper-elements/email-clients, then validate(email, { plugins: [await emailClients()] })
-    error template/link-domain at root.children[0].children[1].children[1].children[1].children[0].props.href: orbit-billing.example.net isn't one of emails.PaymentRecovery's domains (orbit.example, *.orbit.example) (required by emails.PaymentRecovery)
+    error template/link-domain at root.children[0].children[1].children[1].children[2].children[0].props.href: orbit-billing.example.net isn't one of emails.PaymentRecovery's domains (orbit.example, *.orbit.example) (required by emails.PaymentRecovery)
 
 ✗ Cart: a discount code that already ended
     error template/render at root: emails.CartReminder's render threw: the code COMEBACK10 ended 2026-11-30, before this email goes out (2026-12-02): leave the discount out, or give a code that still works

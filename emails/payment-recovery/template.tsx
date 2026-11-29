@@ -16,9 +16,28 @@
 import { Fragment } from "react";
 import { Button, Column, Divider, Email, Heading, Image, Link, Row, Span, Text, prop, token } from "@hyper-elements/react";
 import { template } from "@hyper-elements/react/template";
+import type { ReactNode } from "react";
 import { lint } from "@hyper-elements/lint";
 import type { Brand } from "../../_brand";
 import { brand } from "../../_brands/orbit";
+
+const ART = "https://hyperelements.dev/generated/gallery/assets/illustrations/";
+/** A colored icon tile, decorative (its meaning is in the text beside it). */
+const icon = (name: string, size = 44) => <Image src={{ src: `${ART}icon-${name}.png`, width: 192, height: 192 }} alt="" style={{ width: size, borderRadius: Math.round(size / 4) }} />;
+/** A heading or label with its icon tile beside it. */
+const titled = (name: string, title: ReactNode, size = 44) => (
+  <Row stackOnMobile={false} style={{ gap: token("spacing.sm"), alignItems: "center" }}>
+    <Column style={{ width: size }}>{icon(name, size)}</Column>
+    <Column>{title}</Column>
+  </Row>
+);
+/** A line of text with a small icon tile before it. */
+const point = (name: string, body: ReactNode, key?: number | string) => (
+  <Row key={key} stackOnMobile={false} style={{ gap: token("spacing.sm"), alignItems: "center" }}>
+    <Column style={{ width: 36 }}>{icon(name, 36)}</Column>
+    <Column>{body}</Column>
+  </Row>
+);
 
 /** The most an amount may be, in the brand's currency. */
 const MOST = 999999;
@@ -234,6 +253,10 @@ export function paymentRecovery(brand: Brand) {
                   <Text field="reason">{intro}</Text>
                 </Column>
 
+                {recovered || reason === "authentication" ? null : (
+                  <Image src={{ src: `${ART}card-update.gif`, width: 1040, height: 520 }} alt="A billing page where a new card is entered and saved" style={{ width: "100%", borderRadius: token("radii.md") }} />
+                )}
+
                 {recovered ? null : (
                   <Column style={{ gap: token("spacing.sm") }}>
                     <Button
@@ -250,7 +273,7 @@ export function paymentRecovery(brand: Brand) {
                 )}
 
                 <Column style={{ gap: token("spacing.sm") }}>
-                  <Text style={{ ...label, color: token("colors.muted") }}>{recovered ? "What happened" : "What happens next"}</Text>
+                  {titled(recovered ? "check" : "clock", <Text style={{ ...label, color: token("colors.muted") }}>{recovered ? "What happened" : "What happens next"}</Text>, 36)}
                   <Column style={{ border: { width: 1, style: "solid", color: token("colors.border") }, borderRadius: token("radii.sm") }}>
                     {steps.map((s, i) => (
                       <Fragment key={i}>
@@ -276,9 +299,7 @@ export function paymentRecovery(brand: Brand) {
 
                 {!recovered && (v.keptDays ?? 0) > 0 ? (
                   <Row stackOnMobile={false} style={{ gap: token("spacing.sm"), backgroundColor: token("colors.surface"), padding: token("spacing.md"), borderRadius: token("radii.sm") }}>
-                    <Column style={{ width: 22 }}>
-                      <Text style={{ fontSize: 16, lineHeight: 1.3, color: token("colors.primary") }}>✓</Text>
-                    </Column>
+                    <Column style={{ width: 44 }}>{icon("lock")}</Column>
                     <Column>
                       <Text field="keptDays" style={{ fontSize: token("fontSizes.small") }}>
                         <Span style={{ fontWeight: 700 }}>{"Your data is safe. "}</Span>

@@ -15,10 +15,29 @@
  * links may go to.
  */
 import { Button, Column, Divider, Email, Heading, Image, Link, Row, Span, Text, prop, token } from "@hyper-elements/react";
-import { template } from "@hyper-elements/react/template";
+import { field, template } from "@hyper-elements/react/template";
+import type { ReactNode } from "react";
 import { lint } from "@hyper-elements/lint";
 import type { Brand } from "../../_brand";
 import { brand } from "../../_brands/keel";
+
+const ART = "https://hyperelements.dev/generated/gallery/assets/illustrations/";
+/** A colored icon tile, decorative (its meaning is in the text beside it). */
+const icon = (name: string, size = 44) => <Image src={{ src: `${ART}icon-${name}.png`, width: 192, height: 192 }} alt="" style={{ width: size, borderRadius: Math.round(size / 4) }} />;
+/** A heading or label with its icon tile beside it. */
+const titled = (name: string, title: ReactNode, size = 44) => (
+  <Row stackOnMobile={false} style={{ gap: token("spacing.sm"), alignItems: "center" }}>
+    <Column style={{ width: size }}>{icon(name, size)}</Column>
+    <Column>{title}</Column>
+  </Row>
+);
+/** A line of text with a small icon tile before it. */
+const point = (name: string, body: ReactNode, key?: number | string) => (
+  <Row key={key} stackOnMobile={false} style={{ gap: token("spacing.sm"), alignItems: "center" }}>
+    <Column style={{ width: 36 }}>{icon(name, 36)}</Column>
+    <Column>{body}</Column>
+  </Row>
+);
 
 const MOST = 99999;
 const DAY = 86_400_000;
@@ -62,6 +81,7 @@ const fields = {
     pattern: CALM,
     guidance: "Required when there's no card: what they keep after the trial, plainly. 'Your projects stay, read-only, for 90 days'",
   }),
+  preview: field.image({ label: "Product picture", aspect: { min: 1.5, max: 2.2 }, minWidth: 600, accepts: ["gif", "png", "jpeg"], guidance: "Optional: a screenshot of the plan (a GIF can move)" }),
   cancelLink: prop.link({ label: "Cancel page", required: true, guidance: "The page that cancels the trial online, in one step" }),
   planLink: prop.link({ label: "Plan page", required: true, guidance: "Where they choose a plan or add a card" }),
 };
@@ -194,6 +214,7 @@ export function trialEnding(brand: Brand) {
                         <Text style={{ ...small, textAlign: "right" }}>Charged to</Text>
                         <Text field="card.last4" style={{ fontWeight: 700, textAlign: "right" }}>{`${v.card!.network} •••• ${v.card!.last4}`}</Text>
                       </Column>
+                      <Column style={{ width: 56 }}>{icon("card", 56)}</Column>
                     </Row>
                     <Divider style={{ borderTop: { width: 1, style: "solid", color: token("colors.border") } }} />
                     <Row stackOnMobile={false} style={{ gap: token("spacing.md") }}>
@@ -209,15 +230,22 @@ export function trialEnding(brand: Brand) {
                   </Column>
                 ) : (
                   <Column style={{ backgroundColor: token("colors.surface"), borderRadius: token("radii.md"), padding: token("spacing.lg"), gap: token("spacing.xs"), mobile: { padding: token("spacing.md") } }}>
-                    <Text style={{ fontWeight: 700 }}>{`After ${day(ends)}`}</Text>
+                    {titled("box", <Text style={{ fontWeight: 700 }}>{`After ${day(ends)}`}</Text>)}
                     <Text field="keeps">{v.keeps}</Text>
                     <Text style={small}>{`To keep ${v.plan}, choose a plan: ${money(v.price)} a ${per}.`}</Text>
                   </Column>
                 )}
 
+                {v.preview ? (
+                  <Column style={{ gap: token("spacing.xs") }}>
+                    <Image field="preview" src={v.preview} alt={`${v.plan} on ${brand.name}`} style={{ width: "100%", borderRadius: token("radii.md") }} />
+                    <Text style={{ ...small, textAlign: "center" }}>{`What you get with ${v.plan}`}</Text>
+                  </Column>
+                ) : null}
+
                 {v.usage.length ? (
                   <Column style={{ gap: token("spacing.sm") }}>
-                    <Heading level={3}>{`Your ${used} days so far`}</Heading>
+                    {titled("bolt", <Heading level={3}>{`Your ${used} days so far`}</Heading>)}
                     <Row style={{ gap: token("spacing.sm") }}>
                       {v.usage.map((u, i) => (
                         <Column key={i} style={{ gap: 2, padding: token("spacing.md"), borderRadius: token("radii.sm"), border: { width: 1, style: "solid", color: token("colors.border") } }}>
@@ -230,36 +258,36 @@ export function trialEnding(brand: Brand) {
                 ) : null}
 
                 <Column style={{ gap: token("spacing.sm") }}>
-                  <Heading level={3}>Your options</Heading>
+                  {titled("calendar", <Heading level={3}>Your options</Heading>)}
                   {converts ? (
                     <>
-                      <Text>
+                      {point("check", <Text>
                         <Span style={{ fontWeight: 700 }}>Keep {v.plan}. </Span>
                         {`Do nothing: your plan starts on ${day(ends)}.`}
-                      </Text>
-                      <Text>
+                      </Text>)}
+                      {point("trash", <Text>
                         <Span style={{ fontWeight: 700 }}>Cancel. </Span>
                         {`Cancel online in one step before ${v.chargeTime} on ${day(ends)} and you won't be charged anything.`}
-                      </Text>
-                      <Text field="planLink">
+                      </Text>)}
+                      {point("calendar", <Text field="planLink">
                         <Span style={{ fontWeight: 700 }}>Switch. </Span>
                         <Link href={v.planLink}>Choose a different plan or billing period</Link>.
-                      </Text>
+                      </Text>)}
                       <Button field="cancelLink" href={v.cancelLink} style={{ borderRadius: token("radii.sm"), padding: [token("spacing.sm"), token("spacing.xl")], fontWeight: 700, fontSize: 17, mobile: { width: "100%" } }}>
                         {"Manage or cancel my trial →"}
                       </Button>
                     </>
                   ) : (
                     <>
-                      <Text>
+                      {point("check", <Text>
                         <Span style={{ fontWeight: 700 }}>Keep {v.plan}. </Span>
                         {`Choose a plan and add a card before ${day(ends)}, and nothing changes.`}
-                      </Text>
-                      <Text field="cancelLink">
+                      </Text>)}
+                      {point("box", <Text field="cancelLink">
                         <Span style={{ fontWeight: 700 }}>Let it end. </Span>
                         {"You don't need to do anything. "}
                         <Link href={v.cancelLink}>Close your account instead</Link>.
-                      </Text>
+                      </Text>)}
                       <Button field="planLink" href={v.planLink} style={{ borderRadius: token("radii.sm"), padding: [token("spacing.sm"), token("spacing.xl")], fontWeight: 700, fontSize: 17, mobile: { width: "100%" } }}>
                         {`Choose a plan →`}
                       </Button>

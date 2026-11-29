@@ -17,9 +17,28 @@
  */
 import { Button, Column, Divider, Email, Heading, Image, Link, List, ListItem, Row, Span, Text, prop, token } from "@hyper-elements/react";
 import { template } from "@hyper-elements/react/template";
+import type { ReactNode } from "react";
 import { lint } from "@hyper-elements/lint";
 import type { Brand } from "../../_brand";
 import { brand } from "../../_brands/keel";
+
+const ART = "https://hyperelements.dev/generated/gallery/assets/illustrations/";
+/** A colored icon tile, decorative (its meaning is in the text beside it). */
+const icon = (name: string, size = 44) => <Image src={{ src: `${ART}icon-${name}.png`, width: 192, height: 192 }} alt="" style={{ width: size, borderRadius: Math.round(size / 4) }} />;
+/** A heading or label with its icon tile beside it. */
+const titled = (name: string, title: ReactNode, size = 44) => (
+  <Row stackOnMobile={false} style={{ gap: token("spacing.sm"), alignItems: "center" }}>
+    <Column style={{ width: size }}>{icon(name, size)}</Column>
+    <Column>{title}</Column>
+  </Row>
+);
+/** A line of text with a small icon tile before it. */
+const point = (name: string, body: ReactNode, key?: number | string) => (
+  <Row key={key} stackOnMobile={false} style={{ gap: token("spacing.sm"), alignItems: "center" }}>
+    <Column style={{ width: 36 }}>{icon(name, 36)}</Column>
+    <Column>{body}</Column>
+  </Row>
+);
 
 const MOST = 99999;
 const DAY = 86_400_000;
@@ -211,7 +230,7 @@ export function priceChange(brand: Brand) {
 
             {v.included.length ? (
               <Column style={{ gap: token("spacing.xs") }}>
-                <Heading level={3}>{`What ${v.plan} includes`}</Heading>
+                {titled("star", <Heading level={3}>{`What ${v.plan} includes`}</Heading>)}
                 <List>
                   {v.included.map((item, i) => (
                     <ListItem key={i} field={`included[${i}]`}>{item}</ListItem>
@@ -221,22 +240,22 @@ export function priceChange(brand: Brand) {
             ) : null}
 
             <Column style={{ gap: token("spacing.sm") }}>
-              <Heading level={3}>Your options</Heading>
-              <Text>
+              {titled("tag", <Heading level={3}>Your options</Heading>)}
+              {point("check", <Text>
                 <Span style={{ fontWeight: 700 }}>{increase ? "Keep your plan. " : "Keep it. "}</Span>
                 {increase ? `You don't need to do anything: the new price applies from ${day(effective)}.` : `You don't need to do anything: it renews on ${day(effective)}.`}
-              </Text>
+              </Text>)}
               {v.manageLink ? (
-                <Text field="manageLink">
+                point("calendar", <Text field="manageLink">
                   <Span style={{ fontWeight: 700 }}>Change it. </Span>
                   <Link href={v.manageLink}>Switch plan or billing period</Link>
                   {` before ${day(effective)}.`}
-                </Text>
+                </Text>)
               ) : null}
-              <Text>
+              {point("trash", <Text>
                 <Span style={{ fontWeight: 700 }}>Cancel. </Span>
                 {`You can cancel online in one step, any time before ${day(effective)}, and you won't be charged ${increase ? "the new price" : "for the renewal"}.`}
-              </Text>
+              </Text>)}
               <Button field="cancelLink" href={v.cancelLink} style={{ borderRadius: token("radii.sm"), padding: [token("spacing.sm"), token("spacing.xl")], fontWeight: 700, fontSize: 17, mobile: { width: "100%" } }}>
                 {increase ? "Review or cancel my plan" : "Manage or cancel my renewal"}
               </Button>

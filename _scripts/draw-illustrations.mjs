@@ -182,4 +182,55 @@ const ICONS = {
   key: tile("#fff1c9", `<circle cx="72" cy="96" r="26" fill="#ffc93c" stroke="${INK}" stroke-width="6"/><circle cx="72" cy="96" r="9" fill="#fff" stroke="${INK}" stroke-width="5"/><path d="M98 96 h56 v22 M134 96 v16" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/>`),
 };
 for (const [name, svg] of Object.entries(ICONS)) writeFileSync(`${OUT}/icon-${name}.png`, png(svg));
+// ---- More icons, for the first eight templates.
+const MORE = {
+  card: tile("#e7e0ff", `<rect x="34" y="56" width="124" height="82" rx="14" fill="#7c5cff" stroke="${INK}" stroke-width="6"/><rect x="34" y="74" width="124" height="16" fill="${INK}"/><rect x="50" y="106" width="40" height="12" rx="6" fill="#fff"/><circle cx="128" cy="114" r="10" fill="#ffb020"/><circle cx="140" cy="114" r="10" fill="#ff6b5a" opacity="0.85"/>`),
+  truck: tile("#d9f2fc", `<rect x="26" y="66" width="88" height="62" rx="8" fill="#2fa8ff" stroke="${INK}" stroke-width="6"/><path d="M114 82 h26 l20 22 v24 h-46z" fill="#fff" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><circle cx="56" cy="134" r="13" fill="#fff" stroke="${INK}" stroke-width="6"/><circle cx="136" cy="134" r="13" fill="#fff" stroke="${INK}" stroke-width="6"/>`),
+  alert: tile("#ffe0d6", `<path d="M96 34 l64 112 h-128z" fill="#ff6b5a" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><rect x="90" y="76" width="12" height="40" rx="6" fill="#fff"/><circle cx="96" cy="130" r="7" fill="#fff"/>`),
+  id: tile("#fff1c9", `<rect x="30" y="52" width="132" height="90" rx="12" fill="#fff" stroke="${INK}" stroke-width="6"/><circle cx="66" cy="90" r="16" fill="#ffb020"/><path d="M44 126 q22 -26 44 0z" fill="#ffb020"/><rect x="100" y="78" width="46" height="9" rx="4" fill="${INK}"/><rect x="100" y="96" width="34" height="9" rx="4" fill="#d1d5db"/><rect x="100" y="114" width="40" height="9" rx="4" fill="#d1d5db"/>`),
+  trash: tile("#ffe3f1", `<rect x="56" y="64" width="80" height="92" rx="10" fill="#ff5fa2" stroke="${INK}" stroke-width="6"/><rect x="44" y="50" width="104" height="16" rx="8" fill="#fff" stroke="${INK}" stroke-width="6"/><rect x="80" y="36" width="32" height="16" rx="6" fill="#fff" stroke="${INK}" stroke-width="5"/><path d="M80 84 v54 M112 84 v54" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`),
+  download: tile("#d6f7e8", `<path d="M96 36 v74" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="M66 84 l30 30 l30 -30" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><rect x="40" y="128" width="112" height="26" rx="10" fill="#18c08f" stroke="${INK}" stroke-width="6"/>`),
+  box: tile("#ffeec2", `<path d="M40 70 l56 -26 l56 26 v62 l-56 26 l-56 -26z" fill="#e9b86a" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M40 70 l56 26 l56 -26 M96 96 v62" fill="none" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><path d="M68 57 l56 26" stroke="#fff" stroke-width="8"/>`),
+  mail: tile("#e0f4ff", `<rect x="34" y="54" width="124" height="86" rx="12" fill="#fff" stroke="${INK}" stroke-width="6"/><path d="M38 60 l58 46 l58 -46" fill="none" stroke="#2fa8ff" stroke-width="8" stroke-linejoin="round"/>`),
+  star: tile("#fff1c9", `<path d="M96 30 l19 40 l44 6 l-32 30 l8 44 l-39 -21 l-39 21 l8 -44 l-32 -30 l44 -6z" fill="#ffb020" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`),
+  tag: tile("#ffe0d6", `<path d="M40 52 h58 l56 56 l-46 46 l-56 -56 v-46z" fill="#ff6b5a" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/><circle cx="70" cy="80" r="10" fill="#fff" stroke="${INK}" stroke-width="5"/>`),
+  check: tile("#d6f7e8", `<circle cx="96" cy="96" r="56" fill="#18c08f" stroke="${INK}" stroke-width="6"/><path d="M70 98 l18 18 l36 -40" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>`),
+  clock: tile("#e7e0ff", `<circle cx="96" cy="96" r="58" fill="#fff" stroke="${INK}" stroke-width="6"/><path d="M96 60 v38 l26 16" fill="none" stroke="#7c5cff" stroke-width="10" stroke-linecap="round"/>`),
+  lock: tile("#e0f4ff", `<rect x="50" y="86" width="92" height="72" rx="12" fill="#2fa8ff" stroke="${INK}" stroke-width="6"/><path d="M68 86 v-18 q0 -30 28 -30 q28 0 28 30 v18" fill="none" stroke="${INK}" stroke-width="8"/><circle cx="96" cy="118" r="9" fill="#fff"/>`),
+  phonecall: tile("#ffe3f1", `<path d="M58 40 l22 -4 l12 34 l-16 12 q10 26 36 38 l12 -16 l34 12 l-4 22 q-4 18 -24 18 q-50 -6 -80 -60 q-12 -24 -8 -40z" fill="#ff5fa2" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`),
+};
+for (const [name, svg] of Object.entries(MORE)) writeFileSync(`${OUT}/icon-${name}.png`, png(svg));
+
+// ---- Updating a card (payment recovery): the number fills in, then a check.
+for (let f = 0; f < FRAMES; f++) {
+  const done = f >= 8 || f === 0;
+  const typed = f === 0 ? 16 : Math.min(16, f * 2);
+  let body = bg("#efeaff", "#e0f4ff") + `<circle cx="80" cy="440" r="120" fill="#fff" opacity="0.35"/>` + windowAt(110, 34, 820, 452, "Billing · Payment method");
+  body += `<g transform="translate(150 104)"><rect width="330" height="206" rx="22" fill="#7c5cff"/><rect y="48" width="330" height="34" fill="#5b3fe0"/><rect x="24" y="110" width="52" height="38" rx="8" fill="#ffd166"/>
+    <text x="24" y="180" font-family="Arial" font-size="22" font-weight="700" fill="#fff" letter-spacing="2">•••• •••• •••• ${"•".repeat(4)}</text><circle cx="270" cy="126" r="22" fill="#ffb020"/><circle cx="296" cy="126" r="22" fill="#ff6b5a" opacity="0.85"/></g>`;
+  const field = (y, l, w, full) => `<text x="520" y="${y}" font-family="Arial" font-size="15" font-weight="700" fill="${SOFT}">${l}</text><rect x="520" y="${y + 10}" width="370" height="44" rx="10" fill="#fff" stroke="${LINE}" stroke-width="2"/><rect x="536" y="${y + 27}" width="${w}" height="10" rx="5" fill="${full ? INK : "#d1d5db"}"/>`;
+  body += field(118, "Card number", Math.max(8, typed * 18), typed > 0);
+  body += field(198, "Expires", f === 0 || f > 5 ? 70 : 10, f === 0 || f > 5);
+  body += field(278, "CVC", f === 0 || f > 6 ? 44 : 10, f === 0 || f > 6);
+  body += done
+    ? `<rect x="520" y="370" width="370" height="54" rx="12" fill="${P.mint}"/><text x="705" y="404" font-family="Arial" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">✓  Card updated</text>`
+    : `<rect x="520" y="370" width="370" height="54" rx="12" fill="${P.violet}"/><text x="705" y="404" font-family="Arial" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">Save card</text>`;
+  writeFileSync(`${OUT}/frames/card-update-${pad(f)}.png`, png(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${body}</svg>`));
+}
+
+// ---- A parcel on its way (shipping delay): a van drives along, the calendar page turns.
+for (let f = 0; f < FRAMES; f++) {
+  const x = 120 + (f / FRAMES) * 520;
+  let body = bg("#e0f4ff", "#fff1e0") + `<circle cx="900" cy="110" r="60" fill="#ffd166"/><circle cx="200" cy="120" r="40" fill="#fff" opacity="0.8"/><circle cx="240" cy="110" r="52" fill="#fff" opacity="0.8"/><circle cx="290" cy="124" r="38" fill="#fff" opacity="0.8"/>`;
+  body += `<path d="M0 380 q260 -60 520 0 t520 0 v140 h-1040z" fill="#b6e3c8"/><rect x="0" y="420" width="1040" height="100" fill="#8fd0a8"/><rect x="0" y="440" width="1040" height="40" fill="#5f6b7a"/>`;
+  for (let k = 0; k < 9; k++) body += `<rect x="${((k * 130 - f * 22) % 1170 + 1170) % 1170 - 60}" y="457" width="60" height="6" rx="3" fill="#fff"/>`;
+  [[90, 330], [960, 340], [700, 350]].forEach(([tx, ty]) => (body += `<rect x="${tx - 6}" y="${ty}" width="12" height="70" fill="#8a5a3b"/><circle cx="${tx}" cy="${ty - 10}" r="36" fill="#3fbf7f"/>`));
+  const bob = f % 2 ? 2 : 0;
+  body += `<g transform="translate(${x} ${352 - bob})"><rect x="0" y="0" width="200" height="90" rx="14" fill="#fff" stroke="${INK}" stroke-width="5"/><rect x="18" y="20" width="110" height="46" rx="8" fill="${P.coral}"/><text x="73" y="50" font-family="Arial" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">PARCEL</text>
+    <path d="M200 26 h44 q14 0 22 14 l18 30 v20 h-84z" fill="${P.sky}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><rect x="214" y="36" width="38" height="26" rx="5" fill="#e0f4ff"/>
+    <circle cx="50" cy="96" r="20" fill="${INK}"/><circle cx="50" cy="96" r="8" fill="#d1d5db"/><circle cx="240" cy="96" r="20" fill="${INK}"/><circle cx="240" cy="96" r="8" fill="#d1d5db"/></g>`;
+  body += `<g transform="translate(800 170)"><rect width="150" height="150" rx="18" fill="#fff" stroke="${INK}" stroke-width="5"/><rect width="150" height="42" rx="18" fill="${P.coral}"/><rect y="24" width="150" height="18" fill="${P.coral}"/><text x="75" y="30" font-family="Arial" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">NEW DATE</text>
+    <path d="M40 92 l22 22 l46 -46" fill="none" stroke="${P.mint}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  writeFileSync(`${OUT}/frames/delivery-${pad(f)}.png`, png(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${body}</svg>`));
+}
 console.log("drawn");
